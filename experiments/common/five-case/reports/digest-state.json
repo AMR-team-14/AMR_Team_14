@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-29T04:12:28.152Z",
+ "saved": "2026-11-29T05:04:52.256Z",
  "sources": [
   {
    "source": "experiments/common/five-case/raw/B1-github.jsonl",
@@ -1124,6 +1124,54 @@
    "engine": "jsim:e2dc473b4509+ev1"
   },
   {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "d6ec593f771d",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "a68514a66f63",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "10fb890e6e19",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-3/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "89f4a367e687",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-4/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "55840fbe1129",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-5/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "301b74836b72",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-6/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "b315627ab48a",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-7/auto-11291312-github.jsonl",
+   "rows": 7,
+   "sha12": "877d6daa3f2b",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
    "source": "experiments/common/five-case/raw/overnight-1125-kaggle.jsonl",
    "rows": 374,
    "sha12": "f9d3b2f388d0",
@@ -1967,8 +2015,8 @@
    "score": 613.6186
   },
   "c3.public.best": {
-   "verdict": "27d7ec47e34c",
-   "score": 962.4482
+   "verdict": "4a84a76625ef",
+   "score": 962.2805
   },
   "c3.held.best": {
    "verdict": "fb690cfb1785",
@@ -4061,8 +4109,8 @@
    "s500": 974.54
   },
   "c3.rank.first": {
-   "verdict": "0d42595421be",
-   "score": 962.4482
+   "verdict": "4a84a76625ef",
+   "score": 962.2805
   },
   "c4.public.best": {
    "verdict": "1e358630afb0",
