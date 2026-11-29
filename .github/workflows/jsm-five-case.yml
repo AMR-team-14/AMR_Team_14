@@ -25,6 +25,9 @@ jobs:
       - name: Wait for the start time
         run: |
           F=experiments/common/five-case/start-after.txt
+          # spacing is off unless the repository variable AUTO_MIN_GAP_MIN is set above 0
+          GAP="${{ vars.AUTO_MIN_GAP_MIN || '0' }}"
+          if [ "$GAP" = "0" ]; then echo "no spacing: start now"; exit 0; fi
           [ -s "$F" ] || { echo "no start time"; exit 0; }
           T=$(date -u -d "$(cat $F)" +%s); NOW=$(date -u +%s); W=$(( T - NOW ))
           [ "$W" -gt 19800 ] && W=19800

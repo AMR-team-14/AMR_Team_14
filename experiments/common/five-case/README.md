@@ -27,7 +27,7 @@
 ⑥ 게시판         readme-board.cjs    README 최고 기록 표, best/
                  top-board.cjs       insights/TOP.md, render-trees.cjs로 트리 PNG (docs/tree-viewer 사용)
 ⑦ 다음 실험      next-plan.cjs       next.json 검사·상한 → jobs/auto-*.jsonl
-                 start-next.sh       직전 실험 시작 + 150분 이후 시작하도록 start-after.txt와 함께 푸시 → ①
+                 start-next.sh       다음 실험을 바로 푸시(간격·상한은 저장소 변수로 켤 수 있음) → ①
 ```
 
 ## 파일
@@ -58,7 +58,7 @@
 |---|---|---|
 | `CLAUDE_MODEL` | opus | 분석 모델 |
 | `CLAUDE_EFFORT` | high | 분석 effort |
-| `AUTO_MIN_GAP_MIN` | 150 | 실험 시작 간격(분). 5시간 한도에 Opus 분석 약 2번 |
-| `AUTO_MAX_PER_DAY` | 24 | 24시간 실험 상한(안전장치. 간격 150분이면 하루 약 10회라 평소엔 닿지 않음) |
+| `AUTO_MIN_GAP_MIN` | 0 (없음) | 실험 시작 간격(분). 0이면 분석이 끝나는 대로 바로 다음 실험 |
+| `AUTO_MAX_PER_DAY` | 0 (없음) | 24시간 실험 상한. 0이면 상한 없음 |
 
 시크릿: `CLAUDE_CODE_OAUTH_TOKEN`(구독 토큰), `JSM_PUSH_TOKEN`(다음 실험 푸시용 PAT).
