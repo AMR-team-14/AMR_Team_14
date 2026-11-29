@@ -55,6 +55,12 @@
  },
  {
   "case": 3,
+  "csv": "case3-578776f3f016.csv",
+  "png": "case3-578776f3f016.png",
+  "label": "Case 3 · 578776f3f016 · 22대"
+ },
+ {
+  "case": 3,
   "csv": "case3-4a84a76625ef.csv",
   "png": "case3-4a84a76625ef.png",
   "label": "Case 3 · 4a84a76625ef · 22대"
@@ -64,12 +70,6 @@
   "csv": "case3-27d7ec47e34c.csv",
   "png": "case3-27d7ec47e34c.png",
   "label": "Case 3 · 27d7ec47e34c · 22대"
- },
- {
-  "case": 3,
-  "csv": "case3-0d42595421be.csv",
-  "png": "case3-0d42595421be.png",
-  "label": "Case 3 · 0d42595421be · 22대"
  },
  {
   "case": 3,

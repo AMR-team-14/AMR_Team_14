@@ -1,5 +1,5 @@
 {
- "saved": "2026-11-29T05:04:52.256Z",
+ "saved": "2026-11-29T05:58:14.365Z",
  "sources": [
   {
    "source": "experiments/common/five-case/raw/B1-github.jsonl",
@@ -1169,6 +1169,54 @@
    "source": "experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-7/auto-11291312-github.jsonl",
    "rows": 7,
    "sha12": "877d6daa3f2b",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl",
+   "rows": 8,
+   "sha12": "fea8a814fdea",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl",
+   "rows": 8,
+   "sha12": "2df54ef664d9",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-2/auto-11291405-github.jsonl",
+   "rows": 7,
+   "sha12": "64c7c55ccfe4",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-3/auto-11291405-github.jsonl",
+   "rows": 7,
+   "sha12": "fe26ee12f503",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-4/auto-11291405-github.jsonl",
+   "rows": 7,
+   "sha12": "d44c0cf8514d",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-5/auto-11291405-github.jsonl",
+   "rows": 7,
+   "sha12": "c09fe480a309",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-6/auto-11291405-github.jsonl",
+   "rows": 7,
+   "sha12": "5412427ec383",
+   "engine": "jsim:e2dc473b4509+ev1"
+  },
+  {
+   "source": "experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-7/auto-11291405-github.jsonl",
+   "rows": 7,
+   "sha12": "5dec45f385d2",
    "engine": "jsim:e2dc473b4509+ev1"
   },
   {
