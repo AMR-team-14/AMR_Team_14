@@ -13,7 +13,7 @@ README의 최고 기록 표와 같은 데이터에서 만든다. 표 위 순위�
 |---|---|---|---|---|---|---|---|
 | 1 | **1180.5642** | 11–15 1185.9410 | 21 | D1 | 9 | 장승민 | jsm: experiments/case1/candidates/8e7431131490.csv |
 | 2 | **1180.6962** | 11–15 1177.9655 | 21 | D1 | 9 | 박진홍 | jinhong-experiments: jinhong/answer_jinhong_submitted.csv |
-| 3 | **1180.7740** | 11–15 1181.6313 | 21 | D1 | 9 | 박진홍 | jinhong-experiments: jinhong/answer_jinhong_alt.csv |
+| 3 | **1180.7541** | 11–15 1177.9655 | 21 | D1 | 9 | 장승민 | jsm 자동 탐색 auto-11291458 |
 
 <details open><summary>1위 8e7431131490 트리 (21대, D1) · <a href="trees/case1-8e7431131490.csv">CSV</a></summary>
 
@@ -31,11 +31,11 @@ README의 최고 기록 표와 같은 데이터에서 만든다. 표 위 순위�
 
 </details>
 
-<details><summary>3위 e4e9248a8e06 트리 (21대, D1) · <a href="trees/case1-e4e9248a8e06.csv">CSV</a></summary>
+<details><summary>3위 73f683691944 트리 (21대, D1) · <a href="trees/case1-73f683691944.csv">CSV</a></summary>
 
-![Case 1 e4e9248a8e06](trees/case1-e4e9248a8e06.png)
+![Case 1 73f683691944](trees/case1-73f683691944.png)
 
-<sub>1. w max 0.001 → ≤:2 / >:3<br>2. dl min 50 → ≤:4 / >:끝<br>3. de min 65 → ≤:5 / >:6<br>4. de max 180<br>5. qo max 1 → ≤:끝 / >:7<br>6. urg min 0.5 → ≤:8 / >:끝<br>7. urg max 0.5<br>8. dl min 65 → ≤:9 / >:끝<br>9. qo max 2</sub>
+<sub>1. w max 0.000578 → ≤:2 / >:3<br>2. dl min 50 → ≤:4 / >:끝<br>3. de min 65 → ≤:5 / >:6<br>4. de max 180<br>5. qo max 1 → ≤:끝 / >:7<br>6. urg min 0.5 → ≤:8 / >:끝<br>7. urg max 0.5<br>8. dl min 65 → ≤:9 / >:끝<br>9. qo max 2</sub>
 
 </details>
 
