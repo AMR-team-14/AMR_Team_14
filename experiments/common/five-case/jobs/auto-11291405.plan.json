@@ -1,0 +1,128 @@
+{
+ "batch": "auto-11291405",
+ "created": "2026-11-29T05:05:05.729Z",
+ "reason": "C3 천장이 '1위가 아닌 출발점 + kick 6 + 예산 3000'으로만 열렸다. 같은 조합을 1-500 1위(0f61·76de·b9a1)의 public 오르기, C2 새 qo min 1 루트(fc8d), 안 쓴 25/D2(9bcf)·출발 미사용 답(4141·00fa·4a84)으로 넓힌다. robust는 12회로 줄인다",
+ "experiments": [
+  {
+   "case": 3,
+   "type": "ils",
+   "start": "sha12:4a84a76625ef",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 5,
+   "why": "새 공개 1위(8760 kick 6에서 도착)인데 출발로 쓴 적이 없다. 새 분지 주변을 한 번은 본다"
+  },
+  {
+   "case": 3,
+   "type": "ils",
+   "start": "sha12:0f61d990ab1e",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "4a84는 0f61 뼈대(반경 밖 비긴급 우선)를 흡수해 천장을 넘었다. 1-500 1위(곽민재) 자체를 public으로 오르게 한 적은 없다"
+  },
+  {
+   "case": 3,
+   "type": "ils",
+   "start": "sha12:00fad1b682e2",
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 6,
+   "why": "공개 9위(박진홍·장승민). 공개 상위 10 중 1-500이 4a84 다음으로 낮다. 새 탐색기 kick 6으로는 안 써 봤다"
+  },
+  {
+   "case": 3,
+   "type": "ils",
+   "start": "sha12:4a84a76625ef",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "4a84는 1-500 18위로 이전 공개 1위들보다 1-500도 낮다. 반경 160→179.7, 루트 축소로 1-500 1위 쪽에 닿는지 본다"
+  },
+  {
+   "case": 2,
+   "type": "ils",
+   "start": "sha12:fc8d8f7e0a3e",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "새 루트 계열 qo min 1(공개 4위, 1-500은 공개 1위보다 낮다). 출발로 쓴 적이 없다"
+  },
+  {
+   "case": 2,
+   "type": "ils",
+   "start": "sha12:9bcff5d2630b",
+   "fleet": 25,
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 6,
+   "why": "25/D2 계열은 public ILS 출발로 쓴 적이 없다. 별도 시드 최고와 구별 안 됨, 공개는 D2 중 가장 낮다"
+  },
+  {
+   "case": 4,
+   "type": "ils",
+   "start": "sha12:76de42acbc69",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "1-500 1위(18/D9, 공개 43위)를 public으로 오르게 한 적이 없다. C3 4a84와 같은 경로를 노린다"
+  },
+  {
+   "case": 4,
+   "type": "ils",
+   "start": "sha12:c96057b9c1e1",
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 6,
+   "why": "bestBalanced(공개 9위, D11). 1e358·de58·0bab·47c1 출발은 닫혔으니 다른 D11 답에서 kick 6으로 시도한다"
+  },
+  {
+   "case": 5,
+   "type": "ils",
+   "start": "sha12:b9a1e3692503",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "1-500 1위(22/D2, 공개 40위)를 public으로 오르게 한 적이 없다. 대수 ±1·통로 이동으로 23/D1 쪽 공개 천장을 다른 방향에서 노린다"
+  },
+  {
+   "case": 5,
+   "type": "ils",
+   "start": "sha12:4141dd3f34bf",
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 6,
+   "why": "공개 4위(박진홍·장승민), 출발 미사용. 65df·e969·aed2·c31d 출발은 모두 닫혔다"
+  },
+  {
+   "case": 5,
+   "type": "ils",
+   "start": "sha12:c26f6598a06d",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "bestBalanced(공개 16위·1-500 24위). b9a1·db4e 출발 robust는 막혔으니 다른 22/D2 답에서 시도한다"
+  },
+  {
+   "case": 1,
+   "type": "ils",
+   "start": "sha12:69780f2faa17",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "1-500 7위. 공개 점수가 상위권과 달라 다른 나무일 가능성이 있다. eefd 출발은 8e74 계열로 돌아왔다"
+  }
+ ]
+}
