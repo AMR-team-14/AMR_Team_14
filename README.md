@@ -2,7 +2,6 @@
 
 다섯 케이스 실험을 GitHub Actions에서 자동으로 돌리고(실험 → 팀 답안 수집·재채점 → AI 분석 → 다음 실험), 결과를 아래에 모은다.
 
-- **실험 종합 보고서**: [`insights/REPORT.md`](insights/REPORT.md) (과정·결과·원리·교훈 전체)
 - **최고 기록**: 아래 표(기록이 바뀔 때 자동 갱신), 답안 파일은 [`best/`](best/)
 - **상위권 답안·트리 그림·전략**: [`insights/TOP.md`](insights/TOP.md)
 - **인사이트**: [`insights/known-insights.md`](insights/known-insights.md)(자동), [`insights/INSIGHTS.md`](insights/INSIGHTS.md)(팀 전체 총정리)
