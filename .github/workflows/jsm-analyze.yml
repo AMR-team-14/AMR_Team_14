@@ -142,7 +142,10 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3 4; do
             git fetch --depth=1 origin jsm && git reset -q --mixed FETCH_HEAD
-            for f in "$DIR/$NAME.md" insights "$DIR/digest-latest.json" "$DIR/digest-state.json" "$DIR/usage.jsonl" experiments/common/five-case/raw/github experiments/common/five-case/team/scores.json README.md best; do
+            # README.md is edited by people too: start from the latest version and rewrite only the board block.
+            # Only generated files are added; anything else people pushed since this run's checkout stays as pushed.
+            git show FETCH_HEAD:README.md > README.md && node experiments/common/five-case/readme-board.cjs > /dev/null
+            for f in "$DIR/$NAME.md" insights/known-insights.md insights/TOP.md insights/trees "$DIR/digest-latest.json" "$DIR/digest-state.json" "$DIR/usage.jsonl" experiments/common/five-case/raw/github experiments/common/five-case/team/scores.json README.md best; do
               if [ -e "$f" ]; then git add -f "$f"; fi
             done
             git commit -q -m "Claude analysis $NAME [skip ci]" && git push origin HEAD:jsm && exit 0

@@ -36,7 +36,7 @@
 |---|---|
 | `run.cjs` | 작업 실행기. 자기 환경(github/kaggle/local) 작업만, 끝난 작업은 건너뜀. 유형: eval, search, ils |
 | `lib.cjs`, `jsim.cjs` | 케이스 입력, 답안 검사, 시뮬레이션 평가(웹 채점과 같은 엔진) |
-| `search.cjs` | 나무만 바꾸는 국소 탐색. 목표 public(11-15) 또는 robust(501-550) |
+| `search.cjs` | 나무만 바꾸는 국소 탐색. 목표 public(11-15) 또는 robust(501-600) |
 | `ils.cjs` | 통로·대수·나무를 함께 바꾸는 반복 국소 탐색(순환 뒤집기, kick) |
 | `seeds.cjs` | 팀 시드 규칙: 공개 11-15, 1-500 안 5시드 묶음(선별 4 ⊂ 확인 40 ⊂ 최종 99), 묶음 1-500 |
 | `team-gather.cjs` | 전 브랜치 답안 수집·재채점(캐시: team/scores.json) |

@@ -108,7 +108,7 @@ for (const c of CASES) {
     addSource(fs.readFileSync(path.join(dir, f), 'utf8'), c, {branch: 'jsm', commit: own, path: `experiments/case${c}/candidates/${f}`, author: who(HOUSEKEEPER), recorded: null});
 }
 
-// objective of every search task (public: climbed on 11-15, robust: climbed on 501-550)
+// objective of every search task (public: climbed on 11-15, robust: climbed on 501-550 or 501-600)
 const objectiveOf = new Map();
 for (const f of fs.readdirSync(path.join(HERE, 'jobs')).filter(f => f.endsWith('.jsonl')))
   for (const line of fs.readFileSync(path.join(HERE, 'jobs', f), 'utf8').split(/\r?\n/))

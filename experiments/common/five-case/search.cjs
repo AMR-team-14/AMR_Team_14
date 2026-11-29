@@ -1,6 +1,6 @@
 // Deterministic single-thread local search over dispatch trees for a fixed case, direction and fleet.
 // Objective: task.objective = 'public' (default: seeds 11-15, the graded leaderboard block) or 'robust' (pooled seeds
-// 501-550, outside the team's 1-500 test range). The final pick is re-checked on seeds 1-500 elsewhere.
+// 501-600, outside the team's 1-500 test range). The final pick is re-checked on seeds 1-500 elsewhere.
 'use strict';
 const L = require('./lib.cjs');
 
@@ -23,7 +23,7 @@ function weightedMedian(items) {
 function thresholdSets(c, dir) {
   const g = L.geometry(c, dir);
   return {
-    sets: {urg: [0.5], w: [0, 0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 0.5, 1, 2, 3.5, 5], de: g.de, dl: g.dl, qo: [0, 1, 2, 3, 4, 6]},
+    sets: {urg: [0.5], w: [0, 0.0002, 0.0005, 0.001, 0.0015, 0.002, 0.003, 0.005, 0.0075, 0.01, 0.015, 0.02, 0.025, 0.03, 0.04, 0.05, 0.075, 0.1, 0.15, 0.2, 0.3, 0.5, 0.75, 1, 1.5, 2, 2.5, 3, 3.5, 5], de: g.de, dl: g.dl, qo: [0, 1, 2, 3, 4, 6]},
     dlMed: weightedMedian(g.flows),
     deMed: g.de[Math.floor(g.de.length / 2)],
   };
@@ -55,6 +55,11 @@ function neighbours(nodes, maxNodes, T, r) {
   const subFeatures = id => { const s = new Set(); const go = k => { const n = byId.get(k); s.add(n.f); if (n.lo) go(n.lo); if (n.hi) go(n.hi); }; go(id); return s; };
   for (const n of nodes) {
     for (const th of T.sets[n.f]) if (th !== n.th) out.push({kind: 'th', apply: ns => { ns.find(x => x.id === n.id).th = th; }});
+    // fine steps around the current value, so thresholds between grid points (e.g. 0.00174, 0.031) are reachable
+    if (n.f === 'w' || n.f === 'de' || n.f === 'dl') for (const k of [0.8, 0.9, 0.95, 1.05, 1.1, 1.25]) {
+      const th = n.f === 'w' ? +(n.th * k).toPrecision(3) : Math.round(n.th * k * 10) / 10;
+      if (th > 0 && th !== n.th) out.push({kind: 'th', apply: ns => { ns.find(x => x.id === n.id).th = th; }});
+    }
     out.push({kind: 'flip', apply: ns => { const x = ns.find(y => y.id === n.id); x.mx = x.mx === 'min' ? 'max' : 'min'; }});
     // Change the feature of a node when no ancestor or descendant uses the new one.
     const blocked = new Set([...pathFeatures(nodes, n.id), ...subFeatures(n.id)]);
@@ -99,7 +104,7 @@ function neighbours(nodes, maxNodes, T, r) {
 }
 
 // First-improvement hill climbing with a shared cache; stops at a local optimum or when the budget is spent.
-const OBJECTIVES = {public: [11, 5], robust: [501, 50]};
+const OBJECTIVES = {public: [11, 5], robust: [501, 100]};
 function objectiveBlock(name) {
   const b = OBJECTIVES[name || 'public'];
   if (!b) throw Error('Unknown objective ' + name);
