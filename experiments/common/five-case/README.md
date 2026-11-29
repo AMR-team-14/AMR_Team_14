@@ -59,6 +59,6 @@
 | `CLAUDE_MODEL` | opus | 분석 모델 |
 | `CLAUDE_EFFORT` | high | 분석 effort |
 | `AUTO_MIN_GAP_MIN` | 150 | 실험 시작 간격(분). 5시간 한도에 Opus 분석 약 2번 |
-| `AUTO_MAX_PER_DAY` | 15 | 24시간 실험 상한 |
+| `AUTO_MAX_PER_DAY` | 24 | 24시간 실험 상한(안전장치. 간격 150분이면 하루 약 10회라 평소엔 닿지 않음) |
 
 시크릿: `CLAUDE_CODE_OAUTH_TOKEN`(구독 토큰), `JSM_PUSH_TOKEN`(다음 실험 푸시용 PAT).

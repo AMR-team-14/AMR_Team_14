@@ -10,7 +10,7 @@ cp next.json "$DIR/reports/next-run$RUN.json"
 if [ "${HAS_PAT:-false}" != "true" ]; then echo "JSM_PUSH_TOKEN 없음: 다음 실험은 제안만 하고 시작하지 않음"; exit 0; fi
 SINCE=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
 N=$(gh api "repos/$REPO/actions/workflows/jsm-five-case.yml/runs?branch=jsm&created=>=$SINCE&per_page=1" -q '.total_count')
-if [ "$N" -ge "${MAX_PER_DAY:-15}" ]; then echo "최근 24시간 실험 $N회, 상한 ${MAX_PER_DAY:-15}회: 시작하지 않음"; exit 0; fi
+if [ "$N" -ge "${MAX_PER_DAY:-24}" ]; then echo "최근 24시간 실험 $N회, 상한 ${MAX_PER_DAY:-24}회: 시작하지 않음"; exit 0; fi
 # pacing: the next experiment may not start before (start of the last experiment run + MIN_GAP_MIN minutes).
 # One analysis follows each experiment, so this bounds Opus analyses to about 300 / MIN_GAP_MIN per 5-hour window.
 LAST=$(gh api "repos/$REPO/actions/workflows/jsm-five-case.yml/runs?branch=jsm&per_page=1" -q '.workflow_runs[0].created_at // empty')
