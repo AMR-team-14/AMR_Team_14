@@ -1,0 +1,149 @@
+name: JSM wide threshold transfer
+on:
+  push:
+    branches: [jsm-robust-expd]
+    paths:
+      - .github/workflows/jsm-expd-wide.yml
+      - experiments/common/five-case/reports/expD-structure-transfer/wide-request.txt
+permissions:
+  contents: read
+concurrency:
+  group: jsm-expd-wide
+  cancel-in-progress: false
+env:
+  EXPD: experiments/common/five-case/reports/expD-structure-transfer
+  OUT: out-wide
+  SPARSE: |
+    /best/
+    /simulator/
+    /experiments/common/five-case/*.cjs
+    /experiments/common/five-case/inputs.json
+    /experiments/common/five-case/team/scores.json
+    /experiments/common/five-case/reports/expD-structure-transfer/
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - run: node "$EXPD/wide.cjs" plan "$OUT" "$(cat "$EXPD/wide-request.txt")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wide-plan
+          path: out-wide/manifest.json
+          if-no-files-found: error
+          overwrite: true
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        origin: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wide-plan
+          path: out-wide
+      - run: node "$EXPD/wide.cjs" search "$OUT" ${{ matrix.origin }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wide-selection-${{ matrix.origin }}
+          path: out-wide/selection-${{ matrix.origin }}.json
+          if-no-files-found: error
+          overwrite: true
+  freeze:
+    needs: search
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wide-{plan,selection-*}
+          path: out-wide
+          merge-multiple: true
+      - run: node "$EXPD/wide.cjs" freeze "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wide-frozen
+          path: |
+            out-wide/manifest.json
+            out-wide/frozen.json
+          if-no-files-found: error
+          overwrite: true
+  evaluate:
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: wide-frozen
+          path: out-wide
+      - run: node "$EXPD/wide.cjs" evaluate "$OUT" ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wide-evaluation-${{ matrix.target }}
+          path: out-wide/evaluation-${{ matrix.target }}.json
+          if-no-files-found: error
+          overwrite: true
+  report:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: wide-{frozen,selection-*,evaluation-*}
+          path: out-wide
+          merge-multiple: true
+      - run: |
+          node "$EXPD/wide.cjs" report "$OUT"
+          cat "$OUT/summary.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wide-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out-wide/
+          if-no-files-found: error
+          retention-days: 30
