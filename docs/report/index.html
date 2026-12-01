@@ -16,6 +16,8 @@
 }
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111c2a;--paper:#1b293b;--ink:#eef4fd;
   --soft:#bbcadd;--line:#41546b;--rule:#33445a;--accent:#8bddd2;--accent-bg:#263f46;--mark:#ffbd91}}
+.kmj-insight{color:#a61b28;font-weight:700}
+@media(prefers-color-scheme:dark){.kmj-insight{color:#ff969c}}
 *{box-sizing:border-box} html{scroll-padding-top:1.25rem}
 body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.72 var(--sans);overflow-wrap:anywhere;word-break:keep-all}
 .wrap{width:min(100% - 2rem,1264px);margin:0 auto;display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:0 2rem}
@@ -145,17 +147,21 @@ nav.toc a.sub{display:none}
 <a class="sub" href="#s-긴급-꼬리를-줄이는-다른-장치">4.4 긴급 꼬리를 줄이는 다른 장치</a>
 <a class="sub" href="#s-지도-쪽-병목">4.5 지도 쪽 병목</a>
 <a class="sub" href="#s-대수">4.6 대수</a>
-<a class="" href="#s-무엇이-점수를-움직였나">5. 무엇이 점수를 움직였나</a>
-<a class="sub" href="#s-레버의-크기">5.1 레버의 크기</a>
-<a class="sub" href="#s-바닥을-깬-세-가지">5.2 바닥을 깬 세 가지</a>
-<a class="sub" href="#s-효과가-없었던-것">5.3 효과가 없었던 것</a>
-<a class="" href="#s-범용성-검증">6. 범용성 검증</a>
-<a class="sub" href="#s-절차는-통했다">6.1 절차는 통했다</a>
-<a class="sub" href="#s-나무는-옮겨지지-않았다-실험-c">6.2 나무는 옮겨지지 않았다 (실험 C)</a>
-<a class="sub" href="#s-강건한-답은-새-시드에서도-버텼다">6.3 강건한 답은 새 시드에서도 버텼다</a>
-<a class="sub" href="#s-스케일링-초기값">6.4 공통 구조와 케이스별 탐색</a>
-<a class="" href="#s-틀렸던-판단과-교훈">7. 틀렸던 판단과 교훈</a>
-<a class="" href="#s-한계와-남은-질문">8. 한계와 남은 질문</a>
+<a href="#s-무엇이-점수를-움직였나">5. 공개 리더보드 탐색 (11~15)</a>
+<a class="sub" href="#s-레버의-크기">5.1 공개 점수에 영향을 준 변수</a>
+<a class="sub" href="#s-바닥을-깬-세-가지">5.2 점수를 낮춘 세 가지 변경</a>
+<a class="sub" href="#s-효과가-없었던-것">5.3 공개 점수에서 개선되지 않은 시도</a>
+<a class="sub" href="#s-절차는-통했다">5.4 공통 탐색 절차의 재현</a>
+<a href="#s-시드-강건성">6. 같은 지도에서의 시드 강건성</a>
+<a class="sub" href="#s-500시드-비교">6.1 공개 답안과 500시드 답안 비교</a>
+<a class="sub" href="#s-강건한-답은-새-시드에서도-버텼다">6.2 새 시드에서 확인한 순위</a>
+<a href="#s-범용성-검증">7. 지도 간 트리 범용성</a>
+<a class="sub" href="#s-나무는-옮겨지지-않았다-실험-c">7.1 그대로 이식한 답안 (실험 C)</a>
+<a class="sub" href="#s-스케일링-초기값">7.2 공통 계수와 케이스별 시작값 (실험 D)</a>
+<a href="#s-실험-기록">8. 실험 기록과 남은 질문</a>
+<a class="sub" href="#s-트리-실험-기록">8.1 실험 기록을 누적하는 방법</a>
+<a class="sub" href="#s-틀렸던-판단과-교훈">8.2 실패한 설계와 다시 확인할 교훈</a>
+<a class="sub" href="#s-한계와-남은-질문">8.3 적용 범위와 남은 질문</a>
 <a class="" href="#s-발표-구성-제안">9. 발표 구성 제안</a>
 <a class="" href="#s-부록-a-자료-지도">부록 A. 자료 지도</a>
 <a class="" href="#s-부록-b-용어">부록 B. 용어</a>
@@ -236,7 +242,7 @@ nav.toc a.sub{display:none}
 <h3 id="s-case-2-5-공통-탐색">2.2 Case 2~5 공통 탐색 절차</h3>
 <figure class="diagram"><figcaption>기준선 평가부터 방향·대수·트리 공동 탐색까지</figcaption><ol class="stages pipeline"><li><b>기준선</b><span>초기 방향 × 가까운 차 우선·긴급 우선·도착 순서 우선 × 허용 대수 전체를 dashboard 시드 11~15로 돌린다. 유효 조합의 최저값을 쓴다.</span></li><li><b>방향 후보</b><span>혼합정수계획(MIP, Mixed-Integer Programming)에서 거리·차량 시간·교차로·긴급 접근 가중치를 바꾼다. 작은 지도는 차수 2의 통로를 구간으로 묶고 강연결 방향을 전수한다.</span></li><li><b>방향 재정렬</b><span>방향마다 트리 골격 6종을 놓고 대수를 3대 간격으로 본다. 골격별 좋은 대수의 ±2대를 dashboard 묶음과 새 묶음 2개로 재평가해 3묶음 평균의 최저값으로 방향을 순위화한다.</span></li><li><b>공동 탐색</b><span>상위 방향의 답에서 통로 비트, 대수 ±1, 트리 구조·경계를 함께 바꾸며 dashboard 비용이 낮은 안을 남긴다. 유망 구조와 임계값은 다시 훑고 형식과 반려를 검사한다.</span></li></ol><p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/pipe.js">단계별 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/PIPELINE.md">공통 탐색 기록</a></p></figure><p>후속 후보에는 좋은 방향의 <strong>사슬·순환 뒤집기</strong>도 썼다. Case 2에서는 간단한 규칙으로 놓친 방향을 찾기 위해 다듬은 트리로 방향을 다시 줄 세웠다.</p>
 
-<p><strong>왜 트리를 끝까지 봐야 하나.</strong> 민재가 완성 트리에서 아래쪽 가지를 잘라 하나씩 복원했을 때, 상위 분기만으로는 비용 차이가 거의 없었다. 일부 트리는 먼 차량을 우선하는 <code>de,max</code> 리프를 복원한 뒤에야 비용이 크게 줄었다. 이 대조에서는 부분 트리의 점수만 보고 후보를 버리면 좋은 조합을 놓칠 수 있었다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2</span></p>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · <strong>왜 트리를 끝까지 봐야 하나.</strong> 민재가 완성 트리에서 아래쪽 가지를 잘라 하나씩 복원했을 때, 상위 분기만으로는 비용 차이가 거의 없었다. 일부 트리는 먼 차량을 우선하는 <code>de,max</code> 리프를 복원한 뒤에야 비용이 크게 줄었다. 이 대조에서는 부분 트리의 점수만 보고 후보를 버리면 좋은 조합을 놓칠 수 있었다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2</span></p>
 <h3 id="s-배차-진단">2.3 배차 진단을 설계에 적용하는 법</h3>
 <div class="tablewrap" tabindex="0" role="region" aria-label="배차 진단의 설계 반영"><table><thead><tr><th scope="col">무엇을 봤나</th><th scope="col">설계에 어떻게 반영했나</th></tr></thead><tbody><tr><th scope="row">긴급 대기 꼬리</th><td>오래 기다린 긴급 주문의 출발지, 차량이 출발한 위치, 교차로 대기를 기록했다. 교차로가 원인이면 방향 후보에 통과 횟수·긴급 접근을 반영하고, 차량 위치가 원인이면 거리 경계를 이용한 회송 가지를 만들었다.</td></tr><tr><th scope="row">죽은 노드</th><td>관측 시드에서 방문되지 않거나 한쪽 분기만 탄 노드를 기록한다. 제거 전후의 배차·비용·반려를 같은 새 시드에서 비교한다. 9노드 제한은 제출 제약이다.</td></tr><tr><th scope="row">dashboard 시드 편향</th><td>공통 시드와 별도 시드, 비용이 높은 묶음도 비교해 최종안의 비용과 반려를 확인했다.</td></tr></tbody></table></div><p><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md">배차 로그 분석</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v3_robust_report.md">최종 설계와 검증</a></p>
 
@@ -306,12 +312,26 @@ nav.toc a.sub{display:none}
 
 <h2 id="s-답의-구조와-작동-원리">4. 답의 구조와 작동 원리</h2>
 <h3 id="s-나무는-어떻게-차를-고르나">4.1 트리가 차량과 주문을 고르는 과정</h3>
-<figure class="diagram"><figcaption>후보 짝 하나의 우선순위를 읽는 과정</figcaption><ol class="stages"><li><b>후보 만들기</b><span>빈 차 × 대기 주문. 같은 차에 서로 다른 주문이 후보가 될 수 있다.</span></li><li><b>트리 안에서 분기</b><span>예를 들어 de≤65면 lo, 초과면 hi다. min은 이하 그룹을, max는 초과 그룹을 앞에 둔다.</span></li><li><b>앞에서부터 비교</b><span>루트의 우선순위부터 읽고 같을 때 다음 분기를 비교한다. 끝까지 같으면 공차거리, 주문 도착 순서, 차량 번호 순으로 가른다.</span></li><li><b>한 짝 배정</b><span>선택한 차와 주문을 후보에서 뺀다. 빈 차와 대기 주문이 남으면 다시 실행한다.</span></li></ol></figure><figure class="diagram"><figcaption>예시 · 공차 65m 이내 우선</figcaption><div class="tree-root"><code>de(min, 65)</code></div><div class="tree-fork"><div><b>65m 이하 · 우선</b><section>다음 비교로 이동</section></div><div><b>65m 초과</b><section>해당 가지의 다음 비교로 이동</section></div></div></figure><details open><summary>트리 구조 하나를 유지하고 임계값만 바꾸면 비용이 얼마나 남나?</summary><p>Case 1 robust의 9노드 모양·변수·우선 방향을 고정했다. 지도별 최종 robust 방향과 대수 위에서 dashboard 시드(11~15)로 경계 후보를 노드별 두 번까지 훑고, 별도 25시드(2696001~2696025)를 한 묶음으로 평가했다.</p><div class="tablewrap" tabindex="0" role="region" aria-label="고정 트리 임계값 조정 비교"><table><thead><tr><th scope="col">Case</th><th scope="col">고정 대수</th><th scope="col">원래 경계</th><th scope="col">경계만 조정</th><th scope="col">지도별 robust</th><th scope="col">robust 대비 차이</th></tr></thead><tbody><tr><th scope="row">1</th><td>21</td><td>1,179.06</td><td>1,182.44</td><td>1,179.06</td><td>3.38</td></tr><tr><th scope="row">2</th><td>24</td><td>946.28</td><td>853.94</td><td>603.91</td><td>250.03</td></tr><tr><th scope="row">3</th><td>22</td><td>1,054.38</td><td>1,003.62</td><td>980.74</td><td>22.89</td></tr><tr><th scope="row">4</th><td>18</td><td>811.89</td><td>812.29</td><td>790.31</td><td>21.98</td></tr><tr><th scope="row">5</th><td>22</td><td>1,149.44</td><td>833.65</td><td>771.59</td><td>62.06</td></tr></tbody></table></div><p><strong>Case 2는 +250.03점, Case 3~5는 +21.98~62.06점</strong> 남았다. Case 1·4는 별도 시드에서 조정 전보다도 약간 높았다. 이 실험은 하나의 트리와 제한된 경계 후보를 비교한 결과다. 모든 공통 트리가 실패한다는 증거는 아니다.</p><p>6.2절은 구조와 기존 경계를 함께 옮긴 비교다. 여기서는 모양을 잠근 뒤 경계를 다시 맞췄다는 점이 다르다.</p></details>
+<figure class="diagram"><figcaption>후보 짝 하나의 우선순위를 읽는 과정</figcaption><ol class="stages"><li><b>후보 만들기</b><span>빈 차 × 대기 주문. 같은 차에 서로 다른 주문이 후보가 될 수 있다.</span></li><li><b>트리 안에서 분기</b><span>예를 들어 de≤65면 lo, 초과면 hi다. min은 이하 그룹을, max는 초과 그룹을 앞에 둔다.</span></li><li><b>앞에서부터 비교</b><span>루트의 우선순위부터 읽고 같을 때 다음 분기를 비교한다. 끝까지 같으면 공차거리, 주문 도착 순서, 차량 번호 순으로 가른다.</span></li><li><b>한 짝 배정</b><span>선택한 차와 주문을 후보에서 뺀다. 빈 차와 대기 주문이 남으면 다시 실행한다.</span></li></ol></figure><figure class="diagram"><figcaption>예시 · 공차 65m 이내 우선</figcaption><div class="tree-root"><code>de(min, 65)</code></div><div class="tree-fork"><div><b>65m 이하 · 우선</b><section>다음 비교로 이동</section></div><div><b>65m 초과</b><section>해당 가지의 다음 비교로 이동</section></div></div></figure><details open><summary>트리 구조 하나를 유지하고 임계값만 바꾸면 비용이 얼마나 남나?</summary><p>Case 1 robust의 9노드 모양·변수·우선 방향을 고정했다. 지도별 최종 robust 방향과 대수 위에서 dashboard 시드(11~15)로 경계 후보를 노드별 두 번까지 훑고, 별도 25시드(2696001~2696025)를 한 묶음으로 평가했다.</p><div class="tablewrap" tabindex="0" role="region" aria-label="고정 트리 임계값 조정 비교"><table><thead><tr><th scope="col">Case</th><th scope="col">고정 대수</th><th scope="col">원래 경계</th><th scope="col">경계만 조정</th><th scope="col">지도별 robust</th><th scope="col">robust 대비 차이</th></tr></thead><tbody><tr><th scope="row">1</th><td>21</td><td>1,179.06</td><td>1,182.44</td><td>1,179.06</td><td>3.38</td></tr><tr><th scope="row">2</th><td>24</td><td>946.28</td><td>853.94</td><td>603.91</td><td>250.03</td></tr><tr><th scope="row">3</th><td>22</td><td>1,054.38</td><td>1,003.62</td><td>980.74</td><td>22.89</td></tr><tr><th scope="row">4</th><td>18</td><td>811.89</td><td>812.29</td><td>790.31</td><td>21.98</td></tr><tr><th scope="row">5</th><td>22</td><td>1,149.44</td><td>833.65</td><td>771.59</td><td>62.06</td></tr></tbody></table></div><p><strong>Case 2는 +250.03점, Case 3~5는 +21.98~62.06점</strong> 남았다. Case 1·4는 별도 시드에서 조정 전보다도 약간 높았다. 이 실험은 하나의 트리와 제한된 경계 후보를 비교한 결과다. 모든 공통 트리가 실패한다는 증거는 아니다.</p><p>7.1절은 구조와 기존 경계를 함께 옮긴 비교다. 여기서는 모양을 잠근 뒤 경계를 다시 맞췄다는 점이 다르다.</p></details>
 
 <h3 id="s-두-상황을-가르는-루트">4.2 즉시 배차와 대기 후 배차</h3>
 <figure class="diagram"><figcaption>주문이 방금 들어왔는지 확인하는 분기</figcaption><div class="tree-root"><code>w ≤ ε</code> · 배차 전 대기시간</div><div class="tree-fork"><div><b>방금 들어온 주문</b><section><strong>주문 1건에 어느 빈 차를 보낼까?</strong><br><code>w=0</code>이면 대기 없이 바로 배정한 경우다.</section></div><div><b>이미 기다리던 주문</b><section><strong>쌓인 주문 중 어느 건을 먼저 보낼까?</strong><br><code>w&gt;ε</code>이면 주문 간 우선순위도 바뀐다.</section></div></div><p class="note">ε는 즉시 도착으로 간주하는 짧은 시간이다.</p></figure><ul><li>프로브는 시뮬레이터에 붙인 기록 코드다. 배차할 때 대기 주문과 빈 차 수 등을 찍는다. 한 분석에서 <code>w=0</code>인 약 37만 건은 모두 대기 주문이 하나였다.</li><li><strong><code>w</code>는 0/1이 아니라 분 단위의 연속값</strong>이다. 0.001분은 0.06초, 0.05분은 3초, 1분은 60초다. 경계가 커지면 그 사이만큼 기다린 주문도 즉시 배차 가지로 간다.</li><li>Case 1의 같은 21대 트리에서 3초를 0.06초로 줄이면 500시드 짝 비교에서 5.50점 낮았다. 0~0.18초 안의 차이는 뚜렷하지 않았다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/EXPERIMENTS.md#L227">대기시간 경계 대조</a></li></ul><figure class="diagram"><figcaption>Case 2 robust에서 가장 먼저 보는 값은 출발지 대기 건수</figcaption><div class="tree-root"><code>qo(max,2)</code></div><div class="tree-fork"><div><b>같은 출발지에 3건 이상 · 우선</b><section>이 출발지의 주문을 먼저 배정한다. 이 가지에서는 먼 차에 가점을 주지 않아 공차거리가 짧은 빈 차가 앞선다.</section></div><div><b>같은 출발지에 2건 이하</b><section>방금 들어온 일반 장거리 주문에는 먼 차를 불러오는 회송 가지가 적용될 수 있다.</section></div></div></figure><p><strong>같은 출발지에 주문이 몰리면 회송용 먼 차 우대를 끄고, 가까운 차부터 보낸다.</strong> 24대·방향·나머지 트리를 고정하고 이 예외만 빼니 dashboard는 663.01점 그대로였고 새 25시드는 603.91→603.90점이었다. 모든 주문에 대해 먼 차 우대를 끄면 새 25시드 비용은 858.89점이었다. 회송 가지의 효과는 컸지만, 적체 예외의 효과는 이번 대조에서 확인되지 않았다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/best/case2-robust.csv">구현된 5노드 트리</a></p>
 
 <p>시뮬레이터는 대기 주문과 빈 차의 조합마다 트리를 끝까지 따라가 우선순위를 비교한다. 주문이 한 건이어도 빈 차가 여러 대라면, 아래쪽의 <code>de</code> 분기가 어떤 차를 보낼지 바꿀 수 있다. <code>dl</code>은 한 주문에서 모든 차에 같은 값이지만, 주문마다 다른 차량 선택 규칙을 적용하게 해 준다. 민재가 분석한 정확히 <code>w=0</code>인 배차에서는 <code>qo=1</code>이었다. 같은 값만 나오는 <code>qo</code> 질문은 해당 후보를 더 나누지 못한다. <code>w≤ε</code>에는 짧게 기다린 주문도 들어가므로 그 가지 전체의 <code>qo</code> 분기는 로그로 확인한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a></span></p>
+<h4 id="s-qo-분기-재검증"><strong class="kmj-insight">곽민재의 인사이트</strong> · 즉시 배차에서 qo 분기는 얼마나 쓰이나</h4>
+<p><strong>곽민재가 발견한 패턴은 주문이 도착하자마자 배차될 때 같은 출발지에 대기 중인 주문이 한 건뿐이라는 것이다.</strong> 곽민재는 다섯 케이스에서 377,415건을 분석했고, 정확히 <code>w=0</code>인 배차에서 <code>qo&gt;1</code>을 관측하지 않았다고 보고했다. 공개 기록에는 케이스별 분모와 답안·대수·시드 조합이 나오지 않는다. 아래는 그 원자료의 내역과 별개로 재실행한 결과다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">출처 · 곽민재의 ppt-prepare</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md#L187">진단 기록 10절</a></p>
+<p>케이스마다 500시드 비용이 가장 낮은 무반려 답안과, 그 답안과 대수가 다른 최저 비용 답안을 골랐다. 기본 수요에서 답안당 시드 <code>5001–5012</code>로 재실행해 실제로 배정된 주문을 셌다. 열의 <code>qo&gt;1</code>은 그 주문과 같은 출발지에서 대기 중인 주문이 두 건 이상이었다는 뜻이다.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="케이스별 즉시 배차와 qo 재현 결과"><table><caption>케이스별 즉시 배차와 qo 재현 결과</caption><thead><tr><th scope="col">케이스</th><th scope="col">AGV 대수</th><th scope="col">전체 배차</th><th scope="col"><code>w=0</code></th><th scope="col"><code>w=0</code>에서 <code>qo&gt;1</code></th><th scope="col"><code>w≤0.005분</code>에서 <code>qo&gt;1</code></th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>21·20</td><td>204,144</td><td>133,705</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">2</th><td>24·25</td><td>116,484</td><td>116,316</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">3</th><td>22·23</td><td>116,484</td><td>112,362</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">4</th><td>18·16</td><td>84,476</td><td>82,187</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">5</th><td>22·21</td><td>124,338</td><td>123,352</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">합계</th><td>—</td><td>645,926</td><td>567,922</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>또한 팀 아카이브의 케이스별 500시드 상위 답안 10개씩을 조사했다. <code>w≤0.005분</code> 가지 아래에 <code>qo</code> 노드를 둔 답안은 C2에서 2개, C4에서 10개, C1·C3·C5에서 0개였다. 민재의 V3 코드는 <code>w≤0.006분</code> 가지에서 새 <code>qo</code> 노드 생성을 제한하고, 방문 기록을 바탕으로 한쪽 분기만 쓰는 노드를 제거한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v3_engine/src/alternating_flow_beam_sa.cpp#L1088">곽민재 V3 탐색 코드</a></p>
+<p>상위 답안 두 개의 <code>qo</code> 노드를 시드 <code>5001–5025</code>에서 따로 확인했다. C4 강건성 1위(<code>76de42acbc69</code>)에서는 주문·차량 후보 쌍의 노드 방문 250,516회가 모두 <code>qo=1</code>이었고, C2 상위안(<code>06d4591f7129</code>)에서도 126,246회 모두 같았다. 해당 노드를 제거한 뒤 두 답안 모두 배차 기록의 해시, 비용(C4 794.2486, C2 610.8396), 반려 0건이 그대로였다. 방문 횟수는 실제 배차 건수와 단위가 다르다.</p>
+<p><strong>설계에 적용할 범위.</strong> 정확히 <code>w=0</code>인 가지에서는 <code>qo</code> 없는 후보를 먼저 볼 근거가 있다. 짧게 기다린 주문까지 넣으면 C5에서 실제 예외가 나왔으므로, <code>w≤ε</code> 가지는 일괄 금지보다 노드별 제거 대조가 적합하다. 재현 범위는 기본 수요와 상위 답안 10개다. 비운 자리에 새 규칙을 넣었을 때 비용이 개선되는지는 별도 검증이 필요하다.</p>
 <h3 id="s-먼-빈-차를-일부러-보내는-이유">4.3 회송 가지가 빈 차를 움직이는 방식</h3>
 <p class="callout"><strong>방금 들어온 주문이 하나면 적재거리는 모든 차량에 같다.</strong> <code>dl</code>은 차량 후보를 나누지 않고 이 주문에 어느 차량 선택 규칙을 쓸지 정한다. 실제로 차량을 가르는 것은 차량마다 다른 <code>de</code>다.</p><figure class="diagram"><figcaption>Case 4 dashboard 789.20 후보에서 회송을 고르는 실제 가지</figcaption><div class="tree-root"><code>w ≤ 0.001</code> · 거의 즉시 배차</div><div class="tree-fork"><div><b>일반 주문</b><section><code>dl &gt; 149.7m</code>이면 <code>de &gt; 95.9m</code> 차량 그룹 우선</section></div><div><b>긴급 주문</b><section>이 회송 가지 대신 해당 트리의 긴급 가지를 따른다.</section></div></div><p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/best/case4-dashboard.csv">원본 CSV</a></p></figure><figure class="diagram"><figcaption>Case 5 예시 · 일반 주문 덕분에 B의 빈 차가 A를 거친다</figcaption><svg class="flow-art" viewBox="0 0 620 245" role="img" aria-label="Case 5 예시 · 일반 주문 덕분에 B의 빈 차가 A를 거친다"><defs><marker id="case5-drive-tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
 <rect class="svg-highlight" x="30" y="73" width="151" height="80" rx="12"/><rect class="svg-box" x="441" y="73" width="151" height="80" rx="12"/>
@@ -321,7 +341,7 @@ nav.toc a.sub{display:none}
 <path class="svg-wire" d="M190 128 H432" marker-end="url(#case5-drive-tip)"/><text class="svg-sub" x="309" y="153">② A에서 적재하고 B로 운반</text>
 <text x="310" y="201">A에 있던 가까운 차는 다음 주문에 쓸 수 있다</text></svg></figure><ul><li>바꾸는 것은 <strong>어느 위치에 있던 빈 차를 이 주문에 배정할지</strong>다. 다음에 그 차가 더 먼 거리를 공차로 이동하는 것은 그 결과다. 주문의 출발지·목적지는 그대로다.</li><li><code>de&gt;95.9m</code>는 115m와 165m를 같은 우선 그룹으로 둔다. 말단에서 그룹 내부는 평가기의 기본 공차거리 오름차순이라 <strong>115m가 먼저</strong>다. 둘 중 어느 것도 최대 거리일 필요가 없다. 우선 그룹에 빈 차가 없으면 45m도 배정될 수 있다.</li><li>일반 주문에 회송 가지를 걸어 긴급 출발지 근처의 차를 남기는 것이 주된 예다. Case 3처럼 일부 긴급 주문의 가까운 차를 양보시키는 별도 가지도 있다.</li></ul><div class="tablewrap" tabindex="0" role="region" aria-label="회송 규칙의 두 거리"><table><thead><tr><th scope="col">Case</th><th scope="col">어떤 주문을 고르나 · 적재거리 dl</th><th scope="col">그 주문에 어느 차를 우선하나 · 공차거리 de</th></tr></thead><tbody><tr><th scope="row">1</th><td>막 들어온 적재거리 50m 이하 주문. 예: STOR-B→PICK</td><td>180m 초과. SHIP에서 빈 차를 불러옴</td></tr><tr><th scope="row">2</th><td>robust의 막 들어온 일반 주문 중 205m 초과</td><td>87.5m 초과 그룹. <code>qo≤2</code> 분기 안에서 적용</td></tr><tr><th scope="row">3</th><td>일반 260m 초과 / 긴급 220m 초과</td><td>일반 140m 초과 / 긴급 20m 초과</td></tr><tr><th scope="row">4</th><td>789.20 후보의 즉시 배차 일반 주문 중 149.7m 초과</td><td>95.9m 초과</td></tr><tr><th scope="row">5</th><td>23대 계열의 막 들어온 일반 주문 중 135m 초과</td><td>150m 초과. B에 있던 차로 A의 주문을 픽업</td></tr></tbody></table></div><p>표의 두 열은 <strong>주문을 고르는 경계</strong>와 <strong>그 주문에 보낼 차량 그룹의 경계</strong>다. 각 방향에서 실제 가능한 거리 구간으로 후보를 만들고 비용으로 선택했다. 예의 45·115·165m는 그룹 비교를 설명하기 위한 숫자다.</p>
 
-<p>민재는 빈 차를 주문 없이 미리 옮기는 방법도 시험했다. 그 대조에서는 공차 이동과 교차로 통과가 늘어 비용이 올랐다. 위 회송 규칙은 실제 일반 주문이 있을 때 그 주문에 먼 쪽의 빈 차를 배정한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 2</span></p>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · 민재는 빈 차를 주문 없이 미리 옮기는 방법도 시험했다. 그 대조에서는 공차 이동과 교차로 통과가 늘어 비용이 올랐다. 위 회송 규칙은 실제 일반 주문이 있을 때 그 주문에 먼 쪽의 빈 차를 배정한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 2</span></p>
 <p><strong>회송은 적용 조건과 함께 평가한다.</strong> C1의 고정 21대 트리에서 <code>dl≤50</code> 아래 <code>de max 180</code>만 남긴 간소화는 기준 대비 −0.01점이었다. 도착 가지의 <code>dl</code> 조건을 없애면 +18.33점이었다. 이 결과는 거리 분기와 상위 주문 조건의 결합 효과다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">C1 가지 제거 대조</a></p>
 <h3 id="s-긴급-꼬리를-줄이는-다른-장치">4.4 긴급 꼬리를 줄이는 다른 장치</h3>
 <figure class="diagram"><figcaption>Case 1의 19대 기준 트리 · 가까운 차와 먼 차에서 긴급 우선이 달라지는 부분</figcaption><div class="tree-root"><code>de(min,65)</code> · 먼저 공차거리</div><div class="tree-fork"><div><b>65m 이하 · 우선</b><section><code>qo&gt;1</code>이면 <strong>긴급 우선</strong></section></div><div><b>65m 초과</b><section><code>dl≤65</code> 및 <code>qo≤1</code>이면 <strong>일반 우선</strong></section></div></div><p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/experiments/case1/best-answer.csv">19대 기준 트리 CSV</a></p></figure>
@@ -330,7 +350,7 @@ nav.toc a.sub{display:none}
 <li>덜 기다린 긴급을 먼저: 긴급 주문끼리는 오래 기다린 주문이 아니라 덜 기다린 주문을 먼저 잡는 나무가 이겼다(Case 1 <code>w min 2.45</code>, Case 4 <code>w min 0.75</code>). 이미 P95보다 늦은 주문을 더 미뤄도 그 주문 때문에 P95가 더 오르지 않을 수 있다. 다만 해당 주문의 대기는 전체 평균 대기에도 들어간다. 그 대신 아직 살릴 수 있는 주문을 구하면 경계선 자체가 내려간다. Case 1에서 두 경계값(2.45, 0.75)은 목표 95백분위(약 5.1분)에서 빈 차 이동시간을 뺀 값과 맞았다.</li>
 <li>먼 빈 차에는 긴급을 미룬다(<code>urg min</code>): C1의 21대 트리에서 원거리 대기 가지의 <code>urg min</code>만 제거하면 500시드 평균 비용이 18.66점 높았다. 가까운 차가 뒤이어 배차될 수 있는 조건에서의 대조다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">원거리 보류 대조</a></li>
 </ul>
-<p>발표에서는 두 규칙을 함께 설명하면 된다. 먼 차는 가까운 일반 주문을 맡아 긴급 주문을 가까운 차량에 남겨 두고, 가까운 차는 아직 늦지 않은 긴급 주문을 골라 95백분위가 더 밀리는 것을 줄인다. 효과는 평균 대기와 긴급 P95를 함께 확인한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 3</span></p>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · 발표에서는 두 규칙을 함께 설명하면 된다. 먼 차는 가까운 일반 주문을 맡아 긴급 주문을 가까운 차량에 남겨 두고, 가까운 차는 아직 늦지 않은 긴급 주문을 골라 95백분위가 더 밀리는 것을 줄인다. 효과는 평균 대기와 긴급 P95를 함께 확인한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 3</span></p>
 <h3 id="s-지도-쪽-병목">4.5 지도 쪽 병목</h3>
 <figure class="diagram"><figcaption>Case 4의 18대 탐색안 · 같은 주문 분류도 통로가 바뀌면 달라진다</figcaption><div class="tree-root"><code>urg</code> · 일반 주문 가지 발췌</div><div class="tree-fork"><div><b>적재거리 111.2m 이하</b><section>기본 배차 비교로 진행</section></div><div><b>적재거리 111.2m 초과</b><section>통로 변경 뒤 S8→S1·S8→S10이 이쪽에 들어오고, <strong>공차거리 90m 초과를 우선</strong>한다.</section></div></div><p class="note">뒤집은 통로에서 두 흐름의 적재거리는 각각 141.2m와 171.2m였다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case4/NOTES.md#L123">방향 변경과 실제 거리</a></p></figure>
 
@@ -339,17 +359,19 @@ nav.toc a.sub{display:none}
 <li>주차 진공: 빈 차가 거의 머물지 않는 스테이션이다. 해당 진단에서 Case 5 A-S1의 유휴 주차 비율은 0.0%였고, 긴급 꼬리 사건의 52.1%가 이곳에서 출발했다. 주차 부족의 단독 효과를 알려면 다른 조건을 고정한 대조가 필요하다.</li>
 <li>꼬리의 원인이 케이스마다 다르다. Case 1은 꼬리 순간의 86%가 놀고 있는 차가 0대(용량 부족)였고, Case 2·3은 80~98%가 놀고 있는 차가 있는데 멀리 고여 있는 경우(공간 편중)였다. Case 1에서 대수가, 나머지에서 먼 차 보내기와 방향이 중요한 이유다.</li>
 </ul>
-<p><strong>적재 이동거리가 짧아도 비용이 오를 수 있다.</strong> 유량×거리의 합(<code>sum_fd</code>)은 적재 이동을 요약한다. 같은 방향에서 빈 차가 긴급 출발지로 돌아가는 시간과 교차로 점유까지 좋아지는지는 시뮬레이션에서 따로 봐야 한다. 민재는 일반 유량의 이동 효율이 크게 나빠지지 않는 후보 중에서 긴급 접근이 좋은 방향을 찾고, 강연결을 유지한 순환 반전도 시험했다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2 · 교차로와 통로 방향</span></p>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · <strong>적재 이동거리가 짧아도 비용이 오를 수 있다.</strong> 유량×거리의 합(<code>sum_fd</code>)은 적재 이동을 요약한다. 같은 방향에서 빈 차가 긴급 출발지로 돌아가는 시간과 교차로 점유까지 좋아지는지는 시뮬레이션에서 따로 봐야 한다. 민재는 일반 유량의 이동 효율이 크게 나빠지지 않는 후보 중에서 긴급 접근이 좋은 방향을 찾고, 강연결을 유지한 순환 반전도 시험했다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2 · 교차로와 통로 방향</span></p>
 <h3 id="s-대수">4.6 대수</h3>
 <figure class="diagram"><figcaption>Case 5의 두 대표 트리 · 차량 대수와 함께 회송 대상도 달라졌다</figcaption><div class="tree-root">막 들어온 주문에 적용하는 가지 발췌</div><div class="tree-fork"><div><b>22대 · robust와 같은 방향 계열</b><section><code>w≤0.1</code> → <code>dl&gt;155m</code> → <strong><code>de&gt;150m</code> 우선</strong></section></div><div><b>23대 · dashboard와 같은 방향 계열</b><section><code>w≤0.01</code> → 일반 주문의 <code>dl&gt;135m</code> → <strong><code>de&gt;150m</code> 우선</strong></section></div></div><p class="note">두 계열에서 확보한 776.10·770.94 답안의 가지다. 정확한 최종 제출 CSV와 구분한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/answer_case5_776.csv">22대 트리</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/cand_77094.csv">23대 트리</a></p></figure>
 
 <p>차 한 대는 15점이다. 전체 평균 대기비가 같을 때 한 대를 줄여 긴급 P95가 0.15분(9초) 늘면, 차량비 절감 15점이 상쇄된다. 강의 공식으로 계산하면 Case 1은 9~16대지만 비용 최적은 21대였다. 그 차이는 대기 비용을 줄이려고 사는 여유 차다. robust 기준에서는 팀의 강건한 답들의 대수를 ±1~2 바꿔 봐도 지금 대수가 모두 최저였다.</p>
 
 <p>실험 D의 대수 시작값은 <strong>분당 주문 수 × 예상 회전시간</strong>을 허용 범위 안의 정수로 옮긴 값이다. 예상 회전시간은 빈 차 이동, 적재 이동, 상하차, 교차로 고정 통과를 포함한다. 교차로 진입 대기는 채점에서 계산한다. 기존 우수 대수의 주변 후보도 같은 점수로 비교한다.</p>
-<h2 id="s-무엇이-점수를-움직였나">5. 무엇이 점수를 움직였나</h2>
-<h3 id="s-레버의-크기">5.1 레버의 크기</h3>
+<h2 id="s-무엇이-점수를-움직였나">5. 공개 리더보드 탐색 (11~15)</h2>
+
+<p>우리 팀은 <a href="#s-무엇이-점수를-움직였나">공개 11~15시드 최적화</a>에서 시작해 <a href="#s-시드-강건성">같은 지도에서 500시드 검증</a>으로 확대했다. 이어 <a href="#s-범용성-검증">다른 지도에서 공통 구조를 쓸 수 있는지</a>를 실험했다. 세 단계는 각각 공개 순위, 새 주문 흐름에서의 강건성, 다른 지도에 대한 이식 가능성을 묻는다.</p>
+<h3 id="s-레버의-크기">5.1 공개 점수에 영향을 준 변수</h3>
 <p>통로 방향이 가장 크다. 같은 시드로 짝을 맞춘 비교에서 Case 3은 나무와 대수를 그대로 두고 통로 계열만 바꿔도 350~430점이 갈렸다. 방향 하나가 교차로를 몇 번 지나는지, 빈 차가 긴급 출발지로 얼마나 빨리 돌아오는지를 정하기 때문이다. 다음이 대수(대당 15점과 긴급 꼬리의 교환), 그다음이 나무 구조이고, 경계값 다듬기가 가장 작다. 경계값 다듬기 이득은 대부분 dashboard 시드 전용이었다.</p>
-<h3 id="s-바닥을-깬-세-가지">5.2 바닥을 깬 세 가지</h3>
+<h3 id="s-바닥을-깬-세-가지">5.2 점수를 낮춘 세 가지 변경</h3>
 <p>기본 탐색이 바닥에 닿은 뒤 다시 내린 방법은 셋이었다.</p>
 <ol>
 <li>순환 통째 뒤집기 (Case 4: 801.44 → 793.82 → 788.95)
@@ -360,7 +382,7 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 방향이 61,536개라 전부 제대로 다듬을 수 없어 값싼 점수로 순위를 매기고 상위만 다듬는다. 원래 기준은 규칙 한 줄로 잰 점수였다. 다듬은 1위 나무를 61,536개 방향 전부에 끼워 다시 순위를 매기자 통로 하나 다른 이웃 방향이 2위로 올라왔고, 그 방향을 다듬어 613.16이 나왔다.</li>
 </ol>
 <p>세 가지 모두 탐색량이 아니라 탐색이 볼 수 있는 범위를 바꾼 것이다.</p>
-<h3 id="s-효과가-없었던-것">5.3 효과가 없었던 것</h3>
+<h3 id="s-효과가-없었던-것">5.3 공개 점수에서 개선되지 않은 시도</h3>
 <ul>
 <li>같은 이웃을 더 많이 보기. Case 1은 4,379만 개, Case 2는 2,689만 개를 GitHub Actions로 더 봤지만 그대로였다.</li>
 <li>현재 상위안의 트리만 반복 탐색하면 통로 방향을 바꿀 때 생기는 개선을 놓친다.</li>
@@ -369,11 +391,61 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 <li>죽은 노드를 채우기. Case 2에서 남는 자리를 채워도 613.619 → 613.615였다.</li>
 </ul>
 
-<h2 id="s-범용성-검증">6. 범용성 검증</h2>
-<p>교수님이 11/25에 케이스마다 다른 알고리즘을 쓰면 범용성이 떨어지니 설명이 있어야 한다고 했다. 이에 대해 공통 탐색 절차, 구조 이식, 새 시드 재검증을 비교하고 스케일링 시작값 실험을 추가했다.</p>
-<h3 id="s-절차는-통했다">6.1 절차는 통했다</h3>
+<h3 id="s-절차는-통했다">5.4 공통 탐색 절차의 재현</h3>
 <p>Case 2~5에 같은 초기 절차를 적용해 예시 기준선보다 비용이 낮은 답을 얻었고, 네 케이스에서 최종 dashboard 개선의 95.2~99.4%가 이 단계에서 나왔다(3.2절). Case 1은 방향을 고정한 별도 탐색이다. 한 케이스에서 통한 도구(순환 뒤집기, 대기 가지 재전수, 넓게 찾기)를 다른 케이스에 그대로 돌렸고, 내려가는 케이스와 그대로인 케이스가 갈렸다. 도구는 공통이고 듣는 곳이 케이스마다 달랐다.</p>
-<h3 id="s-나무는-옮겨지지-않았다-실험-c">6.2 나무는 옮겨지지 않았다 (실험 C)</h3>
+
+<h2 id="s-시드-강건성">6. 같은 지도에서의 시드 강건성</h2>
+<h3 id="s-500시드-비교">6.1 공개 답안과 500시드 답안 비교</h3>
+<p>공개 점수에서 찾은 답안을 공식 주문 분포 그대로 팀 공통 시드 1~500에서 다시 쟀다. 공개와 robust에서 낮은 비용을 내는 답이 다를 수 있어 <a href="#s-케이스별-두-벌의-답">3.1절에서 두 순위를 따로 보관</a>했다. Case 1은 실제 채점에도 별도 시드를 사용한다. 시드가 달라지면 같은 지도에서도 실제 주문 순서가 달라진다.</p>
+
+<h3 id="s-강건한-답은-새-시드에서도-버텼다">6.2 새 시드에서 확인한 순위</h3>
+<p>1~500으로 고른 1위가 우연인지 보려고, 팀 재검증 기록에서 탐색·선발과 구분한 시드 5001~5500으로 다시 쟀다.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="시드 5001~5500의 재검증"><table class="compare"><thead><tr>
+<th scope="col">케이스</th>
+<th scope="col">robust (시드 1~500) 1위</th>
+<th scope="col">새 시드</th>
+<th scope="col">비교안의 robust → 새 시드</th>
+<th scope="col">판정</th>
+</tr>
+</thead><tbody><tr><th scope="row">1</th>
+<td>1180.56</td>
+<td class="num">1181.43</td>
+<td>1180.70 → 1180.37</td>
+<td>뒤집힘</td>
+</tr>
+<tr><th scope="row">2</th>
+<td>603.48</td>
+<td class="num">602.03</td>
+<td>614.11 → 613.85</td>
+<td>유지</td>
+</tr>
+<tr><th scope="row">3</th>
+<td>974.54</td>
+<td class="num">976.37</td>
+<td>974.69 → 976.18</td>
+<td>거의 같음</td>
+</tr>
+<tr><th scope="row">4</th>
+<td>790.42</td>
+<td class="num">789.91</td>
+<td>791.55 → 791.48</td>
+<td>유지</td>
+</tr>
+<tr><th scope="row">5</th>
+<td>774.78</td>
+<td class="num">773.78</td>
+<td>775.54 → 774.36</td>
+<td>유지</td>
+</tr>
+</tbody></table></div>
+<p>Case 2·4·5는 새 시드에서도 순위가 유지됐다. Case 1의 0.14점 차이는 시드를 바꾸자 뒤집혔다. Case 1은 이 별도 묶음에서 비교안이 1.06점 낮았다. Case 3의 0.19점 차이는 이 한 비교에서 우열을 확정할 근거가 약하다.</p>
+
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · 민재의 강건 선발은 여러 시드 묶음에서 평균 비용과 비용이 큰 쪽의 꼬리(CVaR20)를 함께 봤다. 공개 5시드에서 점수가 낮은 답안도 독립 시드에서는 순위가 바뀔 수 있다. 위 표의 팀 재검증은 새 시드에서도 순위가 유지되는지를 묻는다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 5</span></p>
+
+<h2 id="s-범용성-검증">7. 지도 간 트리 범용성</h2>
+<p>같은 탐색 절차를 다시 쓸 수 있는 것과 같은 트리 구조를 다른 지도에 옮길 수 있는 것은 각각 검증했다. 실험 C에서는 기존 트리를 직접 옮겼다. 실험 D에서는 공통 계수부터 케이스별 보정까지 비교했다. 6절의 새 시드는 같은 지도에서의 재현성을 다룬다.</p>
+
+<h3 id="s-나무는-옮겨지지-않았다-실험-c">7.1 그대로 이식한 답안 (실험 C)</h3>
 <p>실험 시점의 케이스별 우수 트리를 경계값까지 그대로 다른 케이스에 옮겼다. 적용 대상의 통로와 대수는 고정했다. 대각선은 당시 기준 답안의 dashboard 점수이고, 나머지는 그 열 기준안 대비 dashboard 비용 증가율이다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/reports/expC-transfer/README.md">실험 C 원본</a></p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="트리 이식 결과"><table class="compare"><thead><tr>
 <th scope="col">나무 ＼ 적용</th>
@@ -420,52 +492,10 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 </tr>
 </tbody></table></div>
 <p>옮긴 트리는 dashboard 비용이 3.7~37.7% 높았다. 이식한 답 중 다수는 초기 예시 규칙보다 비용이 낮았다. 이 비교는 대상 케이스의 방향과 대수를 함께 고정했으므로, 두 변수의 효과를 따로 추정하려면 추가 대조가 필요하다. 공통인 것은 뼈대(4.2~4.3절)이고 노드 수(6~9), 긴급 분기 여부, 대기 가지 모양은 케이스마다 다르다.</p>
-<h3 id="s-강건한-답은-새-시드에서도-버텼다">6.3 강건한 답은 새 시드에서도 버텼다</h3>
-<p>1~500으로 고른 1위가 우연인지 보려고, 팀 재검증 기록에서 탐색·선발과 구분한 시드 5001~5500으로 다시 쟀다.</p>
-<div class="tablewrap" tabindex="0" role="region" aria-label="시드 5001~5500의 재검증"><table class="compare"><thead><tr>
-<th scope="col">케이스</th>
-<th scope="col">robust (시드 1~500) 1위</th>
-<th scope="col">새 시드</th>
-<th scope="col">비교안의 robust → 새 시드</th>
-<th scope="col">판정</th>
-</tr>
-</thead><tbody><tr><th scope="row">1</th>
-<td>1180.56</td>
-<td class="num">1181.43</td>
-<td>1180.70 → 1180.37</td>
-<td>뒤집힘</td>
-</tr>
-<tr><th scope="row">2</th>
-<td>603.48</td>
-<td class="num">602.03</td>
-<td>614.11 → 613.85</td>
-<td>유지</td>
-</tr>
-<tr><th scope="row">3</th>
-<td>974.54</td>
-<td class="num">976.37</td>
-<td>974.69 → 976.18</td>
-<td>거의 같음</td>
-</tr>
-<tr><th scope="row">4</th>
-<td>790.42</td>
-<td class="num">789.91</td>
-<td>791.55 → 791.48</td>
-<td>유지</td>
-</tr>
-<tr><th scope="row">5</th>
-<td>774.78</td>
-<td class="num">773.78</td>
-<td>775.54 → 774.36</td>
-<td>유지</td>
-</tr>
-</tbody></table></div>
-<p>Case 2·4·5는 새 시드에서도 순위가 유지됐다. Case 1의 0.14점 차이는 시드를 바꾸자 뒤집혔다. Case 1은 이 별도 묶음에서 비교안이 1.06점 낮았다. Case 3의 0.19점 차이는 이 한 비교에서 우열을 확정할 근거가 약하다.</p>
 
-<p>민재의 강건 선발은 여러 시드 묶음에서 평균 비용과 비용이 큰 쪽의 꼬리(CVaR20)를 함께 봤다. 공개 5시드에서 점수가 낮은 답안도 독립 시드에서는 순위가 바뀔 수 있다. 위 표의 팀 재검증은 새 시드에서도 순위가 유지되는지를 묻는다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 5</span></p>
-<h3 id="s-스케일링-초기값">6.4 공통 구조와 케이스별 탐색</h3>
+<h3 id="s-스케일링-초기값">7.2 공통 계수와 케이스별 시작값 (실험 D)</h3>
 <p>케이스별 우수 답안에서 서로 다른 구조 10개씩, 총 50개를 뽑았다. 기존 실험 D에서 최종 500시드로 잰 종합 손실 J는 공통 절대 임계값 5.26%, 공통 정규화 계수 6.60%였다. J는 케이스별 답안 대비 평균 손실률과 최악 손실률의 평균이다. <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">기존 500시드 실행</a></p>
-<p><strong>민재 V4 이식 대조.</strong> 대상 지도의 통로 방향과 원본 트리 구조를 고정한 뒤, 스케일링한 시작값에서 임계값과 대수를 40회 평가하며 보정했다. 대상 지도의 민재 V3 답안과 비교하면 C3 트리는 C4에서 <strong>+1.92%</strong>, C5에서 <strong>+2.42%</strong>였고 독립 500시드에서 두 답안 모두 반려가 없었다. 같은 C3 트리를 C2에 옮기면 보정 후 +33.46%, C2 트리를 C5에 옮기면 +25.39%였다. 원본 초기값에 같은 40회 보정 예산을 주는 대조는 없었으므로, 이 결과만으로 초기 스케일링의 기여를 따로 계산할 수 없다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/REPORT.md">V4 원표와 평가 조건</a> <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2 · 트리 이식</span></p>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · <strong>V4 이식 대조.</strong> 대상 지도의 통로 방향과 원본 트리 구조를 고정한 뒤, 스케일링한 시작값에서 임계값과 대수를 40회 평가하며 보정했다. 대상 지도의 민재 V3 답안과 비교하면 C3 트리는 C4에서 <strong>+1.92%</strong>, C5에서 <strong>+2.42%</strong>였고 독립 500시드에서 두 답안 모두 반려가 없었다. 같은 C3 트리를 C2에 옮기면 보정 후 +33.46%, C2 트리를 C5에 옮기면 +25.39%였다. 원본 초기값에 같은 40회 보정 예산을 주는 대조는 없었으므로, 이 결과만으로 초기 스케일링의 기여를 따로 계산할 수 없다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/REPORT.md">V4 원표와 평가 조건</a> <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2 · 트리 이식</span></p>
 <p>후속 실험은 연결, 분기 변수, min/max만 공유한다. 원본 시작값과 지도 규모를 반영한 시작값에 같은 탐색 예산을 주고, 각 지도에서 거리·대기시간·대기건수 임계값, 합법 통로 방향, 대수를 따로 구한다. 거리는 실제 분기가 달라지는 경계만 채점한다. 방향이 바뀌면 거리 경계를 다시 구한다. 대수는 기존 우수 대수와 도착률 × 예상 회전시간 부근을 탐색한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm-robust-expd/experiments/common/five-case/reports/expD-structure-transfer/WIDE.md">실험 설계</a></p>
 <ul>
 <li>공통 검증은 교차로 점유 규칙, 제출 형식, 합법 통로·대수, 비용식과 선택·최종 평가 시드 분리다.</li>
@@ -482,7 +512,20 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 </tbody></table></div>
 <p>환산 비율은 C2의 대표 공차거리 117.55m를 C1의 108.39m로 나눈 값이다. <code>dl</code>은 수요 가중 적재거리, <code>w</code>는 예상 서비스 시간이나 평균 주문 도착 간격, <code>qo</code>는 출발지당 예상 부하의 비율로 시작한다. <code>urg</code>는 0.5로 고정한다. 두 번째 행은 실제로 분기가 변한 사례다. 한 시작안에는 다른 노드의 임계값도 달라지므로 이 행만으로 점수 개선을 설명할 수 없다. <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">파일럿의 starts.csv와 frozen.json</a></p>
 <p>후속 파일럿의 정밀 탐색 구조 9개 × 케이스 5개를 선택 시드에서 비교하면 원본 시작점 18승, 환산 시작점 16승, 동점 11건이다. 동점은 원본을 선택했다. 파일럿의 최종 5시드는 과거 후보 아카이브 평가 범위 안에 있다. 후속 방식의 별도 500시드 <code>warm-full</code> 결과는 아직 없다.</p>
-<h2 id="s-틀렸던-판단과-교훈">7. 틀렸던 판단과 교훈</h2>
+
+<h2 id="s-실험-기록">8. 실험 기록과 남은 질문</h2>
+<h3 id="s-트리-실험-기록">8.1 실험 기록을 누적하는 방법</h3>
+<p>결과가 나온 회차마다 날짜·실행 링크·비교 조건·시드·결과·판정을 한 행씩 추가한다. 실패나 반려도 기록한다. 회차의 전체 후보와 로그는 원자료에서 확인하고, 7절 본문은 비교의 결론이나 적용 범위가 달라질 때 갱신한다. 후속 실험의 설정과 파일럿은 완료된 본실험과 구별해 기록한다.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="지도 간 트리 실험 기록"><table class="compare"><caption>지도 간 트리 실험 기록</caption><thead><tr><th scope="col">실험·상태</th><th scope="col">무엇을 비교했나</th><th scope="col">평가 조건</th><th scope="col">결과와 판정</th><th scope="col">원자료</th></tr></thead><tbody>
+<tr><th scope="row">실험 C · 완료</th><td>타 지도에 구조와 임계값 그대로 이식</td><td>대상 방향·대수 고정, 공개 11~15 기준</td><td>이식 비교 비용 +3.7~37.7%</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/reports/expC-transfer/README.md">실험 C</a></td></tr>
+<tr><th scope="row">실험 D · 공동 계수 본실험 완료</th><td>공통 절대값 vs 공통 정규화</td><td>50개 구조 선별, 15개 정밀 탐색, 별도 최종 500시드</td><td>J 5.26% vs 6.60%. 공통 정규화가 이 비교에서 밀림</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">실행 46455124769</a></td></tr>
+<tr><th scope="row">실험 D · 시작값 파일럿 완료</th><td>원본·정규화 시작점에서 케이스별 보정</td><td>9개 정밀 탐색 구조, 최종 5시드</td><td>선택 비교에서 원본 18승·환산 16승·동점 11건. 본검증 대상</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">실행 46628391664</a></td></tr>
+<tr><th scope="row">곽민재 V4 · 완료</th><td>고정 트리의 케이스별 40회 보정</td><td>1~500 및 5001~5500 평가</td><td>C3→C4 +1.92%, C3→C5 +2.42%, C3→C2 +33.46%. 지도에 따라 차이</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/REPORT.md">V4 보고서</a></td></tr>
+<tr><th scope="row">실험 D · 시작값 본실험 미실행</th><td>원본·환산 시작점에 같은 예산, 케이스별 임계값·방향·대수 탐색</td><td>공식 수요, 선택과 분리한 최종 500시드</td><td>실행 후 평균·최악 손실, J, 반려와 케이스별 승패 기록</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm-robust-expd/experiments/common/five-case/reports/expD-structure-transfer/WIDE.md">warm-full 설정</a></td></tr>
+</tbody></table></div>
+<p>자동 실행은 후보를 확정한 설정과 답안 CSV, 케이스별·시드별 채점 결과, 반려, 기준선, 평가기 버전을 남긴다. 보고서에는 실행 링크와 비교 결과를 연결한다. 분석 도구는 어떤 분기나 방향이 비용을 움직였는지 검증할 다음 대조를 제안할 수 있다.</p>
+
+<h3 id="s-틀렸던-판단과-교훈">8.2 실패한 설계와 다시 확인할 교훈</h3>
 <ul>
 <li>&quot;수학적 전역 최적, 개선 불가.&quot; 초기 기술 보고서(TR-2026-AGV-05)는 Case 3·5를 방향 전수 조사를 근거로 전역 최적이라 했고, Case 1·4도 개선 여지가 1~2점이라 했다. 이후 새 시드 평균으로 Case 3은 1,006에서 976으로, Case 5는 837에서 774로, Case 4는 838에서 790으로 내려갔다. 시드 묶음은 다르지만 차이가 30~60점이라 시드로 설명되지 않는다. 방향을 전수 조사해도 각 방향 위의 나무·대수 탐색이 약하면 전역 최적이 아니고, 국소최적 검증(방법 A)은 그 주변만 보장한다.</li>
 <li>dashboard 점수로 고른 답의 승자의 저주. dashboard 시드에 맞춰 고른 답은 다른 시드에서 체계적으로 나빠졌다(실험 C 당시 Case 3 dashboard 답안은 시드 11~15에서 962.70, robust에서는 978.14). 팀 기록에서 보류 시드 300개 상위 5개가 새 시드 800개에서 모두 역전된 일도 있었다.</li>
@@ -491,7 +534,7 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 <li>순위를 매기는 기준과 최종 기준의 불일치. 방향을 규칙 한 줄로 줄 세우면 다듬은 나무 기준의 좋은 방향이 상위에서 빠진다.</li>
 </ul>
 
-<h2 id="s-한계와-남은-질문">8. 한계와 남은 질문</h2>
+<h3 id="s-한계와-남은-질문">8.3 적용 범위와 남은 질문</h3>
 <ul>
 <li>제출 형식의 한계. 나무가 볼 수 있는 특성은 다섯 개뿐이고, 주문의 출발 구역, 차가 있는 구역, 전체 대기열 길이, 시각은 볼 수 없다. 제출 형식 밖 대조에서 &quot;입고장 주문에는 SHIP의 빈 차를&quot; 규칙 하나만 넣어도 Case 1이 84점(7~10%) 내려갔다. 형식 안에서는 Case 1이 바닥에 가깝다. 실제 AMR 도입에서는 규칙을 다듬는 것보다 배차 시스템에 어떤 정보를 넘기느냐가 더 크다는 뜻이다.</li>
 <li>Case 1의 공유 자식 실험은 웹 검사를 통과했다는 팀 기록이 있다. 팀 제출 명세는 부모가 하나인 트리를 요구하므로, 발표와 제출에는 그 명세를 충족한 답을 사용한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">답안 형식</a></li>
@@ -500,7 +543,7 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 </ul>
 
 <h2 id="s-발표-구성-제안">9. 발표 구성 제안</h2>
-<p><strong>발표의 중심 주장</strong> · 같은 평가 절차로 각 지도에 맞는 답을 찾았고, dashboard 점수와 새 시드에서의 성능을 따로 검증했다.</p>
+<p><strong>발표의 중심 주장</strong> · 공개 리더보드에서 시작해 같은 지도의 500시드 재검증과 다른 지도에서의 트리 이식까지 확인했다. 8절의 전체 실험 기록에서 비교 조건과 결론을 함께 보여줄 사례를 골라 PPT로 옮긴다.</p>
 <p>오프닝에서는 세 가지를 질문한다. 부분 트리가 비슷해 보여도 마지막 분기가 비용을 바꿀 수 있는가, 적재거리가 짧은 방향이 긴급 대기도 줄이는가, 한 지도에서 좋은 트리가 다른 지도에서도 좋은가. 본문에서 트리 성장, 교차로와 회송, 이식 실험으로 차례로 답한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1 · 발표 오프닝</span></p>
 <p>발표는 15분, 질의응답은 3분이다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">팀 발표 요구사항</a></p>
 <div class="tablewrap" tabindex="0" role="region" aria-label="15분 발표 흐름"><table><caption>15분 발표 흐름</caption><thead><tr><th scope="col">시간</th><th scope="col">설명할 내용</th><th scope="col">보고서에서 볼 곳</th></tr></thead><tbody>
@@ -582,6 +625,7 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 </tr>
 </tbody></table></div>
 <p><strong>추가 대조 자료</strong> · <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">실험 D 500시드 본실험</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">시작값 파일럿과 후보 목록</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">회송·긴급 보류 가지 대조</a></p>
+<p>결과를 시간순으로 추가할 때는 <a href="#s-트리-실험-기록">8.1절 실험 기록</a>에 연결한다. 이 부록은 평가 코드, 후보 파일, 실행 링크를 찾는 색인이다.</p>
 <h2 id="s-부록-b-용어">부록 B. 용어</h2>
 <div class="tablewrap" tabindex="0" role="region" aria-label="용어와 평가 기준"><table><thead><tr>
 <th scope="col">용어</th>
@@ -621,16 +665,19 @@ Case 3에서 대기시간 경계 후보가 0.02분에서 0.05분으로 건너뛰
 </tr>
 <tr>
 <td>죽은 노드</td>
-<td>한쪽으로만 가거나 한 번도 방문되지 않아 결과에 영향이 없는 노드</td>
+<td>관측에서 방문되지 않거나 한쪽 분기만 탄 노드. 실제 제거 가능 여부는 같은 시드에서 배차·비용·반려의 변화로 확인한다.</td>
 </tr>
 <tr>
 <td>주차 진공</td>
 <td>빈 차가 거의 머물지 않는 스테이션. 그곳 주문은 늘 먼 데서 차가 와야 함</td>
 </tr>
+<tr><td>트리 이식</td><td>한 지도에서 찾은 노드·연결·우선순위를 다른 지도에 적용해 케이스별 우수 답안과 비교하는 것.</td></tr>
+<tr><td>거리 대표 경계</td><td>서로 다른 숫자가 같은 거리 후보를 두 그룹으로 나눌 때 그 구간을 나타내는 임계값.</td></tr>
+<tr><td>J</td><td>케이스별 기준안 대비 비용 손실률의 평균과 최악 손실률을 반반 합친 실험 D의 비교 지표.</td></tr>
 </tbody></table></div>
 
 </main>
-<footer>11/30 보고서 기준 · <a href="#s-부록-a-자료-지도">실험 기록과 근거</a> · <a href="https://amr-team-14.github.io/AMR_Team_14/tree-viewer/">Case 1~5 배차 트리 뷰어</a></footer>
+<footer>12/01 보고서 기준 · <a href="#s-부록-a-자료-지도">실험 기록과 근거</a> · <a href="https://amr-team-14.github.io/AMR_Team_14/tree-viewer/">Case 1~5 배차 트리 뷰어</a></footer>
 </div>
 <script>
   const contents = document.querySelector('.toc details');
