@@ -6,17 +6,26 @@ const L = require('../../lib.cjs');
 const {rng} = require('../../search.cjs');
 const {evaluateSeeds, initialPool, search, structure} = require('./search.cjs');
 const N = require('./normalize.cjs');
+const W = require('./warm-start.cjs');
 
 const here = __dirname;
 const root = path.resolve(here, '../../../../..');
 const cases = [1, 2, 3, 4, 5];
-const families = ['absolute', 'normalized'];
+const sharedFamilies = ['absolute', 'normalized'];
+const warmFamilies = ['raw_start', 'scaled_start'];
+const familiesFor = manifest => manifest.profile.warm ? warmFamilies : sharedFamilies;
+const resultFamilies = manifest => manifest.profile.warm ? [...warmFamilies, 'best_start'] : sharedFamilies;
 const range = (first, last) => Array.from({length: last - first + 1}, (_, i) => first + i);
 const profiles = {
   pilot: {screen: [26], polish: [31, 32], select: range(151, 155), holdout: range(351, 355),
     screenBudget: 8, polishBudget: 12, finalists: 1, directions: 3, fleetOffsets: [-2, 0, 3], localBudget: 10},
   full: {screen: range(26, 29), polish: range(31, 38), select: range(151, 200), holdout: range(3000001, 3000500),
-    screenBudget: 12, polishBudget: 28, finalists: 2, directions: 6, fleetOffsets: [-4, -2, 0, 3, 8], localBudget: 36}
+    screenBudget: 12, polishBudget: 28, finalists: 2, directions: 6, fleetOffsets: [-4, -2, 0, 3, 8], localBudget: 36},
+  'warm-pilot': {warm: true, screen: [41], polish: [46, 47], select: range(211, 215), holdout: range(401, 405),
+    screenBudget: 6, polishBudget: 9, finalists: 1, directions: 3, fleetOffsets: [-2, 0, 3]},
+  'warm-full': {warm: true, screen: range(41, 44), polish: range(46, 53), select: range(211, 260),
+    holdout: range(4000001, 4000500), screenBudget: 12, polishBudget: 28, finalists: 2,
+    directions: 6, fleetOffsets: [-4, -2, 0, 3, 8]}
 };
 const beta = 0.5;
 const read = file => fs.readFileSync(file, 'utf8');
@@ -33,8 +42,12 @@ const code = [
   path.join(root, 'simulator/internal/inputs.json'), path.join(here, '../../lib.cjs'),
   path.join(here, '../../inputs.json'), path.join(here, '../../ils.cjs'), path.join(here, '../../search.cjs')
 ];
-const codeDigest = () => digest(code.map(file => [path.relative(root, file), L.sha(read(file))]));
+const codeDigest = profile => {
+  const paths = profile.warm ? [...code, path.join(here, 'warm-start.cjs')] : code;
+  return digest(paths.map(file => [path.relative(root, file), L.sha(read(file))]));
+};
 const envs = cases.map(N.environment);
+const warmStats = envs.map(W.mapStats);
 const at = (rows, c) => rows[c - 1];
 const setup = ({dir, fleet}) => ({dir, fleet});
 
@@ -60,7 +73,7 @@ function selectStructures(archive, c) {
 
 function plan(profileName) {
   const profile = profiles[profileName];
-  if (!profile) throw Error('Expected pilot or full');
+  if (!profile) throw Error('Expected pilot, full, warm-pilot or warm-full');
   const seeds = ['screen', 'polish', 'select', 'holdout'].flatMap(k => profile[k]);
   if (new Set(seeds).size !== seeds.length) throw Error('Seed phases overlap');
   const original = read(path.join(root, scorePath));
@@ -72,7 +85,7 @@ function plan(profileName) {
     const pool = initialPool(c, design, design, archive, profile);
     return {baseline: csv, home: setup(design), pool};
   });
-  return {version: 1, profileName, profile, beta, code: codeDigest(), archiveSha: L.sha(original), sources, maps};
+  return {version: 1, profileName, profile, beta, code: codeDigest(profile), archiveSha: L.sha(original), sources, maps};
 }
 
 function evaluate(c, text, seeds, details = false) {
@@ -197,13 +210,50 @@ function publishedModels(manifest, source, family) {
       {de: 'quantile', dl: 'quantile', w: 'arrival', qo: 'load'})] : [])];
 }
 
+function tuneWarm(manifest, source, evaluator, family, budget, salt, rough, select) {
+  const casesFit = cases.map(c => W.tune({
+    source, map: at(manifest.maps, c), env: at(envs, c), stats: warmStats, target: c,
+    family, budget, local: evaluator.local, salt, carried: rough ? [at(rough.model.byCase, c)] : []
+  }));
+  const chosen = casesFit.map((fit, i) => select
+    ? fit.top.map(({design}) => ({design, ...select.local(i + 1, design)}))
+      .sort((a, b) => a.rejected - b.rejected || (a.cost ?? Infinity) - (b.cost ?? Infinity))[0]
+    : fit.top[0]);
+  const model = {byCase: chosen.map(result => result.design)};
+  return {trials: casesFit.reduce((sum, fit) => sum + fit.trials, 0),
+    starts: casesFit.map(fit => fit.starts), top: [{model, ...metrics(chosen, (select || evaluator).baselines)}]};
+}
+
+function bestStarts(variants, select) {
+  const from = [];
+  const byCase = [];
+  const costs = cases.map((_, i) => {
+    const a = variants.raw_start.selected, b = variants.scaled_start.selected;
+    const left = a.costs[i], right = b.costs[i];
+    const useScaled = (right.rejected - left.rejected ||
+      (right.cost ?? Infinity) - (left.cost ?? Infinity)) < 0;
+    from.push(useScaled ? 'scaled_start' : 'raw_start');
+    byCase.push((useScaled ? b : a).model.byCase[i]);
+    return useScaled ? right : left;
+  });
+  return {selected: {model: {byCase, from}, ...metrics(costs, select.baselines)}};
+}
+
+function designFor(source, variant, target) {
+  const {model} = variant.selected;
+  return model.byCase ? at(model.byCase, target)
+    : N.materialize(source.design.nodes, model, at(envs, target), at(model.setups, target));
+}
+
 function qualify(manifest, c) {
   const profile = manifest.profile;
   const screen = evaluator(manifest, 'screen');
+  const families = familiesFor(manifest);
   const rows = at(manifest.sources, c).map(source => ({
     source: source.id,
     byFamily: Object.fromEntries(families.map(family => [family,
-      tune(manifest, source, screen, family, profile.screenBudget, publishedModels(manifest, source, family), 109)]))
+      profile.warm ? tuneWarm(manifest, source, screen, family, profile.screenBudget, 109)
+        : tune(manifest, source, screen, family, profile.screenBudget, publishedModels(manifest, source, family), 109)]))
   }));
   const finalists = new Set(families.flatMap(family => [...rows]
     .sort((a, b) => compare(a.byFamily[family].top[0], b.byFamily[family].top[0]))
@@ -218,12 +268,20 @@ function refine(manifest, q) {
   const chosen = q.finalists.map(id => {
     const source = at(manifest.sources, q.origin).find(x => x.id === id);
     const rough = q.rows.find(row => row.source === id);
-    const variants = Object.fromEntries(families.map(family => {
+    const variants = Object.fromEntries(familiesFor(manifest).map(family => {
+      if (profile.warm) {
+        const fit = tuneWarm(manifest, source, polish, family, profile.polishBudget, 307, rough.byFamily[family].top[0], selection);
+        return [family, {trials: fit.trials, starts: fit.starts, selected: fit.top[0]}];
+      }
       const trained = tune(manifest, source, polish, family, profile.polishBudget,
         rough.byFamily[family].top.map(x => x.model), 307);
       const selected = trained.top.map(result => selection.shared(source, result.model)).sort(compare)[0];
       return [family, {trials: trained.trials, selected}];
     }));
+    if (profile.warm) {
+      variants.best_start = bestStarts(variants, selection);
+      return {source, variants};
+    }
     const local = cases.map(c => tuneLocal(manifest, source, c));
     return {source, variants, local};
   });
@@ -267,20 +325,21 @@ function freeze(manifest, parts) {
     for (const {source, variants, local} of part.chosen) {
       const original = at(manifest.sources, c).find(x => x.id === source.id);
       if (digest(source) !== digest(original)) throw Error('Source changed');
-      for (const family of families) {
-        const {model} = variants[family].selected;
+      for (const family of resultFamilies(manifest)) {
         for (const target of cases) {
-          const design = N.materialize(source.design.nodes, model, at(envs, target), at(model.setups, target));
-          if (structure(target, design) !== source.structure) throw Error('Materialization changed tree');
+          const design = designFor(source, variants[family], target);
+          if (!at(envs, target).direction(design.dir) || structure(target, design) !== source.structure) {
+            throw Error('Invalid setup or changed tree');
+          }
         }
       }
-      if (local.some(({text}, i) => structure(i + 1, L.parseDesign(text)) !== source.structure)) {
+      if (local?.some(({text}, i) => structure(i + 1, L.parseDesign(text)) !== source.structure)) {
         throw Error('Local optimization changed tree');
       }
     }
     return part.chosen;
   });
-  const leaders = Object.fromEntries(families.map(family => [family,
+  const leaders = Object.fromEntries(resultFamilies(manifest).map(family => [family,
     [...chosen].sort((a, b) => compare(a.variants[family].selected, b.variants[family].selected))[0].source.id]));
   return {manifest: expected, chosen, leaders};
 }
@@ -295,12 +354,9 @@ function holdout(manifest, frozen, c) {
   const rows = frozen.chosen.flatMap(({source, variants, local}) => {
     const sets = {
       transfer: transfer(manifest, source, c),
-      local: at(local, c).text,
-      ...Object.fromEntries(families.map(family => {
-        const {model} = variants[family].selected;
-        const design = N.materialize(source.design.nodes, model, at(envs, c), at(model.setups, c));
-        return [family, L.designText(design)];
-      }))
+      ...(local ? {local: at(local, c).text} : {}),
+      ...Object.fromEntries(resultFamilies(manifest).map(family =>
+        [family, L.designText(designFor(source, variants[family], c))]))
     };
     return Object.entries(sets).map(([arm, text]) => {
       if (structure(c, L.parseDesign(text)) !== source.structure) throw Error('Answer structure changed');
@@ -315,22 +371,34 @@ const csv = (rows) => rows.map(row => row.map(value => value == null ? '' :
   '"' + String(value).replaceAll('"', '""') + '"').join(',')).join('\n') + '\n';
 
 function report(manifest, frozen, selections, grades, dir) {
-  const arms = ['transfer', 'local', ...families];
+  const families = resultFamilies(manifest);
+  const arms = ['transfer', ...(manifest.profile.warm ? [] : ['local']), ...families];
+  const testedFamilies = familiesFor(manifest);
+  const starts = [['source', 'phase', 'arm', 'target', 'kind', 'w_scale', 'fleet', 'fleet_estimate',
+    'cycle_minutes', 'arrival_per_minute', 'direction', 'thresholds', 'training_cost', 'rejected']];
+  const recordStarts = (source, phase, arm, byCase) => byCase.forEach((rows, i) => {
+    for (const row of rows) starts.push([source, phase, arm, i + 1, row.kind, row.timing, row.design.fleet,
+      row.fleetEstimate, row.cycleMinutes, row.arrivalRate, row.design.dir,
+      row.design.nodes.map(node => node.th).join('|'), row.cost, row.rejected]);
+  });
   const answers = path.join(dir, 'answers');
   fs.mkdirSync(answers);
   const candidates = [['source', 'origin', 'archive_rank', 'archive_cost', 'answer_sha12', 'tree_sha256',
-    'promoted', 'absolute_screen_J', 'normalized_screen_J', 'absolute_rejected', 'normalized_rejected']];
+    'promoted', ...testedFamilies.map(f => f + '_screen_J'), ...testedFamilies.map(f => f + '_rejected')]];
   for (const q of selections) for (const row of q.qualification.rows) {
     const source = at(manifest.sources, q.origin).find(x => x.id === row.source);
-    const a = row.byFamily.absolute.top[0], n = row.byFamily.normalized.top[0];
+    const scores = testedFamilies.map(f => row.byFamily[f].top[0]);
     candidates.push([source.id, source.origin, source.historicalRank, source.historicalCost, source.answer, source.structure,
-      q.qualification.finalists.includes(source.id), a.objective, n.objective, a.rejected, n.rejected]);
+      q.qualification.finalists.includes(source.id), ...scores.map(x => x.objective), ...scores.map(x => x.rejected)]);
+    if (manifest.profile.warm) {
+      for (const f of testedFamilies) recordStarts(source.id, 'screen', f, row.byFamily[f].starts);
+    }
   }
   const perCase = [['source', 'arm', 'target', 'holdout_cost', 'historical_cost', 'loss', 'rejected']];
   const perSeed = [['source', 'arm', 'target', 'seed', 'cost', 'rejection']];
   const models = [['source', 'arm', 'selection_J', 'holdout_J', 'holdout_mean_loss', 'holdout_worst_loss', 'holdout_rejected']];
-  const summary = ['# 배차 트리 정규화 실험', '',
-    manifest.profileName === 'pilot' ? '파일럿. 이 점수는 파이프라인 확인용이다.' : '후보 확정 후 별도 500개 시드로 평가했다.',
+  const summary = [manifest.profile.warm ? '# 스케일링 초기값 비교 실험' : '# 배차 트리 정규화 실험', '',
+    manifest.profile.holdout.length < 500 ? '파일럿. 이 점수는 파이프라인 확인용이다.' : '후보 확정 후 별도 500개 시드로 평가했다.',
     '', `케이스별 후보 10개 × 5, 정밀 탐색에 진출한 구조 ${frozen.chosen.length}개.`,
     '', '## 선택 시드에서 확정한 비교 대상', '',
     '| 모드 | 구조 | C1 | C2 | C3 | C4 | C5 | 평균 손실 | 최악 손실 | J | 반려 |',
@@ -359,7 +427,19 @@ function report(manifest, frozen, selections, grades, dir) {
   }
   summary.push('', '손실률은 대상 지도 기존 공동 탐색 답안의 동일 시드 비용을 기준으로 계산했다.',
     'J는 평균 손실률과 최악 손실률에 각각 0.5를 곱해 더한 값이다. 반려가 있으면 J는 비운다.',
-    '두 모드의 대표는 선택 시드에서 고정했고, 최종 시드 결과는 평가에만 사용했다.', '');
+    '각 모드의 대표는 선택 시드에서 고정했고, 최종 시드 결과는 평가에만 사용했다.', '');
+  if (manifest.profile.warm) {
+    for (const {source, variants} of frozen.chosen) {
+      for (const f of testedFamilies) recordStarts(source.id, 'polish', f, variants[f].starts);
+    }
+    write(path.join(dir, 'starts.csv'), csv(starts));
+    summary.push(
+      '## 검증과 해석의 역할', '',
+      '- 코드가 구조·합법 방향·허용 대수와 시드 분리를 검증한다. 원본과 스케일링 시작점은 같은 예산으로 비교한다.',
+      '- 스케일링은 초기화에 사용한다. 이후 지도마다 거리·시간·대기건수 임계값, 방향과 대수를 독립 튜닝했다.',
+      '- best_start는 선택 시드에서 지도별로 고른 시작 방식의 결과를 모았다. 종합 지표는 후보 비교와 집계에 사용했다.',
+      '- AI의 역할은 이 자료를 받았을 때 비용의 원인을 해석하고 분기 제거·대수 변경 같은 다음 대조를 제안하는 것이다. 이 실험의 점수와 채택은 코드가 계산했다.', '');
+  }
   write(path.join(dir, 'candidates.csv'), csv(candidates));
   write(path.join(dir, 'results.csv'), csv(perCase));
   write(path.join(dir, 'per_seed.csv'), csv(perSeed));
@@ -368,7 +448,7 @@ function report(manifest, frozen, selections, grades, dir) {
 }
 
 const [command, out, argument] = process.argv.slice(2);
-if (!out) throw Error('Usage: wide.cjs plan|search|freeze|evaluate|report OUTPUT [pilot|full|CASE]');
+if (!out) throw Error('Usage: wide.cjs plan|search|freeze|evaluate|report OUTPUT [pilot|full|warm-pilot|warm-full|CASE]');
 const output = path.resolve(out);
 const save = (name, value) => write(path.join(output, name), data(value));
 const load = name => readJson(path.join(output, name));
@@ -378,7 +458,7 @@ if (command === 'plan') {
   save('manifest.json', plan(argument));
 } else {
   const manifest = load('manifest.json');
-  if (manifest.code !== codeDigest()) throw Error('Code changed after planning');
+  if (manifest.code !== codeDigest(manifest.profile)) throw Error('Code changed after planning');
   const selectionName = c => `selection-${c}.json`;
   const resultName = c => `evaluation-${c}.json`;
   if (command === 'search' || command === 'evaluate') {
