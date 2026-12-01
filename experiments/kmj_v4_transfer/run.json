@@ -1,0 +1,46 @@
+{
+  "experiment_id": "kmj_v4_transfer",
+  "date": "2026-12-01",
+  "branch": "kmj",
+  "purpose": "Case 2(urg 루트) 트리 구조의 타 케이스 무튜닝 이식 실패 원인 정량 분해(Ablation Waterfall) 및 Dual-Regime(w 루트) 구조 기반 Zero-shot vs Low-shot(40회) 전이 비교 검증",
+  "simulator": {
+    "path": "simulator/score.cjs",
+    "git_commit": "7926d0db8039d51a99529ee2670bfd7bb16b0812"
+  },
+  "sources": [
+    "experiments/case2/KMJ-1127-V3-C2/answer.csv",
+    "experiments/case3/KMJ-1127-V3-C3/answer.csv"
+  ],
+  "seeds": {
+    "micro_calibration_tuning": "1-30",
+    "robust_benchmark": "1-500",
+    "independent_oos": "5001-5500"
+  },
+  "aggregation": "pooled_cost (cAGV*n + cW*rate*mean(ws) + cU*u95)",
+  "verified_outputs": {
+    "c3_to_c4_micro40": {
+      "case": 4,
+      "fleet": 17,
+      "s500": 806.7742,
+      "oos_5001_5500": 806.6996,
+      "rejected": [],
+      "dispatch_count_s500": 1755791,
+      "dispatch_sha256_s500": "f8b173947ae35fd03800cd5208a5580d3060d0d8248ba4d2109ea5f166fdfef4"
+    },
+    "c3_to_c5_micro40": {
+      "case": 5,
+      "fleet": 21,
+      "s500": 794.5039,
+      "oos_5001_5500": 792.5116,
+      "rejected": [],
+      "dispatch_count_s500": 2581028,
+      "dispatch_sha256_s500": "ab5fd2fe4c3644f0972ed4ed33fdd396ca55d34427382d800d9bb4bd4122a0df"
+    }
+  },
+  "reproduce_commands": [
+    "node experiments/kmj_v4_transfer/analyze_physics.cjs",
+    "node experiments/kmj_v4_transfer/run_experiment.cjs",
+    "node simulator/score.cjs 4 experiments/kmj_v4_transfer/answers/c3_to_c4_micro40.csv 1 500 --trace",
+    "node simulator/score.cjs 5 experiments/kmj_v4_transfer/answers/c3_to_c5_micro40.csv 1 500 --trace"
+  ]
+}
