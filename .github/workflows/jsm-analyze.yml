@@ -1,13 +1,6 @@
-name: JSM Claude analysis
-# Analyzes Case 3-5 results with Claude Code on the owner's subscription (CLAUDE_CODE_OAUTH_TOKEN from `claude setup-token`).
-# Runs (1) right after "JSM overnight experiments" finishes (called from jsm-five-case.yml),
-#      (2) when collected results (GitHub + Kaggle) are pushed to jsm, or when this workflow/prompt changes.
-# Before analysis, every jsm-five-case run whose artifacts are not yet in the repo is downloaded into
-# experiments/common/five-case/raw/github/<run_id>/ (artifacts expire after 30 days; this keeps them).
-# digest.cjs then computes every number deterministically (coverage, public/held-out stats, CRN paired tests with
-# Holm, screening subset, one-factor effects, OCBA) into digest.json and writes the basic report (basic.md).
-# Claude writes only the deep analysis (deep.md) from digest.json and insights/known-insights.md. A plain git step commits archive, digest, state,
-# report and insights file to jsm (Claude never computes, commits or pushes).
+name: JSM GPT analysis
+# GitHub/Kaggle results are archived and scored by deterministic code.
+# The OpenAI Responses API interprets the digest and returns a bounded experiment proposal.
 on:
   workflow_call:
   push:
@@ -19,6 +12,7 @@ on:
       - 'experiments/common/five-case/raw/**'
       - 'experiments/JSM/five-case/raw/**'
       - 'experiments/common/five-case/claude-analysis-prompt.md'
+      - 'experiments/common/five-case/gpt-analysis.cjs'
       - '.github/workflows/jsm-analyze.yml'
       - 'experiments/common/five-case/digest.cjs'
       - 'experiments/common/five-case/team-gather.cjs'
@@ -30,10 +24,31 @@ concurrency:
   group: jsm-analyze
   cancel-in-progress: false
 jobs:
+  check-openai:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[gpt check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    environment: claude-jsm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments/common/five-case
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check OpenAI API access
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: node experiments/common/five-case/gpt-analysis.cjs --check
   analyze:
+    if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[gpt check]')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    # Secrets live in the 'claude-jsm' environment, which only the jsm branch may use (Settings > Environments).
+    # The existing jsm environment controls secret access and allowed branches.
     environment: claude-jsm
     steps:
       - uses: actions/checkout@v6
@@ -87,33 +102,27 @@ jobs:
         id: gate
         run: |
           N=$(( ${{ steps.team.outputs.new || 0 }} + ${{ steps.digest.outputs.new || 0 }} ))
-          if [ "$N" -gt 0 ] || [ "${{ github.event_name }}" = "push" -a -n "$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E 'claude-analysis-prompt|jsm-analyze|kick.txt' )" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "run=0" >> "$GITHUB_OUTPUT"; fi
+          if [ "$N" -gt 0 ] || [ "${{ github.event_name }}" = "push" -a -n "$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E 'claude-analysis-prompt|gpt-analysis|jsm-analyze|kick.txt' )" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "run=0" >> "$GITHUB_OUTPUT"; fi
           echo "새 결과 파일 ${{ steps.digest.outputs.new }}개, 새 팀 답안 ${{ steps.team.outputs.new }}개"
-      - name: Install Claude Code
-        if: steps.gate.outputs.run == '1'
-        run: npm install -g @anthropic-ai/claude-code
-      - name: Deep analysis (AI)
+      - name: Deep analysis (OpenAI)
+        id: gpt
         if: steps.gate.outputs.run == '1'
         continue-on-error: true
         env:
-          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           RUN: ${{ github.run_id }}
-        run: |
-          claude -p "$(cat experiments/common/five-case/claude-analysis-prompt.md)" \
-            --allowedTools "Read,Glob,Grep,Write" \
-            --model "${{ vars.CLAUDE_MODEL || 'opus' }}" --effort "${{ vars.CLAUDE_EFFORT || 'high' }}" --max-turns 60 --output-format json > claude-log.json
-          # usage of this run (model, turns, tokens) appended to reports/usage.jsonl
-          node experiments/common/five-case/usage-log.cjs claude-log.json
-          test -s deep.md
-      - name: Combine report (code basic + AI deep)
+        run: node experiments/common/five-case/gpt-analysis.cjs
+      - name: Combine report (code basic + GPT deep)
         if: steps.gate.outputs.run == '1'
-        env:
-          RUN: ${{ github.run_id }}
         run: |
           cp basic.md report.md
-          if [ -s deep.md ]; then printf '\n---\n\n' >> report.md; cat deep.md >> report.md
-          else printf '\n---\n\n> 심화 분석(AI) 실패: claude-log.json 확인\n' >> report.md; fi
-          node experiments/common/five-case/usage-log.cjs --last-line >> report.md
+          printf '\n---\n\n' >> report.md
+          if [ -s deep.md ] && [ -s next.json ]; then
+            cat deep.md gpt-usage.md >> report.md
+          else
+            echo '> GPT 심화 분석 기록 없음. Actions의 Deep analysis (OpenAI) 단계 확인.' >> report.md
+          fi
       - name: Top answers board with tree pictures (no AI)
         if: steps.gate.outputs.run == '1'
         continue-on-error: true
@@ -135,7 +144,9 @@ jobs:
           DIR=experiments/common/five-case/reports
           NAME="$(TZ=Asia/Seoul date +%m%d-%H%M)-run${{ github.run_id }}"
           mkdir -p "$DIR"; cp report.md "$DIR/$NAME.md"; cp digest.json "$DIR/digest-latest.json"
-          node experiments/common/five-case/digest.cjs --save-state --out /dev/null
+          if [ -s next.json ]; then
+            node experiments/common/five-case/digest.cjs --save-state --out /dev/null
+          fi
           node experiments/common/five-case/readme-board.cjs > /dev/null
           node experiments/common/five-case/top-board.cjs > /dev/null
           git config user.name "github-actions[bot]"
@@ -148,12 +159,12 @@ jobs:
             for f in "$DIR/$NAME.md" insights/known-insights.md insights/TOP.md insights/trees "$DIR/digest-latest.json" "$DIR/digest-state.json" "$DIR/usage.jsonl" experiments/common/five-case/raw/github experiments/common/five-case/team/scores.json README.md best; do
               if [ -e "$f" ]; then git add -f "$f"; fi
             done
-            git commit -q -m "Claude analysis $NAME [skip ci]" && git push origin HEAD:jsm && exit 0
+            git commit -q -m "GPT analysis $NAME [skip ci]" && git push origin HEAD:jsm && exit 0
             sleep $((i*5))
           done
           exit 1
       - name: Start the next experiment (AI proposal, code limits)
-        if: always() && github.ref == 'refs/heads/jsm' && steps.gate.outputs.run == '1' && hashFiles('next.json') != ''
+        if: always() && github.ref == 'refs/heads/jsm' && steps.gpt.outcome == 'success' && hashFiles('next.json') != ''
         env:
           GH_TOKEN: ${{ github.token }}
           HAS_PAT: ${{ secrets.JSM_PUSH_TOKEN != '' }}
@@ -163,12 +174,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: claude-report-${{ github.run_id }}-${{ github.run_attempt }}
+          name: gpt-report-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             report.md
             deep.md
             next.json
             digest.json
-            claude-log.json
+            gpt-log.json
           if-no-files-found: warn
           retention-days: 30

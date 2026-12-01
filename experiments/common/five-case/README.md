@@ -1,6 +1,6 @@
 # 다섯 케이스 자동 실험 (jsm)
 
-실험 → 수집·채점 → 분석 → 다음 실험이 GitHub Actions에서 스스로 이어지는 시스템이다. 숫자는 전부 코드가 계산하고, AI(Claude)는 해석과 다음 실험 선택만 한다.
+실험 → 수집·채점 → 분석 → 다음 실험이 GitHub Actions에서 스스로 이어지는 시스템이다. 숫자는 전부 코드가 계산하고, GPT가 결과를 해석하고 다음 실험을 제안한다.
 
 ## 결과를 보는 곳
 
@@ -23,7 +23,7 @@
 ② 보관           jsm-analyze.yml     Actions 결과를 raw/github/<run_id>/에 보관
 ③ 팀 답안 수집    team-gather.cjs     모든 브랜치 답안 + jsm 탐색 결과 → 11-15, 1-500으로 재채점 → team/scores.json
 ④ 통계·기본 보고  digest.cjs          두 순위, 같은 시드 대응 비교, 요인 효과 → digest.json, basic.md
-⑤ 심화 분석 (AI) claude -p           digest.json·known-insights.md를 읽고 deep.md, known-insights.md, next.json
+⑤ 심화 분석 (AI) gpt-analysis.cjs    OpenAI Responses API로 deep.md, known-insights.md, next.json 작성
 ⑥ 게시판         readme-board.cjs    README 최고 기록 표, best/
                  top-board.cjs       insights/TOP.md, render-trees.cjs로 트리 PNG (docs/tree-viewer 사용)
 ⑦ 다음 실험      next-plan.cjs       next.json 검사·상한 → jobs/auto-*.jsonl
@@ -43,11 +43,11 @@
 | `digest.cjs` | 모든 통계와 기본 보고서 |
 | `next-plan.cjs`, `start-next.sh` | AI 제안을 실험 목록으로, 상한·간격 적용 후 푸시 |
 | `readme-board.cjs`, `top-board.cjs`, `render-trees.cjs` | README 표, TOP.md, 트리 그림 |
-| `usage-log.cjs` | AI 사용량 기록 |
+| `gpt-analysis.cjs` | 구조화된 GPT 응답, 사용량 기록, OpenAI 연결 확인 |
 | `summarize-batch.cjs` | 실험 회차의 계획·반환·실패 요약(summary.json) |
 | `collect.cjs`, `kaggle-pack.cjs`, `results.cjs` | 로컬 루틴: Kaggle 작업 묶기, 결과 회수 → raw/, caseN/JSM-*.csv |
 | `plan3.cjs` | 지정 후보를 시드 단계(screen/confirm/final)로 평가하는 작업 목록 |
-| `claude-analysis-prompt.md` | AI 지시문 |
+| `claude-analysis-prompt.md` | 기존 분석 지시문. GPT 호출에서도 재사용 |
 | `team/leaderboard.json` | 저장소에 답안이 없는 리더보드 기록(손으로 적음) |
 | `kick.txt`, `kick.md` | 멈춘 루프 다시 시작 |
 | `archive/` | 이미 실행이 끝난 일회성 계획 스크립트(B1·B2·overnight). `experiments/common/five-case`에서 `node archive/<파일>`로 실행 |
@@ -56,9 +56,10 @@
 
 | 변수 | 기본 | 뜻 |
 |---|---|---|
-| `CLAUDE_MODEL` | opus | 분석 모델 |
-| `CLAUDE_EFFORT` | high | 분석 effort |
+| `OPENAI_MODEL` | `gpt-6.2-sol` | OpenAI 분석 모델 |
 | `AUTO_MIN_GAP_MIN` | 0 (없음) | 실험 시작 간격(분). 0이면 분석이 끝나는 대로 바로 다음 실험 |
 | `AUTO_MAX_PER_DAY` | 0 (없음) | 24시간 실험 상한. 0이면 상한 없음 |
 
-시크릿: `CLAUDE_CODE_OAUTH_TOKEN`(구독 토큰), `JSM_PUSH_TOKEN`(다음 실험 푸시용 PAT).
+`claude-jsm` 환경의 `OPENAI_API_KEY`에 OpenAI 프로젝트 API 키를 등록한다. 다음 실험 푸시에는 `JSM_PUSH_TOKEN`을 사용한다. API 키가 없거나 호출이 실패하면 코드 기반 기본 보고서를 생성한다.
+
+`jsm`에서 `kick.txt`를 변경한 커밋 메시지에 `[gpt check]`를 넣으면 연결 확인 작업만 실행한다. 일반 분석 시작에는 태그 없이 `kick.txt`를 변경한다. 연결 확인은 지정한 모델에 짧은 요청 한 건을 보낸다.
