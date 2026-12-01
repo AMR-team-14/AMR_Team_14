@@ -1,0 +1,24 @@
+{
+  "experiment_id": "kmj_v5_ocba_ils",
+  "date": "2026-12-01",
+  "branch": "kmj",
+  "purpose": "Domain-specific w-root + de,max catalyst backbone combined with Beam Search, ILS, and OCBA across Cases 1-5",
+  "binary": "bin/ocba_ils_beam.exe",
+  "source": "src/ocba_ils_beam.cpp",
+  "simulator": {
+    "path": "simulator/score.cjs",
+    "git_commit": "7926d0db8039d51a99529ee2670bfd7bb16b0812"
+  },
+  "seeds": {
+    "beam_screen": "1-24",
+    "ils_tuning": "1-48",
+    "ocba_selection": "1-500",
+    "official_verify": "1-500",
+    "independent_oos": "5001-5500"
+  },
+  "reproduce_commands": [
+    "g++ -O2 -fopenmp -std=c++20 -Isrc -Wall -Wextra -s -o bin/ocba_ils_beam.exe src/ocba_ils_beam.cpp",
+    ".\\bin\\ocba_ils_beam.exe",
+    "node team_share/simulator/score.cjs 1 team_share/experiments/kmj_v5_ocba_ils/answers/c1_v5.csv 1 500 --trace"
+  ]
+}
