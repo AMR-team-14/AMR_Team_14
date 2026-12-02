@@ -1,1 +1,1 @@
-Claude API connectivity check
+OpenAI connectivity check
