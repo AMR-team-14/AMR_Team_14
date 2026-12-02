@@ -124,7 +124,9 @@ async function request(fetcher, key, model, input, instructions, format) {
   });
   if (!response.ok) {
     const id = response.headers.get('request-id') || 'unavailable';
-    throw Error(`Claude HTTP ${response.status} (request ${id})`);
+    const detail = await response.json().catch(() => ({}));
+    const message = String(detail.error?.message || '').slice(0, 300);
+    throw Error(`Claude HTTP ${response.status}: ${message} (request ${id})`);
   }
   return response.json();
 }
