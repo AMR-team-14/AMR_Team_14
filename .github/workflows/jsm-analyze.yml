@@ -1,4 +1,4 @@
-name: JSM Claude API analysis
+name: JSM GPT analysis
 # GitHub/Kaggle results are archived and scored by deterministic code.
 # The OpenAI Responses API interprets the digest and returns a bounded experiment proposal.
 on:
@@ -39,10 +39,10 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '22'
-      - name: Check Claude API access
+      - name: Check OpenAI API access
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
         run: node experiments/common/five-case/gpt-analysis.cjs --check
   analyze:
     if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[gpt check]')) }}
@@ -104,13 +104,13 @@ jobs:
           N=$(( ${{ steps.team.outputs.new || 0 }} + ${{ steps.digest.outputs.new || 0 }} ))
           if [ "$N" -gt 0 ] || [ "${{ github.event_name }}" = "push" -a -n "$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E 'claude-analysis-prompt|gpt-analysis|jsm-analyze|kick.txt' )" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "run=0" >> "$GITHUB_OUTPUT"; fi
           echo "새 결과 파일 ${{ steps.digest.outputs.new }}개, 새 팀 답안 ${{ steps.team.outputs.new }}개"
-      - name: Deep analysis (Claude API)
+      - name: Deep analysis (OpenAI)
         id: gpt
         if: steps.gate.outputs.run == '1'
         continue-on-error: true
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
           RUN: ${{ github.run_id }}
         run: node experiments/common/five-case/gpt-analysis.cjs
       - name: Combine report (code basic + GPT deep)
@@ -121,7 +121,7 @@ jobs:
           if [ -s deep.md ] && [ -s next.json ]; then
             cat deep.md gpt-usage.md >> report.md
           else
-            echo '> Claude 심화 분석 기록 없음. Actions의 Deep analysis (Claude API) 단계 확인.' >> report.md
+            echo '> GPT 심화 분석 기록 없음. Actions의 Deep analysis (OpenAI) 단계 확인.' >> report.md
           fi
       - name: Top answers board with tree pictures (no AI)
         if: steps.gate.outputs.run == '1'

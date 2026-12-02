@@ -65,12 +65,12 @@ function context(data, findings) {
 }
 
 function parseResult(reply) {
-  const content = reply.content || [];
-  if (reply.stop_reason !== 'end_turn' || content.some(item => item.type === 'refusal')) {
-    throw Error(`Claude response is incomplete or declined (status ${reply.stop_reason || 'unknown'})`);
+  const content = (reply.output || []).filter(item => item.type === 'message').flatMap(item => item.content || []);
+  if (reply.status !== 'completed' || content.some(item => item.type === 'refusal')) {
+    throw Error(`OpenAI response is incomplete or declined (status ${reply.status || 'unknown'})`);
   }
-  const text = content.filter(item => item.type === 'text').map(item => item.text).join('');
-  if (!text) throw Error('Claude returned no structured result');
+  const text = content.filter(item => item.type === 'output_text').map(item => item.text).join('');
+  if (!text) throw Error('OpenAI returned no structured result');
   const {deep, knownInsights, newFindings, decision, reason, experiments} = JSON.parse(text);
   if (!deep?.trim() || !knownInsights?.trim() || !reason?.trim() || !['run', 'stop'].includes(decision) ||
       !Array.isArray(newFindings) || newFindings.length > 8 || !Array.isArray(experiments) || experiments.length > 12 || (decision === 'run') !== (experiments.length > 0)) {
@@ -111,40 +111,36 @@ function appendFindings(proposed, previous, data) {
 }
 
 async function request(fetcher, key, model, input, instructions, format) {
-  const cleanSchema = JSON.parse(JSON.stringify(schema, (key, value) =>
-    ['minimum', 'maximum', 'minItems', 'maxItems'].includes(key) ? undefined : value));
-  const response = await fetcher('https://api.anthropic.com/v1/messages', {
+  const response = await fetcher('https://api.openai.com/v1/responses', {
     method: 'POST', redirect: 'error', signal: AbortSignal.timeout(240000),
-    headers: {'x-api-key': key, 'anthropic-version': '2023-06-01', 'content-type': 'application/json'},
+    headers: {Authorization: `Bearer ${key}`, 'Content-Type': 'application/json'},
     body: JSON.stringify({
-      model, max_tokens: format ? 14000 : 128, system: instructions,
-      messages: [{role: 'user', content: input}],
-      ...(format ? {output_config: {format: {type: 'json_schema', schema: cleanSchema}}} : {})
+      model, input, instructions, store: false, max_output_tokens: format ? 14000 : 512,
+      ...(format ? {text: {format: {type: 'json_schema', name: 'amr_analysis', strict: true, schema}}} : {reasoning: {effort: 'low'}})
     })
   });
   if (!response.ok) {
-    const id = response.headers.get('request-id') || 'unavailable';
-    const detail = await response.json().catch(() => ({}));
-    const message = String(detail.error?.message || '').slice(0, 300);
-    throw Error(`Claude HTTP ${response.status}: ${message} (request ${id})`);
+    const id = response.headers.get('x-request-id') || 'unavailable';
+    throw Error(`OpenAI HTTP ${response.status} (request ${id})`);
   }
   return response.json();
 }
 
 async function run(fetcher = fetch, args = process.argv.slice(2)) {
-  const key = process.env.ANTHROPIC_API_KEY?.trim();
+  const key = process.env.OPENAI_API_KEY?.trim();
   if (!key) {
-    if (args[0] === '--check') throw Error('ANTHROPIC_API_KEY is not configured');
-    console.log('ANTHROPIC_API_KEY 없음. GPT 심화 분석 생략');
+    if (args[0] === '--check') throw Error('OPENAI_API_KEY is not configured');
+    console.log('OPENAI_API_KEY 없음. GPT 심화 분석 생략');
     return;
   }
-  const model = process.env.ANTHROPIC_MODEL || 'claude-sonnet-4-6';
+  const model = process.env.OPENAI_MODEL || 'gpt-6.2-sol';
   if (args[0] === '--check') {
     const reply = await request(fetcher, key, model, 'Reply with OK.', 'Connectivity check.', false);
-    if (reply.stop_reason !== 'end_turn' || !reply.content?.some(item => item.type === 'text' && item.text?.trim())) {
-      throw Error('Claude connectivity check did not produce output');
+    if (reply.status !== 'completed' || !reply.output?.some(item =>
+      item.type === 'message' && item.content?.some(part => part.type === 'output_text' && part.text?.trim()))) {
+      throw Error('OpenAI connectivity check did not produce output');
     }
-    console.log(`Claude API check succeeded with ${reply.model}`);
+    console.log(`OpenAI API check succeeded with ${reply.model}`);
     return;
   }
   const instructions = [
@@ -162,17 +158,17 @@ async function run(fetcher = fetch, args = process.argv.slice(2)) {
   const result = parseResult(reply);
   const usage = reply.usage || {};
   const row = {
-    at: new Date().toISOString(), run: process.env.RUN || null, provider: 'anthropic',
+    at: new Date().toISOString(), run: process.env.RUN || null, provider: 'openai',
     models: [reply.model || model], turns: 1, seconds: Math.round((performance.now() - start) / 1000),
-    input: usage.input_tokens ?? null, cacheRead: usage.cache_read_input_tokens ?? null,
-    output: usage.output_tokens ?? null, reasoning: null ?? null
+    input: usage.input_tokens ?? null, cacheRead: usage.input_tokens_details?.cached_tokens ?? null,
+    output: usage.output_tokens ?? null, reasoning: usage.output_tokens_details?.reasoning_tokens ?? null
   };
   writeJson('gpt-log.json', {id: reply.id, status: reply.status, usage: row});
   fs.mkdirSync(path.dirname(usageFile), {recursive: true});
   fs.appendFileSync(usageFile, JSON.stringify(row) + '\n');
   fs.writeFileSync('deep.md', result.deep.trimEnd() + '\n');
   fs.writeFileSync('insights/known-insights.md', result.knownInsights.trimEnd() + '\n');
-  fs.writeFileSync('gpt-usage.md', `\n> Claude 사용량: ${row.models[0]}, 입력 ${row.input ?? '?'} / 출력 ${row.output ?? '?'} 토큰 (캐시 읽기 ${row.cacheRead ?? '?'}, 추론 ${row.reasoning ?? '?'})\n`);
+  fs.writeFileSync('gpt-usage.md', `\n> OpenAI 사용량: ${row.models[0]}, 입력 ${row.input ?? '?'} / 출력 ${row.output ?? '?'} 토큰 (캐시 읽기 ${row.cacheRead ?? '?'}, 추론 ${row.reasoning ?? '?'})\n`);
   appendFindings(result.newFindings, findings, data);
   writeJson('next.json', result.plan);
 }
