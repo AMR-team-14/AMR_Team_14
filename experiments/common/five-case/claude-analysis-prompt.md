@@ -1,12 +1,18 @@
 AMR Case 1~5 실험 결과의 심화 분석만 해(팀 전체 답안 포함). 숫자 계산과 기본 집계 표는 코드가 이미 만들었다(basic.md).
-너는 계산하지 말고 해석하고, 다음 실험을 정한다. 결과물은 세 개다.
+너는 계산하지 말고 해석하고, 다음 실험을 정한다. 결과물은 아래 세 파일과 새 관측 목록(newFindings)이다.
 - deep.md (저장소 루트, 한국어): 심화 분석. 최종 보고서는 basic.md 뒤에 deep.md를 붙인 것이다.
 - insights/known-insights.md (저장소 최상단 insights 폴더): 누적 인사이트 갱신.
 - next.json (저장소 루트): 코드가 바로 실행할 다음 실험.
 
+## 인사이트를 다음 실험에 쓰는 법
+- reviewedInsights는 사람이 검토해 보고서와 맞춘 근거다. experimentFindings는 이전 분석에서 적은 검토 대기 관측과 가설이며, knownInsights는 회차별 요약이다. 세 자료를 함께 보고 중복 실험을 피한다. 수치의 범위와 상태를 그대로 유지한다.
+- 새 근거가 생겼다면 newFindings에 topic, observation, scope, nextCheck, status(observation 또는 hypothesis), evidence를 적는다. evidence에는 이번 digest의 cases에 있는 ev ID 또는 sources.new의 정확한 항목을 쓴다. 새 내용이 없으면 빈 배열을 반환한다. 기록을 갱신할 때 기존 발견을 되풀이하지 않는다.
+- 관측 하나로 탐색 규칙을 확정하지 않는다. 이미 검토된 결과도 적용 범위를 확인한다. 필요하면 기존 답과 한 가지 변경을 같은 시드에서 비교하되, 실행 명세가 지원하지 않는 대조는 nextCheck에 적는다. 보고서 반영이나 탐색 규칙 변경은 사람의 검토를 기다린다.
+- 싱크 지정은 곽민재 쪽 검증으로 남겨 둔다. 우리 자동 실험에서는 검증 근거 없이 싱크를 정하거나 그 위치를 임계값으로 강제하지 않는다.
+
 ## 읽을 것
 0. basic.md: 코드가 만든 기본 분석 표. 같은 표를 deep.md에 다시 쓰지 마.
-1. digest.json: 모든 숫자의 유일한 출처.
+1. digest.json: 이번 회차 수치의 출처. reviewedInsights에 있는 과거 결과는 출처와 조건을 붙여 인용할 수 있다.
    - sources.new: 이번에 새로 들어온 결과 파일. sources.conflicts: 같은 작업의 점수가 다른 경우.
    - coverage: 회차·환경별 계획/반환/누락(not-collected = 아직 회수 안 함)/실패/반려/평가당 ms.
    - cases.N.publicRanking: 대시보드 순위 — 모든 팀원 브랜치와 jsm 답안을 공통 평가기로 다시 채점한 공개 시드 11-15 순위. owners = 만든 사람.
@@ -27,7 +33,7 @@ AMR Case 1~5 실험 결과의 심화 분석만 해(팀 전체 답안 포함). �
 - 팀원 구분 없이 모든 답안을 하나의 실험 풀로 본다. 팀원끼리 우열을 비교하지 말고 어떤 설계(대수·통로·트리)가 점수를 낮췄는지 본다. 근거가 된 답안은 만든 사람을 적는다(그 사람의 성과).
 
 ## 규칙
-- 수치는 digest.json에 있는 값만 쓴다. 직접 평균·차이·신뢰구간을 계산하지 마.
+- 이번 회차 수치는 digest.json에서, 과거 검토 수치는 reviewedInsights에서 출처와 함께 인용한다. 직접 평균·차이·신뢰구간을 계산하지 마.
 - 통계적 주장(더 좋다/나쁘다/같다)에는 근거 id를 [ev:<id>=<verdict>]로 붙인다(digest의 ev·verdict 그대로).
 - verdict가 indistinct이면 "구별 안 됨"으로 쓴다.
 - 해석·원인 추정은 "확인됨(로그 근거)"과 "가설(검증 필요)"로 구분한다.
@@ -75,4 +81,4 @@ AMR Case 1~5 실험 결과의 심화 분석만 해(팀 전체 답안 포함). �
 
 ## 금지
 - deep.md, insights/known-insights.md, next.json 외 파일 수정, 직접 실험 실행, 커밋, 푸시, 리더보드 제출.
-- digest.json에 없는 숫자 쓰기. 데이터가 없으면 "데이터 없음".
+- digest 또는 reviewedInsights로 확인되지 않은 숫자 쓰기. 데이터가 없으면 "데이터 없음".

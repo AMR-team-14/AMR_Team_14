@@ -156,7 +156,7 @@ jobs:
             # README.md is edited by people too: start from the latest version and rewrite only the board block.
             # Only generated files are added; anything else people pushed since this run's checkout stays as pushed.
             git show FETCH_HEAD:README.md > README.md && node experiments/common/five-case/readme-board.cjs > /dev/null
-            for f in "$DIR/$NAME.md" insights/known-insights.md insights/TOP.md insights/trees "$DIR/digest-latest.json" "$DIR/digest-state.json" "$DIR/usage.jsonl" experiments/common/five-case/raw/github experiments/common/five-case/team/scores.json README.md best; do
+            for f in "$DIR/$NAME.md" insights/known-insights.md insights/experiment-findings.jsonl insights/TOP.md insights/trees "$DIR/digest-latest.json" "$DIR/digest-state.json" "$DIR/usage.jsonl" experiments/common/five-case/raw/github experiments/common/five-case/team/scores.json README.md best; do
               if [ -e "$f" ]; then git add -f "$f"; fi
             done
             git commit -q -m "GPT analysis $NAME [skip ci]" && git push origin HEAD:jsm && exit 0
@@ -179,6 +179,7 @@ jobs:
             report.md
             deep.md
             next.json
+            insights/experiment-findings.jsonl
             digest.json
             gpt-log.json
           if-no-files-found: warn

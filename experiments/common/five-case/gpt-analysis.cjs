@@ -18,17 +18,27 @@ const experiment = record({
   objective: oneOf('public', 'robust', null), kick: optional('integer'),
   seeds: oneOf('public', 'screen', 'confirm', 'final', null)
 });
+const finding = record({
+  topic: string, observation: string, scope: string, nextCheck: string,
+  status: oneOf('observation', 'hypothesis'),
+  evidence: {type: 'array', minItems: 1, maxItems: 5, items: string}
+});
 const schema = record({
-  deep: string, knownInsights: string, decision: oneOf('run', 'stop'), reason: string,
+  deep: string, knownInsights: string,
+  newFindings: {type: 'array', maxItems: 8, items: finding}, decision: oneOf('run', 'stop'), reason: string,
   experiments: {type: 'array', maxItems: 12, items: experiment}
 });
 const brain = path.join(__dirname, 'claude-analysis-prompt.md');
 const usageFile = path.join(__dirname, 'reports', 'usage.jsonl');
+const findingsFile = 'insights/experiment-findings.jsonl';
 const read = filename => fs.readFileSync(filename, 'utf8');
 const writeJson = (filename, data) => fs.writeFileSync(filename, JSON.stringify(data, null, 2) + '\n');
 
-function context() {
-  const data = JSON.parse(read('digest.json'));
+function loadFindings() {
+  return fs.existsSync(findingsFile) ? read(findingsFile).split('\n').filter(Boolean).map(line => JSON.parse(line)) : [];
+}
+
+function context(data, findings) {
   for (const entry of Object.values(data.cases)) {
     if (Array.isArray(entry.search)) entry.search = entry.search.slice(-40);
     if (Array.isArray(entry.searchTasks)) entry.searchTasks = entry.searchTasks.slice(-60);
@@ -37,6 +47,8 @@ function context() {
     digest: data,
     basicReport: read('basic.md'),
     knownInsights: read('insights/known-insights.md'),
+    reviewedInsights: read('insights/reviewed-experiment-insights.md'),
+    experimentFindings: findings,
     topAnswers: fs.existsSync('insights/TOP.md') ? read('insights/TOP.md') : null,
     trees: {}
   };
@@ -59,16 +71,43 @@ function parseResult(reply) {
   }
   const text = content.filter(item => item.type === 'output_text').map(item => item.text).join('');
   if (!text) throw Error('OpenAI returned no structured result');
-  const {deep, knownInsights, decision, reason, experiments} = JSON.parse(text);
+  const {deep, knownInsights, newFindings, decision, reason, experiments} = JSON.parse(text);
   if (!deep?.trim() || !knownInsights?.trim() || !reason?.trim() || !['run', 'stop'].includes(decision) ||
-      !Array.isArray(experiments) || experiments.length > 12 || (decision === 'run') !== (experiments.length > 0)) {
+      !Array.isArray(newFindings) || newFindings.length > 8 || !Array.isArray(experiments) || experiments.length > 12 || (decision === 'run') !== (experiments.length > 0)) {
     throw Error('Invalid experiment analysis');
   }
   const plan = {
     decision, reason,
     experiments: experiments.map(row => Object.fromEntries(Object.entries(row).filter(([, value]) => value !== null)))
   };
-  return {deep, knownInsights, plan};
+  return {deep, knownInsights, newFindings, plan};
+}
+
+function appendFindings(proposed, previous, data) {
+  const references = new Set(data.sources?.new ?? []);
+  function addEvidence(value) {
+    if (!value || typeof value !== 'object') return;
+    if (typeof value.ev === 'string') references.add(value.ev);
+    for (const child of Object.values(value)) addEvidence(child);
+  }
+  addEvidence(data.cases);
+  const key = item => JSON.stringify([item.topic.trim().toLowerCase(), [...new Set(item.evidence)].sort()]);
+  const seen = new Set(previous.map(key));
+  const added = [];
+  for (const item of proposed) {
+    if (!item || !['observation', 'hypothesis'].includes(item.status) ||
+        !['topic', 'observation', 'scope', 'nextCheck'].every(k => typeof item[k] === 'string' && item[k].trim()) ||
+        !Array.isArray(item.evidence) || !item.evidence.length || item.evidence.length > 5 ||
+        !item.evidence.every(ref => references.has(ref))) {
+      console.warn('Skipped an experiment finding without a valid digest reference.');
+      continue;
+    }
+    const id = key(item);
+    if (seen.has(id)) continue;
+    seen.add(id);
+    added.push({...item, run: process.env.RUN || null, at: new Date().toISOString(), review: 'pending'});
+  }
+  if (added.length) fs.appendFileSync(findingsFile, added.map(item => JSON.stringify(item) + '\n').join(''));
 }
 
 async function request(fetcher, key, model, input, instructions, format) {
@@ -113,7 +152,9 @@ async function run(fetcher = fetch, args = process.argv.slice(2)) {
     '유효한 후속 실험을 찾을 수 없으면 stop과 빈 experiments를 반환한다.'
   ].join('\n');
   const start = performance.now();
-  const reply = await request(fetcher, key, model, context(), instructions, true);
+  const data = JSON.parse(read('digest.json'));
+  const findings = loadFindings();
+  const reply = await request(fetcher, key, model, context(data, findings), instructions, true);
   const result = parseResult(reply);
   const usage = reply.usage || {};
   const row = {
@@ -128,6 +169,7 @@ async function run(fetcher = fetch, args = process.argv.slice(2)) {
   fs.writeFileSync('deep.md', result.deep.trimEnd() + '\n');
   fs.writeFileSync('insights/known-insights.md', result.knownInsights.trimEnd() + '\n');
   fs.writeFileSync('gpt-usage.md', `\n> OpenAI 사용량: ${row.models[0]}, 입력 ${row.input ?? '?'} / 출력 ${row.output ?? '?'} 토큰 (캐시 읽기 ${row.cacheRead ?? '?'}, 추론 ${row.reasoning ?? '?'})\n`);
+  appendFindings(result.newFindings, findings, data);
   writeJson('next.json', result.plan);
 }
 

@@ -63,3 +63,10 @@
 `claude-jsm` 환경의 `OPENAI_API_KEY`에 OpenAI 프로젝트 API 키를 등록한다. 다음 실험 푸시에는 `JSM_PUSH_TOKEN`을 사용한다. API 키가 없거나 호출이 실패하면 코드 기반 기본 보고서를 생성한다.
 
 `jsm`에서 `kick.txt`를 변경한 커밋 메시지에 `[gpt check]`를 넣으면 연결 확인 작업만 실행한다. 일반 분석 시작에는 태그 없이 `kick.txt`를 변경한다. 연결 확인은 지정한 모델에 짧은 요청 한 건을 보낸다.
+
+
+## 인사이트 검토와 보고서 반영
+
+GPT는 회차별 [누적 요약](../../../insights/known-insights.md), 사람이 검토한 [실험 인사이트](../../../insights/reviewed-experiment-insights.md), 기존 검토 대기 기록을 함께 읽는다. 새 결과에서 발견한 관측·가설은 출처, 조건, 다음 확인 항목을 붙여 `insights/experiment-findings.jsonl`에 추가된다. GitHub 실행 번호도 함께 남긴다.
+
+검토 대기 기록은 다음 대조 실험을 설계하는 데 쓴다. 보고서에 반영할지, 탐색기에 적용할지는 각각 사람이 검토한다. 별도 실험의 결과는 공통 집계로 들어오지 않으면 근거를 확인해 검토 문서에 등록한다.
