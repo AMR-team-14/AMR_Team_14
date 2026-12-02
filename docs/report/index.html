@@ -402,12 +402,12 @@ th[scope="colgroup"]{text-align:center}
 <div class="tablewrap" tabindex="0" role="region" aria-label="실험 D 변수별 스케일링 계산"><table class="compare"><caption>환산 시작값 계산</caption><thead><tr><th scope="col">변수</th><th scope="col">Case별 대표값</th><th scope="col">실제로 쓴 시작값</th></tr></thead><tbody>
 <tr><th scope="row"><code>de</code></th><td>하차지 → 다음 주문 출발지의 평균 최단거리. 하차 빈도 × 주문 출발 빈도로 가중.</td><td>원본 임계값 × (대상 평균 ÷ 원본 평균). 대상 방향에서 분기가 같은 거리들의 대표 경계로 내린다.</td></tr>
 <tr><th scope="row"><code>dl</code></th><td>주문 출발지 → 하차지의 평균 최단거리. 주문 흐름별 수요로 가중.</td><td>원본 임계값 × (대상 평균 ÷ 원본 평균). 같은 방법으로 거리 경계를 맞춘다.</td></tr>
-<tr><th scope="row"><code>w</code></th><td>평균 서비스 시간 <code>Tₛ</code> 또는 평균 주문 도착 간격 <code>1/λ</code>. <code>Tₛ</code>는 <code>de</code>·<code>dl</code> 이동시간과 상하차 시간의 합이다.</td><td>원본 임계값 × (대상 대표값 ÷ 원본 대표값). 두 기준으로 시작 후보를 만든다.</td></tr>
-<tr><th scope="row"><code>qo</code></th><td>출발지당 예상 부하 <code>L = max(1, λ × Tₛ ÷ 주문이 있는 출발지 수)</code>.</td><td><code>round(원본 임계값 × L대상 ÷ L원본)</code>.</td></tr>
+<tr><th scope="row"><code>w</code></th><td>평균 서비스 시간 <code>T_service</code> 또는 평균 주문 도착 간격 <code>1/λ</code>. <code>T_service</code>는 <code>de</code>·<code>dl</code> 이동시간과 상하차 시간의 합이다.</td><td>원본 임계값 × (대상 대표값 ÷ 원본 대표값). 두 기준으로 시작 후보를 만든다.</td></tr>
+<tr><th scope="row"><code>qo</code></th><td>출발지당 예상 부하 <code>L = max(1, λ × T_service ÷ 주문이 있는 출발지 수)</code>.</td><td><code>round(원본 임계값 × L대상 ÷ L원본)</code>.</td></tr>
 <tr><th scope="row"><code>urg</code></th><td>긴급 여부 0/1.</td><td>임계값 0.5 고정.</td></tr>
-<tr><th scope="row">대수</th><td>대상 Case의 분당 주문 수 <code>λ</code>와 예상 회전시간 <code>T꜀</code>. <code>T꜀</code>는 <code>Tₛ</code>에 경로상의 평균 교차로 고정 점유시간을 더한 값이다.</td><td><code>round(λ대상 × T꜀대상)</code>를 허용 범위에 맞춘 대수와, 대상의 기존 우수 대수 양쪽에서 시작한다.</td></tr>
+<tr><th scope="row">대수</th><td>대상 Case의 분당 주문 수 <code>λ</code>와 예상 회전시간 <code>T_cycle</code>. <code>T_cycle</code>는 <code>T_service</code>에 경로상의 평균 교차로 고정 점유시간을 더한 값이다.</td><td><code>round(λ대상 × T_cycle대상)</code>를 허용 범위에 맞춘 대수와, 대상의 기존 우수 대수 양쪽에서 시작한다.</td></tr>
 </tbody></table></div>
-<p class="table-note">원본 대수에 비율을 곱하는 방식은 사용하지 않았다. 두 임계값 시작 방식에 같은 대수 후보 생성 규칙을 썼다. <code>Tₛ</code>와 <code>qo</code> 부하에는 교차로 항을 넣지 않는다. 진입 대기는 시뮬레이터에서 평가한다.</p>
+<p class="table-note">원본 대수에 비율을 곱하는 방식은 사용하지 않았다. 두 임계값 시작 방식에 같은 대수 후보 생성 규칙을 썼다. <code>T_service</code>와 <code>qo</code> 부하에는 교차로 항을 넣지 않는다. 진입 대기는 시뮬레이터에서 평가한다.</p>
 
 <ul>
 <li><strong>시작 이후의 탐색.</strong> 방향 후보를 바꿔 보고, 대수는 ±1·±2, <code>qo</code>는 ±1·±2 정수를 제안한다. <code>w</code>는 사전 시간 목록의 가까운 값 또는 현재값에서 5~60% 바꾼 값을 제안한다. 여러 시작점과 반복 이동을 쓰지만 넓은 구간을 전수한 방식은 아니다.</li>
