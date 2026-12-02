@@ -380,7 +380,7 @@ th[scope="colgroup"]{text-align:center}
 <ol>
 <li><strong>1차 선별.</strong> 50개 구조 × 2개 방식 × 구조·방식당 모델 12개 = <strong>1,200개</strong>. 여기서 모델 1개는 한 구조에 임계값 기준 한 벌과 Case별 방향·대수를 붙여 다섯 Case에 적용한 것이다.</li>
 <li><strong>정밀 탐색과 답안 확정.</strong> 선별을 통과한 15개 구조 × 2개 방식 × 모델 28개 = <strong>840개</strong>를 더 평가했다. 공동 모델 평가 합계는 2,040개다. 별도의 선택 시드에서 최종 채점에 넘길 답안을 고정했다.</li>
-<li><strong>500시드 최종 채점.</strong> 15개 구조 × 비교군 4개(그대로 이식, Case별 튜닝, 공통 절대값, 공통 정규화) × 5개 Case와 Case별 기준안 5개를 합쳐 305개 설정을 기록했다. 305 × 500 = <strong>152,500행</strong>이며, 같은 Case의 동일 답안을 한 번만 실제로 실행해 <strong>142,000회</strong> 채점했다.</li>
+<li><strong>500시드 최종 채점.</strong> 15개 구조 × 비교군 4개(그대로 이식, Case별 튜닝, 공통 절대값, 공통 정규화) × 5개 Case와 Case별 기준안 5개를 합쳐 305개 설정을 기록했다. 305 × 500 = <strong>152,500행</strong>이며, 후보끼리 같은 Case의 동일 CSV는 한 번만 실행하고 기준안은 별도로 실행해, 실제 시드 실행은 <strong>142,000회</strong>였다.</li>
 </ol>
 <p class="table-note">공통 계수와 같은 거리 분기의 중복 평가가 각각 결과에 준 영향은 이 실험에서 따로 측정하지 않았다.</p>
 
@@ -391,7 +391,7 @@ th[scope="colgroup"]{text-align:center}
 
 <details><summary><strong class="kmj-insight">곽민재의 이식 실험</strong> · 두 트리를 다른 Case에서 40번씩 보정</summary>
 <ul>
-<li><strong>무엇을 옮겼나.</strong> 민재가 각 Case 안에서 따로 최적화한 답안 중 C2의 <code>urg</code> 루트 5노드 트리와 C3의 <code>w</code> 루트 9노드 트리를 골랐다. 원 자료에서 이 출발 답안을 ‘V3’, 이를 다른 Case로 옮긴 실험을 ‘V4’라고 부른다.</li>
+<li><strong>무엇을 옮겼나.</strong> 민재가 각 Case 안에서 따로 최적화한 답안 중 C2의 <code>urg</code> 루트 5노드 트리와 C3의 <code>w</code> 루트 9노드 트리를 골랐다. 원 자료에서 이 출발 답안을 ‘V3’, 이를 다른 Case로 옮긴 실험을 ‘V4’라고 부른다. ‘V2’는 이전 탐색 엔진 버전이며 이 이식 비교의 기준에는 쓰이지 않았다.</li>
 <li><strong>어떻게 비교했나.</strong> 대상 Case의 통로 방향과 옮겨 온 트리 구조는 유지했다. 거리·시간 등의 특성에 맞춰 시작값을 환산한 뒤, 대상 Case에서 임계값과 대수 조합을 최대 40개 채점했다(시드 1–30). 이후 대상 Case 안에서 따로 최적화한 민재 답안과 시드 1–500에서 비교했다.</li>
 <li><strong>결과.</strong> C3 트리는 C4에서 <strong>+1.92%</strong>, C5에서 <strong>+2.42%</strong>였다. 두 답은 검증 시드 5001–5500에서도 무반려였다. C3→C2는 +33.46%, C2→C5는 +25.39%였다.</li>
 <li><strong>해석.</strong> 원래 임계값으로 시작해 같은 40회 예산을 쓴 대조군은 없었다. 이 수치에는 시작값 환산과 현지 보정 효과가 함께 들어 있다.</li>
