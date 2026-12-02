@@ -1,0 +1,239 @@
+name: ML surrogate and tree search benchmark
+
+on:
+  push:
+    branches:
+      - ml-surrogate-benchmark
+    paths:
+      - .github/workflows/ml-surrogate.yml
+      - experiments/ml-surrogate/**
+      - experiments/common/five-case/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ml-surrogate-benchmark
+  cancel-in-progress: false
+
+env:
+  AMR_OUT: benchmark-output
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash experiments/ml-surrogate/bootstrap.sh
+      - name: Inventory previously published inputs and sample candidates
+        env:
+          AMR_FETCH: '1'
+        run: |
+          git -c protocol.version=2 fetch --depth=1 --no-tags --filter=blob:none origin '+refs/heads/*:refs/remotes/origin/*'
+          node --max-old-space-size=2300 experiments/ml-surrogate/inventory.cjs
+          for c in 1 2 3 4 5; do
+            node --max-old-space-size=3000 experiments/ml-surrogate/benchmark.cjs sample "$c" 10000 500 500
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-inputs
+          retention-days: 5
+          if-no-files-found: error
+          path: |
+            benchmark-output/sample-*.json
+            benchmark-output/coverage-*.json
+            benchmark-output/inventory.json
+
+  score:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        case: [1, 2, 3, 4, 5]
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash experiments/ml-surrogate/bootstrap.sh
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-inputs
+          path: benchmark-output
+      - name: Official pooled evaluation
+        env:
+          CASE_ID: ${{ matrix.case }}
+          PART: ${{ matrix.part }}
+        run: node experiments/ml-surrogate/benchmark.cjs label "$CASE_ID" "$PART" 8
+      - uses: actions/upload-artifact@v4
+        with:
+          name: scores-${{ matrix.case }}-${{ matrix.part }}
+          path: benchmark-output/score-${{ matrix.case }}-${{ matrix.part }}.json
+          if-no-files-found: error
+          retention-days: 5
+
+  fit:
+    needs: score
+    runs-on: ubuntu-latest
+    timeout-minutes: 140
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/ml-surrogate/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: scores-*
+          merge-multiple: true
+          path: benchmark-output
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-inputs
+          path: benchmark-output
+      - run: python experiments/ml-surrogate/fit.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-model
+          if-no-files-found: error
+          retention-days: 5
+          path: |
+            benchmark-output/metrics.json
+            benchmark-output/selected.joblib
+
+  search:
+    needs: [prepare, fit]
+    runs-on: ubuntu-latest
+    timeout-minutes: 210
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        case: [1, 2, 3, 4, 5]
+        origin: [0, 1, 2]
+        method: [ml, search5, search500]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash experiments/ml-surrogate/bootstrap.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/ml-surrogate/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-inputs
+          path: benchmark-output
+      - uses: actions/download-artifact@v4
+        if: matrix.method == 'ml'
+        with:
+          name: benchmark-model
+          path: benchmark-output
+      - name: Run adaptive tree search
+        env:
+          CASE_ID: ${{ matrix.case }}
+          ORIGIN_ID: ${{ matrix.origin }}
+          METHOD: ${{ matrix.method }}
+        run: python experiments/ml-surrogate/search.py "$CASE_ID" "$ORIGIN_ID" "$METHOD"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: search-${{ matrix.case }}-${{ matrix.origin }}-${{ matrix.method }}
+          path: benchmark-output/search-${{ matrix.case }}-${{ matrix.origin }}-${{ matrix.method }}.json
+          if-no-files-found: error
+          retention-days: 5
+
+  verify:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        case: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: bash experiments/ml-surrogate/bootstrap.sh
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/ml-surrogate/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-inputs
+          path: benchmark-output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: search-${{ matrix.case }}-*
+          merge-multiple: true
+          path: benchmark-output
+      - name: Independent 500-seed scoring
+        env:
+          CASE_ID: ${{ matrix.case }}
+        run: python experiments/ml-surrogate/final.py "$CASE_ID"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-${{ matrix.case }}
+          path: benchmark-output/final-${{ matrix.case }}.json
+          if-no-files-found: error
+          retention-days: 5
+
+  report:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r experiments/ml-surrogate/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-inputs
+          path: benchmark-output
+      - uses: actions/download-artifact@v4
+        with:
+          name: benchmark-model
+          path: benchmark-output
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: verified-*
+          merge-multiple: true
+          path: benchmark-output
+      - run: python experiments/ml-surrogate/final.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-report
+          if-no-files-found: error
+          retention-days: 30
+          path: |
+            benchmark-output/summary.md
+            benchmark-output/results.json
