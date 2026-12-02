@@ -382,14 +382,14 @@ th[scope="colgroup"]{text-align:center}
 <p>네 비교군 모두 트리 구조는 유지했다. 선별과 정밀 탐색의 두 방식은 아래 표의 <strong>공통 절대값·공통 정규화</strong>다.</p>
 <div class="tablewrap"><table><thead><tr><th scope="col">비교군</th><th scope="col">임계값</th><th scope="col">방향·대수</th></tr></thead><tbody>
 <tr><th scope="row">그대로 이식</th><td>원본 그대로</td><td>대상 Case 기준안 그대로</td></tr>
-<tr><th scope="row">Case별 튜닝</th><td>대상 Case마다 따로 탐색</td><td>Case마다 따로 탐색</td></tr>
 <tr><th scope="row">공통 절대값</th><td>노드별 숫자 하나를 모든 Case에서 공유</td><td>Case마다 따로 탐색</td></tr>
 <tr><th scope="row">공통 정규화</th><td>노드별 환산 기준과 계수를 공유하고, Case별 대표값으로 실제 임계값을 계산</td><td>Case마다 따로 탐색</td></tr>
+<tr><th scope="row">Case별 튜닝</th><td>대상 Case마다 따로 탐색</td><td>Case마다 따로 탐색</td></tr>
 </tbody></table></div>
 <ol>
 <li><strong>1차 선별.</strong> 50개 구조 × 2개 방식 × 구조·방식당 모델 12개 = <strong>1,200개</strong>. 여기서 모델 1개는 한 구조에 임계값 기준 한 벌과 Case별 방향·대수를 붙여 다섯 Case에 적용한 것이다.</li>
 <li><strong>정밀 탐색과 답안 확정.</strong> 선별을 통과한 15개 구조 × 2개 방식 × 모델 28개 = <strong>840개</strong>를 더 평가했다. 공동 모델 평가 합계는 2,040개다. 별도의 선택 시드에서 최종 채점에 넘길 답안을 고정했다.</li>
-<li><strong>500시드 최종 채점.</strong> 15개 구조 × 비교군 4개(그대로 이식, Case별 튜닝, 공통 절대값, 공통 정규화) × 5개 Case와 Case별 기준안 5개를 합쳐 305개 설정을 기록했다. 305 × 500 = <strong>152,500행</strong>이며, 후보끼리 같은 Case의 동일 CSV는 한 번만 실행하고 기준안은 별도로 실행해, 실제 시드 실행은 <strong>142,000회</strong>였다.</li>
+<li><strong>500시드 최종 채점.</strong> 15개 구조 × 비교군 4개(그대로 이식, 공통 절대값, 공통 정규화, Case별 튜닝) × 5개 Case와 Case별 기준안 5개를 합쳐 305개 설정을 기록했다. 305 × 500 = <strong>152,500행</strong>이며, 후보끼리 같은 Case의 동일 CSV는 한 번만 실행하고 기준안은 별도로 실행해, 실제 시드 실행은 <strong>142,000회</strong>였다.</li>
 </ol>
 <p class="table-note">공통 계수와 같은 거리 분기의 중복 평가가 각각 결과에 준 영향은 이 실험에서 따로 측정하지 않았다.</p>
 
@@ -428,7 +428,13 @@ th[scope="colgroup"]{text-align:center}
 </tbody></table></div>
 <p><code>de</code>의 C1→C2 환산 비율은 117.55 ÷ 108.39다. 첫 행은 임계값 숫자만 바뀌고 차량 분기는 같았다. 두 번째 행은 일부 차량의 분기도 바뀌었다. <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">파일럿 후보의 시작값과 확정 파일</a></p>
 
-<p><strong>후속 파일럿.</strong> 최종 5시드에서 원본 시작값은 J 6.32%, 환산 시작값은 J 4.17%였다. 9개 정밀 탐색 구조 × 5개 Case의 선택 시드에서는 원본 18승, 환산 16승, 동점 11건이었다. 최종 5시드는 기존 답안 아카이브 평가 범위에 들어 있다. <strong>별도 500시드 본실험(<code>warm-full</code>)은 실행 기록이 없다.</strong></p>
+<h4 id="warm-pilot-result">시작값 파일럿 결과</h4>
+<p>같은 트리 구조에서 <strong>원래 임계값</strong>과 <strong>대상 Case에 맞춰 환산한 임계값</strong>으로 각각 출발했다. 두 출발점에 같은 탐색 예산을 주고, 각 Case에서 임계값·방향·대수를 다시 맞췄다.</p>
+<ol>
+<li><strong>어느 출발점이 더 자주 유리했나.</strong> 후보를 고를 때 쓴 시드 <code>211–215</code>에서 구조 9개를 C1~C5에 각각 적용했다. 총 45번의 짝 비교에서 원본 출발이 18번, 환산 출발이 16번 이겼고 11번은 같았다. 이겼다는 것은 반려가 적거나, 반려 수가 같을 때 조정 후 비용이 낮았다는 뜻이다.</li>
+<li><strong>각 방식의 대표 결과는 어땠나.</strong> 두 방식 모두 같은 C2 출신 구조(<code>c2-2</code>)가 대표로 선정됐다. 각 방식에서 튜닝한 다섯 Case의 답안을 고정하고 시드 <code>401–405</code>로 다시 채점했다. 다섯 Case의 손실을 합친 <code>J</code>는 <strong>원본 출발 6.32%, 환산 출발 4.17%</strong>였다. 이 대표 구조의 C3에서는 비용이 1,048.65점에서 997.55점으로 낮아졌다.</li>
+</ol>
+<p><strong>판정.</strong> 45번 비교는 환산이 얼마나 자주 이겼는지 보여주고, <code>J</code>는 대표 구조의 비용이 얼마나 달랐는지 보여준다. 환산은 파일럿 대표안에서 유리했지만 전체 짝 비교에서 더 자주 이기지는 않았다. 최종 5시드는 이번 튜닝·선택에 쓰지 않았으나 기존 답안 아카이브의 평가 범위에 들어 있다. 별도 500시드 본실험(<code>warm-full</code>)은 아직 실행 기록이 없다.</p>
 <p class="table-note">이 실험의 본평가는 공식 주문 분포와 독립 시드를 쓰도록 설계했다. 주문량·긴급 비중을 바꾼 20시드 민감도 대조는 <a href="#s-트리-실험-기록">8.1절 실험 기록</a>에 있다. 발표 초안에서는 주문 도착률 +25% 조건의 다섯 Case가 무반려였다고 보고했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">수요 변경 대조</a></p>
 
 <h2 id="s-답의-구조와-작동-원리">6. 배차 인사이트</h2>
@@ -511,7 +517,7 @@ th[scope="colgroup"]{text-align:center}
 <div class="tablewrap" tabindex="0" role="region" aria-label="트리 이식과 분기 검증 기록"><table class="compare"><caption>트리 이식과 분기 검증 기록</caption><thead><tr><th scope="col">실험·상태</th><th scope="col">무엇을 비교했나</th><th scope="col">평가 조건</th><th scope="col">결과와 판정</th><th scope="col">원자료</th></tr></thead><tbody>
 <tr><th scope="row">실험 C · 완료</th><td>다른 Case에 구조와 임계값 그대로 이식</td><td>대상 방향·대수 고정, 공개 11~15 기준</td><td>이식 비교 비용 +3.7~37.7%</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/reports/expC-transfer/README.md">실험 C</a></td></tr>
 <tr><th scope="row">실험 D · 공동 계수 본실험 완료</th><td>공통 절대값 vs 공통 정규화</td><td>50개 구조 선별, 15개 정밀 탐색, 별도 최종 500시드</td><td>J 5.26% vs 6.60%. 공통 정규화가 이 비교에서 밀림</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">실행 46455124769</a></td></tr>
-<tr><th scope="row">실험 D · 시작값 파일럿 완료</th><td>원본·정규화 시작점에서 케이스별 보정</td><td>9개 정밀 탐색 구조, 최종 5시드</td><td>선택 비교에서 원본 18승·환산 16승·동점 11건. 본검증 대상</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">실행 46628391664</a></td></tr>
+<tr><th scope="row">실험 D · 시작값 파일럿 완료</th><td>원본·정규화 시작점에서 케이스별 보정</td><td>9개 정밀 탐색 구조, 최종 5시드</td><td>45번 비교에서 원본 18승·환산 16승·동점 11건. 대표 구조의 최종 5시드 <code>J</code>는 6.32%와 4.17%. <a href="#warm-pilot-result">집계 기준</a></td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">실행 46628391664</a></td></tr>
 <tr><th scope="row">곽민재 V4 · 완료</th><td>고정 트리의 케이스별 40회 보정</td><td>1~500 및 5001~5500 평가</td><td>C3→C4 +1.92%, C3→C5 +2.42%, C3→C2 +33.46%. Case에 따라 차이</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/REPORT.md">V4 보고서</a></td></tr>
 <tr><th scope="row">즉시 배차 <code>qo</code> 재검증 · 완료</th><td><code>w=0</code>과 <code>w≤0.005분</code>, C2·C4 노드 제거 전후 비교</td><td>5개 Case에서 각 2개 답안·12시드, 제거 대조는 2개 답안·25시드</td><td>정확히 <code>w=0</code> 예외 0건. 짧은 대기까지 포함하면 C5 1건. 제거한 두 답안은 관측 시드에서 배차·비용·반려가 같음</td><td><a href="#s-qo-분기-재검증">6.2절 재현 표</a></td></tr>
 <tr><th scope="row">실험 D · 시작값 본실험 미실행</th><td>원본·환산 시작점에 같은 예산, 케이스별 임계값·방향·대수 탐색</td><td>공식 수요, 선택과 분리한 최종 500시드</td><td>실행 후 평균·최악 손실, J, 반려와 케이스별 승패 기록</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm-robust-expd/experiments/common/five-case/reports/expD-structure-transfer/WIDE.md">warm-full 설정</a></td></tr>
@@ -535,15 +541,17 @@ th[scope="colgroup"]{text-align:center}
 </ul>
 
 <h2 id="s-발표-구성-제안">9. 발표 구성 제안</h2>
-<p><strong>발표의 중심 주장</strong> · 공개 리더보드에서 시작해 같은 Case의 500시드 재검증과 다른 Case로의 트리 이식까지 확인했다. 8절의 전체 실험 기록에서 비교 조건과 결론을 함께 보여줄 사례를 골라 PPT로 옮긴다.</p>
-<p>오프닝에서는 세 가지를 질문한다. 부분 트리가 비슷해 보여도 마지막 분기가 비용을 바꿀 수 있는가, <code>dl</code>이 짧은 방향이 긴급 대기도 줄이는가, 한 Case에서 좋은 트리가 다른 Case에서도 좋은가. 본문에서 트리 성장, 교차로와 회송, 이식 실험으로 차례로 답한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1 · 발표 오프닝</span></p>
-<p>발표는 15분, 질의응답은 3분이다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">팀 발표 요구사항</a></p>
-<div class="tablewrap" tabindex="0" role="region" aria-label="15분 발표 흐름"><table><caption>15분 발표 흐름</caption><thead><tr><th scope="col">시간</th><th scope="col">설명할 내용</th><th scope="col">보고서에서 볼 곳</th></tr></thead><tbody>
-<tr><th scope="row">2분</th><td>방향·대수·트리가 무엇을 바꾸고 어떤 비용을 줄이는지</td><td><a href="#s-문제">문제와 채점</a></td></tr>
-<tr><th scope="row">3분</th><td>초기 기준선, 후보 탐색, 코드 검증, 사람의 제출 판단</td><td><a href="#s-실험-체계">실험 체계</a></td></tr>
-<tr><th scope="row">4분</th><td>Case 1의 SHIP 회송, Case 5의 두 구역 회송, Case 4의 교차로 비용과 방향 변경</td><td><a href="#s-답의-구조와-작동-원리">배차 원리</a></td></tr>
-<tr><th scope="row">4분</th><td>dashboard·robust 점수 차이, 공통 계수와 시작값 비교, 새 시드 재검증</td><td><a href="#s-결과">결과</a> · <a href="#s-범용성-검증">범용성 검증</a> · <a href="#s-스케일링-초기값">실험 D</a></td></tr>
-<tr><th scope="row">2분</th><td>현장 적용 예시와 한계. 구역별 유휴차와 교차로 점유를 읽어 회송 후보를 검증하고, 평균 대기와 긴급 P95를 함께 관찰</td><td><a href="#s-한계와-남은-질문">한계와 적용</a></td></tr>
+<p>교수님과 조교님이 과제를 알고 있다는 전제로 시작한다. 첫 30초에는 실험 결과를 읽는 데 필요한 <strong>공개 11–15시드, 강건성 1–500시드, 답안 선택과 재검증의 구분</strong>만 짚는다. 발표 15분, 질의응답 3분. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">팀 발표 요구사항</a></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="두 파트로 나눈 15분 발표"><table><caption>15분 발표 구성</caption><thead><tr><th scope="col">파트</th><th scope="col">발표자·시간안</th><th scope="col">설명할 내용</th></tr></thead><tbody>
+<tr><th scope="row">1. 실험 설계·진행·결과</th><td>장승민 · 8분</td><td><ol class="cell-list">
+<li><strong>설계.</strong> 무엇을 고정하고 무엇을 바꿨는지, 기준안과 시드를 어떻게 맞췄는지 설명한다.</li>
+<li><strong>진행.</strong> 공개 후보 탐색(A) → 같은 Case 재검증(B) → 트리 이식(C) → 구조 고정 후 보정(D) 순으로, 각 결과가 다음 실험으로 이어진 이유를 설명한다.</li>
+<li><strong>결과.</strong> 공개·강건 답안이 달라진 사례와 트리 이식 손실을 표로 보여준다. D의 공통 계수 500시드 결과와 시작값 파일럿은 평가 범위를 구분해 전달한다.</li>
+</ol><a href="#s-실험-체계">실험 설계</a> · <a href="#s-500시드-비교">강건성 교차 채점표</a> · <a href="#s-범용성-검증">이식 실험</a></td></tr>
+<tr><th scope="row">2. 배차 인사이트·현업</th><td>곽민재 · 7분</td><td><ol class="cell-list">
+<li><strong>인사이트.</strong> 교차로 점유와 편승 회송을 대표 사례로 설명한다. 어떤 조건에서 효과가 관찰됐는지 함께 짚는다.</li>
+<li><strong>현업 조사·현업자 인터뷰.</strong> 조사에서 확인한 운영 조건과 인터뷰에서 들은 실무 제약을 설명한다. 실험에서 관찰한 배차 방식이 현장에서 성립하려면 어떤 정보와 조건이 필요한지 연결한다.</li>
+</ol><a href="#s-답의-구조와-작동-원리">배차 인사이트</a> · <a href="#s-한계와-남은-질문">현장 적용 범위</a></td></tr>
 </tbody></table></div>
 <h3 id="s-질의응답">발표 전 스스로 답해 볼 질문</h3>
 <div class="qa">
