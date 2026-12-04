@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T06:45:50.188Z",
+ "generated": "2026-12-04T08:41:27.492Z",
  "method": {
   "alpha": 0.05,
   "minBlocks": 3,
@@ -11,16 +11,16 @@
   "ocba": "Chen et al. OCBA, sigma from paired differences"
  },
  "sources": {
-  "total": 213,
+  "total": 221,
   "new": [
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-1/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-2/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-3/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-4/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-5/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-6/auto-11291458-github.jsonl",
-   "experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-7/auto-11291458-github.jsonl"
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-0/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-1/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-2/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-3/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-4/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-5/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-6/verify-1204-robust-github.jsonl",
+   "experiments/common/five-case/raw/github/47299461220/jsm-five-case-verify-1204-robust-47299461220-1-7/verify-1204-robust-github.jsonl"
   ],
   "conflicts": []
  },
@@ -719,6 +719,27 @@
      "msPerEval": 372.76
     }
    }
+  },
+  {
+   "batch": "verify-1204-robust",
+   "cases": [
+    3,
+    4,
+    5
+   ],
+   "envs": {
+    "github": {
+     "planned": 12,
+     "returned": 12,
+     "failed": 0,
+     "rejectedBlocks": 0,
+     "cpuMs": 105816,
+     "evals": 12,
+     "missing": 0,
+     "missingReason": null,
+     "msPerEval": 8818
+    }
+   }
   }
  ],
  "cases": {
@@ -739,7 +760,7 @@
      "s500": 1180.5642,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/case1/candidates/8e7431131490.csv@07943a0950"
+      "장승민 · jsm:experiments/case1/candidates/8e7431131490.csv@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -759,8 +780,8 @@
      "s500Rejected": 0,
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/answer_jinhong_submitted.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/case1/candidates/da7d865ac362.csv@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-7/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:3@07943a0950"
+      "장승민 · jsm:experiments/case1/candidates/da7d865ac362.csv@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-7/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -778,7 +799,7 @@
      "s500": 1180.7541,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:2@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -798,7 +819,7 @@
      "s500Rejected": 0,
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/answer_jinhong_alt.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/case1/candidates/e4e9248a8e06.csv@07943a0950"
+      "장승민 · jsm:experiments/case1/candidates/e4e9248a8e06.csv@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -816,8 +837,8 @@
      "s500": 1180.7808,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-6/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-6/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-6/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-6/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:0@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -835,8 +856,8 @@
      "s500": 1180.8452,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:4@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:4@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -854,8 +875,8 @@
      "s500": 1180.8704,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-5/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-5/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -873,9 +894,9 @@
      "s500": 1180.8936,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:5@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:5@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -893,7 +914,7 @@
      "s500": 1180.9035,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -911,8 +932,8 @@
      "s500": 1180.9633,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:2@4a439c2de5"
      ],
      "recordedMismatch": []
     }
@@ -932,7 +953,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/case1/candidates/8e7431131490.csv@07943a0950"
+      "장승민 · jsm:experiments/case1/candidates/8e7431131490.csv@4a439c2de5"
      ]
     },
     {
@@ -951,8 +972,8 @@
      ],
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/answer_jinhong_submitted.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/case1/candidates/da7d865ac362.csv@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-7/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:3@07943a0950"
+      "장승민 · jsm:experiments/case1/candidates/da7d865ac362.csv@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-7/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:3@4a439c2de5"
      ]
     },
     {
@@ -969,7 +990,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:2@4a439c2de5"
      ]
     },
     {
@@ -988,7 +1009,7 @@
      ],
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/answer_jinhong_alt.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/case1/candidates/e4e9248a8e06.csv@07943a0950"
+      "장승민 · jsm:experiments/case1/candidates/e4e9248a8e06.csv@4a439c2de5"
      ]
     },
     {
@@ -1005,8 +1026,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-6/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-6/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-6/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-6/auto-11291458-github.jsonl#auto-11291458:c1:ils:10:0@4a439c2de5"
      ]
     },
     {
@@ -1023,8 +1044,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:4@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:4@4a439c2de5"
      ]
     },
     {
@@ -1041,8 +1062,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-5/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-5/auto-11291312-github.jsonl#auto-11291312:c1:ils:7:1@4a439c2de5"
      ]
     },
     {
@@ -1059,9 +1080,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:5@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:5@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c1:ils:11:3@4a439c2de5"
      ]
     },
     {
@@ -1078,7 +1099,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:3@4a439c2de5"
      ]
     },
     {
@@ -1095,8 +1116,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c1:ils:1:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c1:ils:0:2@4a439c2de5"
      ]
     }
    ],
@@ -1122,7 +1143,7 @@
    },
    "teamPool": {
     "answers": 97,
-    "updated": "2026-11-29T06:45:49.944Z"
+    "updated": "2026-12-04T08:41:27.121Z"
    },
    "candidates": 32,
    "searchTasks": {
@@ -2180,9 +2201,9 @@
      "s500": 616.0472,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/case2/candidates/63c180933a03.csv@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45826391193/jsm-five-case-auto-11262209-45826391193-1-0/auto-11262209-github.jsonl#auto-11262209:c2:search:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45826391193/jsm-five-case-auto-11262209-45826391193-1-1/auto-11262209-github.jsonl#auto-11262209:c2:search:0:1@07943a0950"
+      "장승민 · jsm:experiments/case2/candidates/63c180933a03.csv@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45826391193/jsm-five-case-auto-11262209-45826391193-1-0/auto-11262209-github.jsonl#auto-11262209:c2:search:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45826391193/jsm-five-case-auto-11262209-45826391193-1-1/auto-11262209-github.jsonl#auto-11262209:c2:search:0:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2221,9 +2242,9 @@
      "s500": 615.9934,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/case2/candidates/e11ec2f18ec8.csv@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c2:ils:1:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c2:ils:1:3@07943a0950"
+      "장승민 · jsm:experiments/case2/candidates/e11ec2f18ec8.csv@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c2:ils:1:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c2:ils:1:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2241,9 +2262,9 @@
      "s500": 615.8498,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-4/auto-11291312-github.jsonl#auto-11291312:c2:ils:0:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c2:ils:4:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c2:ils:4:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-4/auto-11291312-github.jsonl#auto-11291312:c2:ils:0:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c2:ils:4:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c2:ils:4:5@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2261,7 +2282,7 @@
      "s500": 616.0678,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl#auto-11291312:c2:ils:0:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl#auto-11291312:c2:ils:0:2@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2279,7 +2300,7 @@
      "s500": 616.093,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-7/auto-11272014-github.jsonl#auto-11272014:c2:ils:4:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-7/auto-11272014-github.jsonl#auto-11272014:c2:ils:4:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2297,7 +2318,7 @@
      "s500": 616.0792,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2315,9 +2336,9 @@
      "s500": 614.8959,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-7/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-7/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:5@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2335,8 +2356,8 @@
      "s500": 614.8946,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-6/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:4@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-6/auto-11291214-github.jsonl#auto-11291214:c2:ils:4:4@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -2354,7 +2375,7 @@
      "s500": 616.2741,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-4/auto-11281211-github.jsonl#auto-11281211:c2:ils:6:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-4/auto-11281211-github.jsonl#auto-11281211:c2:ils:6:2@4a439c2de5"
      ],
      "recordedMismatch": []
     }
@@ -2374,9 +2395,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-5/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:5@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-0/auto-11280534-github.jsonl#auto-11280534:c2:ils:2:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-1/auto-11280534-github.jsonl#auto-11280534:c2:ils:2:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-5/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:5@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-0/auto-11280534-github.jsonl#auto-11280534:c2:ils:2:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-1/auto-11280534-github.jsonl#auto-11280534:c2:ils:2:1@4a439c2de5"
      ]
     },
     {
@@ -2393,7 +2414,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-5/auto-11280534-github.jsonl#auto-11280534:c2:ils:3:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-5/auto-11280534-github.jsonl#auto-11280534:c2:ils:3:1@4a439c2de5"
      ]
     },
     {
@@ -2410,7 +2431,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-7/auto-11272014-github.jsonl#auto-11272014:c2:ils:5:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-7/auto-11272014-github.jsonl#auto-11272014:c2:ils:5:3@4a439c2de5"
      ]
     },
     {
@@ -2427,7 +2448,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-3/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-3/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:3@4a439c2de5"
      ]
     },
     {
@@ -2444,7 +2465,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-7/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:7@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-7/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:7@4a439c2de5"
      ]
     },
     {
@@ -2461,7 +2482,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-0/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-0/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:0@4a439c2de5"
      ]
     },
     {
@@ -2478,7 +2499,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-6/auto-11272014-github.jsonl#auto-11272014:c2:ils:5:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-6/auto-11272014-github.jsonl#auto-11272014:c2:ils:5:2@4a439c2de5"
      ]
     },
     {
@@ -2495,9 +2516,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-1/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:1@07943a0950",
-      "장승민 · jsm:experiments/case2/candidates/edde63813d76.csv@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45984016245/jsm-five-case-auto-11271939-45984016245-1-0/auto-11271939-github.jsonl#auto-11271939:c2:ils:5:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-1/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:1@4a439c2de5",
+      "장승민 · jsm:experiments/case2/candidates/edde63813d76.csv@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45984016245/jsm-five-case-auto-11271939-45984016245-1-0/auto-11271939-github.jsonl#auto-11271939:c2:ils:5:2@4a439c2de5"
      ]
     },
     {
@@ -2514,7 +2535,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-2/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-2/auto-11271811-github.jsonl#auto-11271811:c2:ils:5:2@4a439c2de5"
      ]
     },
     {
@@ -2531,7 +2552,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-5/auto-11272014-github.jsonl#auto-11272014:c2:ils:5:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-5/auto-11272014-github.jsonl#auto-11272014:c2:ils:5:1@4a439c2de5"
      ]
     }
    ],
@@ -2557,7 +2578,7 @@
    },
    "teamPool": {
     "answers": 117,
-    "updated": "2026-11-29T06:45:49.944Z"
+    "updated": "2026-12-04T08:41:27.121Z"
    },
    "candidates": 109,
    "searchTasks": {
@@ -4601,9 +4622,9 @@
      "s500": 977.142,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-3/auto-11291312-github.jsonl#auto-11291312:c3:ils:2:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c3:ils:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c3:ils:0:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-3/auto-11291312-github.jsonl#auto-11291312:c3:ils:2:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c3:ils:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-1/auto-11291405-github.jsonl#auto-11291405:c3:ils:0:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4621,7 +4642,7 @@
      "s500": 977.1331,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c3:ils:1:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c3:ils:1:2@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4639,7 +4660,7 @@
      "s500": 977.1331,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-5/auto-11291458-github.jsonl#auto-11291458:c3:ils:2:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-5/auto-11291458-github.jsonl#auto-11291458:c3:ils:2:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4657,9 +4678,9 @@
      "s500": 979.5239,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-5/auto-11272134-github.jsonl#auto-11272134:c3:ils:4:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c3:ils:6:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c3:ils:6:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-5/auto-11272134-github.jsonl#auto-11272134:c3:ils:4:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c3:ils:6:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c3:ils:6:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4677,7 +4698,7 @@
      "s500": 979.5062,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-1/auto-11280039-github.jsonl#auto-11280039:c3:ils:5:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-1/auto-11280039-github.jsonl#auto-11280039:c3:ils:5:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4695,9 +4716,9 @@
      "s500": 979.5062,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45984016245/jsm-five-case-auto-11271939-45984016245-1-1/auto-11271939-github.jsonl#auto-11271939:c3:ils:3:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-0/auto-11272014-github.jsonl#auto-11272014:c3:ils:6:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-1/auto-11272014-github.jsonl#auto-11272014:c3:ils:6:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45984016245/jsm-five-case-auto-11271939-45984016245-1-1/auto-11271939-github.jsonl#auto-11271939:c3:ils:3:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-0/auto-11272014-github.jsonl#auto-11272014:c3:ils:6:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-1/auto-11272014-github.jsonl#auto-11272014:c3:ils:6:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4715,7 +4736,7 @@
      "s500": 979.5243,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-4/auto-11272134-github.jsonl#auto-11272134:c3:ils:4:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-4/auto-11272134-github.jsonl#auto-11272134:c3:ils:4:2@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4733,7 +4754,7 @@
      "s500": 979.5243,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-7/auto-11272053-github.jsonl#auto-11272053:c3:ils:4:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-7/auto-11272053-github.jsonl#auto-11272053:c3:ils:4:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4751,7 +4772,7 @@
      "s500": 978.6423,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-2/auto-11291405-github.jsonl#auto-11291405:c3:ils:1:4@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-2/auto-11291405-github.jsonl#auto-11291405:c3:ils:1:4@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -4769,9 +4790,9 @@
      "s500": 979.0359,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-2/auto-11272134-github.jsonl#auto-11272134:c3:ils:4:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl#auto-11291312:c3:ils:2:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-4/auto-11291312-github.jsonl#auto-11291312:c3:ils:2:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-2/auto-11272134-github.jsonl#auto-11272134:c3:ils:4:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl#auto-11291312:c3:ils:2:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-4/auto-11291312-github.jsonl#auto-11291312:c3:ils:2:2@4a439c2de5"
      ],
      "recordedMismatch": []
     }
@@ -4791,7 +4812,7 @@
       "곽민재"
      ],
      "sources": [
-      "곽민재 · kmj:experiments/case3/KMJ-1127-V3-C3/answer.csv@7d098c5d79"
+      "곽민재 · kmj:experiments/case3/KMJ-1127-V3-C3/answer.csv@fe669c4213"
      ]
     },
     {
@@ -4808,7 +4829,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-3/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-3/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:5@4a439c2de5"
      ]
     },
     {
@@ -4825,9 +4846,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-4/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-1/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-6/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-4/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-1/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-6/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:0@4a439c2de5"
      ]
     },
     {
@@ -4844,9 +4865,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-0/auto-11272333-github.jsonl#auto-11272333:c3:ils:5:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-2/auto-11272333-github.jsonl#auto-11272333:c3:ils:5:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-4/auto-11272333-github.jsonl#auto-11272333:c3:ils:4:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-0/auto-11272333-github.jsonl#auto-11272333:c3:ils:5:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-2/auto-11272333-github.jsonl#auto-11272333:c3:ils:5:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-4/auto-11272333-github.jsonl#auto-11272333:c3:ils:4:0@4a439c2de5"
      ]
     },
     {
@@ -4863,9 +4884,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-0/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-0/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-0/auto-11272134-github.jsonl#auto-11272134:c3:ils:5:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-0/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-0/auto-11272053-github.jsonl#auto-11272053:c3:ils:6:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-0/auto-11272134-github.jsonl#auto-11272134:c3:ils:5:0@4a439c2de5"
      ]
     },
     {
@@ -4882,7 +4903,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-6/auto-11280039-github.jsonl#auto-11280039:c3:ils:4:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-6/auto-11280039-github.jsonl#auto-11280039:c3:ils:4:2@4a439c2de5"
      ]
     },
     {
@@ -4899,7 +4920,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-5/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-5/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:5@4a439c2de5"
      ]
     },
     {
@@ -4916,9 +4937,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c3:ils:6:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-1/auto-11280651-github.jsonl#auto-11280651:c3:ils:6:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-2/auto-11280651-github.jsonl#auto-11280651:c3:ils:6:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c3:ils:6:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-1/auto-11280651-github.jsonl#auto-11280651:c3:ils:6:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-2/auto-11280651-github.jsonl#auto-11280651:c3:ils:6:2@4a439c2de5"
      ]
     },
     {
@@ -4935,9 +4956,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-1/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-2/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-3/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-1/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-2/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-3/auto-11271811-github.jsonl#auto-11271811:c3:ils:3:3@4a439c2de5"
      ]
     },
     {
@@ -4954,9 +4975,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-0/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-1/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-2/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-0/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-1/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-2/auto-11271901-github.jsonl#auto-11271901:c3:ils:10:2@4a439c2de5"
      ]
     }
    ],
@@ -4982,9 +5003,9 @@
    },
    "teamPool": {
     "answers": 480,
-    "updated": "2026-11-29T06:45:49.944Z"
+    "updated": "2026-12-04T08:41:27.121Z"
    },
-   "candidates": 530,
+   "candidates": 531,
    "searchTasks": {
     "B2:github": {
      "planned": 41,
@@ -6983,9 +7004,9 @@
      "s500": 793.3858,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-3/auto-11272053-github.jsonl#auto-11272053:c4:ils:0:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-2/auto-11272134-github.jsonl#auto-11272134:c4:ils:2:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-3/auto-11272134-github.jsonl#auto-11272134:c4:ils:2:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-3/auto-11272053-github.jsonl#auto-11272053:c4:ils:0:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-2/auto-11272134-github.jsonl#auto-11272134:c4:ils:2:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-3/auto-11272134-github.jsonl#auto-11272134:c4:ils:2:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7003,9 +7024,9 @@
      "s500": 793.3858,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-2/auto-11281211-github.jsonl#auto-11281211:c4:ils:4:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c4:ils:7:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c4:ils:7:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-2/auto-11281211-github.jsonl#auto-11281211:c4:ils:4:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c4:ils:7:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c4:ils:7:5@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7023,9 +7044,9 @@
      "s500": 793.3717,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-6/auto-11272053-github.jsonl#auto-11272053:c4:ils:1:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-0/auto-11280330-github.jsonl#auto-11280330:c4:ils:8:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-1/auto-11280330-github.jsonl#auto-11280330:c4:ils:8:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45994187823/jsm-five-case-auto-11272053-45994187823-1-6/auto-11272053-github.jsonl#auto-11272053:c4:ils:1:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-0/auto-11280330-github.jsonl#auto-11280330:c4:ils:8:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-1/auto-11280330-github.jsonl#auto-11280330:c4:ils:8:5@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7043,7 +7064,7 @@
      "s500": 793.3902,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-1/auto-11281211-github.jsonl#auto-11281211:c4:ils:3:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-1/auto-11281211-github.jsonl#auto-11281211:c4:ils:3:5@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7061,7 +7082,7 @@
      "s500": 793.4335,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-7/auto-11291405-github.jsonl#auto-11291405:c4:ils:6:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-7/auto-11291405-github.jsonl#auto-11291405:c4:ils:6:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7079,7 +7100,7 @@
      "s500": 793.4544,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-6/auto-11291405-github.jsonl#auto-11291405:c4:ils:6:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-6/auto-11291405-github.jsonl#auto-11291405:c4:ils:6:0@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7097,7 +7118,7 @@
      "s500": 793.574,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c4:ils:6:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46227587811/jsm-five-case-auto-11291405-46227587811-1-0/auto-11291405-github.jsonl#auto-11291405:c4:ils:6:2@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7115,9 +7136,9 @@
      "s500": 793.5698,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-0/auto-11281211-github.jsonl#auto-11281211:c4:ils:3:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c4:ils:3:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c4:ils:3:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-0/auto-11281211-github.jsonl#auto-11281211:c4:ils:3:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c4:ils:3:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c4:ils:3:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7135,9 +7156,9 @@
      "s500": 794.1476,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-6/auto-11272134-github.jsonl#auto-11272134:c4:ils:1:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-7/auto-11272134-github.jsonl#auto-11272134:c4:ils:1:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c4:ils:1:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-6/auto-11272134-github.jsonl#auto-11272134:c4:ils:1:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-7/auto-11272134-github.jsonl#auto-11272134:c4:ils:1:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c4:ils:1:2@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -7155,9 +7176,9 @@
      "s500": 793.4587,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-2/auto-11272333-github.jsonl#auto-11272333:c4:ils:3:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c4:ils:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-1/auto-11280651-github.jsonl#auto-11280651:c4:ils:0:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46017033174/jsm-five-case-auto-11272333-46017033174-1-2/auto-11272333-github.jsonl#auto-11272333:c4:ils:3:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c4:ils:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-1/auto-11280651-github.jsonl#auto-11280651:c4:ils:0:1@4a439c2de5"
      ],
      "recordedMismatch": []
     }
@@ -7177,9 +7198,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-6/auto-11272134-github.jsonl#auto-11272134:c4:ils:3:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c4:ils:3:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-1/auto-11280859-github.jsonl#auto-11280859:c4:ils:3:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-6/auto-11272134-github.jsonl#auto-11272134:c4:ils:3:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c4:ils:3:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-1/auto-11280859-github.jsonl#auto-11280859:c4:ils:3:5@4a439c2de5"
      ]
     },
     {
@@ -7196,9 +7217,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl#auto-11291458:c4:ils:6:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-4/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-5/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46231405502/jsm-five-case-auto-11291458-46231405502-1-0/auto-11291458-github.jsonl#auto-11291458:c4:ils:6:2@4a439c2de5"
      ]
     },
     {
@@ -7215,8 +7236,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-2/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-3/auto-11291214-github.jsonl#auto-11291214:c4:ils:8:1@4a439c2de5"
      ]
     },
     {
@@ -7233,9 +7254,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-0/auto-11271901-github.jsonl#auto-11271901:c4:ils:9:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c4:ils:2:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-1/auto-11280651-github.jsonl#auto-11280651:c4:ils:2:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45978638553/jsm-five-case-auto-11271901-45978638553-1-0/auto-11271901-github.jsonl#auto-11271901:c4:ils:9:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-0/auto-11280651-github.jsonl#auto-11280651:c4:ils:2:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-1/auto-11280651-github.jsonl#auto-11280651:c4:ils:2:5@4a439c2de5"
      ]
     },
     {
@@ -7252,9 +7273,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-7/auto-11280330-github.jsonl#auto-11280330:c4:ils:7:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-7/auto-11280651-github.jsonl#auto-11280651:c4:ils:3:5@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-2/auto-11280859-github.jsonl#auto-11280859:c4:ils:4:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-7/auto-11280330-github.jsonl#auto-11280330:c4:ils:7:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-7/auto-11280651-github.jsonl#auto-11280651:c4:ils:3:5@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-2/auto-11280859-github.jsonl#auto-11280859:c4:ils:4:0@4a439c2de5"
      ]
     },
     {
@@ -7271,7 +7292,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c4:ils:10:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c4:ils:10:1@4a439c2de5"
      ]
     },
     {
@@ -7288,7 +7309,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c4:ils:10:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c4:ils:10:0@4a439c2de5"
      ]
     },
     {
@@ -7305,9 +7326,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-1/auto-11280039-github.jsonl#auto-11280039:c4:ils:6:5@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-7/auto-11280534-github.jsonl#auto-11280534:c4:ils:8:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-5/auto-11280651-github.jsonl#auto-11280651:c4:ils:3:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-1/auto-11280039-github.jsonl#auto-11280039:c4:ils:6:5@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-7/auto-11280534-github.jsonl#auto-11280534:c4:ils:8:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-5/auto-11280651-github.jsonl#auto-11280651:c4:ils:3:3@4a439c2de5"
      ]
     },
     {
@@ -7324,8 +7345,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-0/auto-11272134-github.jsonl#auto-11272134:c4:ils:3:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-3/auto-11280651-github.jsonl#auto-11280651:c4:ils:3:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-0/auto-11272134-github.jsonl#auto-11272134:c4:ils:3:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-3/auto-11280651-github.jsonl#auto-11280651:c4:ils:3:1@4a439c2de5"
      ]
     },
     {
@@ -7342,7 +7363,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-6/auto-11280534-github.jsonl#auto-11280534:c4:ils:8:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46064532255/jsm-five-case-auto-11280534-46064532255-1-6/auto-11280534-github.jsonl#auto-11280534:c4:ils:8:2@4a439c2de5"
      ]
     }
    ],
@@ -7368,9 +7389,9 @@
    },
    "teamPool": {
     "answers": 176,
-    "updated": "2026-11-29T06:45:49.944Z"
+    "updated": "2026-12-04T08:41:27.121Z"
    },
-   "candidates": 285,
+   "candidates": 286,
    "searchTasks": {
     "auto-11262209:github": {
      "planned": 8,
@@ -8928,8 +8949,8 @@
      "s500Rejected": 0,
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/case5/cand_77088.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45826952589/jsm-five-case-auto-11262212-45826952589-1-0/auto-11262212-github.jsonl#auto-11262212:c5:search:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45826952589/jsm-five-case-auto-11262212-45826952589-1-1/auto-11262212-github.jsonl#auto-11262212:c5:search:0:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45826952589/jsm-five-case-auto-11262212-45826952589-1-0/auto-11262212-github.jsonl#auto-11262212:c5:search:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45826952589/jsm-five-case-auto-11262212-45826952589-1-1/auto-11262212-github.jsonl#auto-11262212:c5:search:0:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -8947,9 +8968,9 @@
      "s500": 786.8071,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-6/auto-11272134-github.jsonl#auto-11272134:c5:ils:8:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c5:ils:10:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c5:ils:10:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-6/auto-11272134-github.jsonl#auto-11272134:c5:ils:8:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-0/auto-11291214-github.jsonl#auto-11291214:c5:ils:10:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46219433072/jsm-five-case-auto-11291214-46219433072-1-1/auto-11291214-github.jsonl#auto-11291214:c5:ils:10:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -8967,9 +8988,9 @@
      "s500": 786.8488,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45984016245/jsm-five-case-auto-11271939-45984016245-1-1/auto-11271939-github.jsonl#auto-11271939:c5:ils:4:3@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-0/auto-11272014-github.jsonl#auto-11272014:c5:ils:8:4@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-1/auto-11272014-github.jsonl#auto-11272014:c5:ils:8:5@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45984016245/jsm-five-case-auto-11271939-45984016245-1-1/auto-11271939-github.jsonl#auto-11271939:c5:ils:4:3@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-0/auto-11272014-github.jsonl#auto-11272014:c5:ils:8:4@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/45988899368/jsm-five-case-auto-11272014-45988899368-1-1/auto-11272014-github.jsonl#auto-11272014:c5:ils:8:5@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -9008,8 +9029,8 @@
      "s500Rejected": 0,
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/case5/cand_77139.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl#auto-11291312:c5:ils:5:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-3/auto-11291312-github.jsonl#auto-11291312:c5:ils:5:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-2/auto-11291312-github.jsonl#auto-11291312:c5:ils:5:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-3/auto-11291312-github.jsonl#auto-11291312:c5:ils:5:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -9027,9 +9048,9 @@
      "s500": 786.8374,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-3/auto-11272134-github.jsonl#auto-11272134:c5:ils:8:5@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c5:ils:6:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c5:ils:6:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-3/auto-11272134-github.jsonl#auto-11272134:c5:ils:8:5@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-0/auto-11291312-github.jsonl#auto-11291312:c5:ils:6:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46223788064/jsm-five-case-auto-11291312-46223788064-1-1/auto-11291312-github.jsonl#auto-11291312:c5:ils:6:1@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -9049,7 +9070,7 @@
      "sources": [
       "박진홍 · jinhong-experiments:jinhong/case5/answer_case5_77143.csv@1584cb7ca4",
       "박진홍 · jinhong-experiments:jinhong/case5/cand_77143.csv@1584cb7ca4",
-      "장승민 · jsm:experiments/case5/candidates/dd48afb957ba.csv@07943a0950"
+      "장승민 · jsm:experiments/case5/candidates/dd48afb957ba.csv@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -9067,7 +9088,7 @@
      "s500": 786.987,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-7/auto-11280039-github.jsonl#auto-11280039:c5:ils:11:3@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-7/auto-11280039-github.jsonl#auto-11280039:c5:ils:11:3@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -9085,7 +9106,7 @@
      "s500": 787.0151,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-4/auto-11280039-github.jsonl#auto-11280039:c5:ils:11:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-4/auto-11280039-github.jsonl#auto-11280039:c5:ils:11:0@4a439c2de5"
      ],
      "recordedMismatch": []
     },
@@ -9103,7 +9124,7 @@
      "s500": 787.0057,
      "s500Rejected": 0,
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-5/auto-11280039-github.jsonl#auto-11280039:c5:ils:11:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46026804049/jsm-five-case-auto-11280039-46026804049-1-5/auto-11280039-github.jsonl#auto-11280039:c5:ils:11:1@4a439c2de5"
      ],
      "recordedMismatch": []
     }
@@ -9123,9 +9144,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-1/auto-11271811-github.jsonl#auto-11271811:c5:ils:4:1@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-2/auto-11280330-github.jsonl#auto-11280330:c5:ils:9:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-3/auto-11280330-github.jsonl#auto-11280330:c5:ils:9:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-1/auto-11271811-github.jsonl#auto-11271811:c5:ils:4:1@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-2/auto-11280330-github.jsonl#auto-11280330:c5:ils:9:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46049934680/jsm-five-case-auto-11280330-46049934680-1-3/auto-11280330-github.jsonl#auto-11280330:c5:ils:9:1@4a439c2de5"
      ]
     },
     {
@@ -9142,8 +9163,8 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c5:ils:1:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46091808167/jsm-five-case-auto-11281011-46091808167-1-6/auto-11281011-github.jsonl#auto-11281011:c5:ils:0:6@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c5:ils:1:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46091808167/jsm-five-case-auto-11281011-46091808167-1-6/auto-11281011-github.jsonl#auto-11281011:c5:ils:0:6@4a439c2de5"
      ]
     },
     {
@@ -9160,9 +9181,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-4/auto-11280651-github.jsonl#auto-11280651:c5:ils:5:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c5:ils:0:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-1/auto-11280859-github.jsonl#auto-11280859:c5:ils:0:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-4/auto-11280651-github.jsonl#auto-11280651:c5:ils:5:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c5:ils:0:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-1/auto-11280859-github.jsonl#auto-11280859:c5:ils:0:1@4a439c2de5"
      ]
     },
     {
@@ -9179,7 +9200,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-7/auto-11271811-github.jsonl#auto-11271811:c5:ils:4:7@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45971647261/jsm-five-case-auto-11271811-45971647261-1-7/auto-11271811-github.jsonl#auto-11271811:c5:ils:4:7@4a439c2de5"
      ]
     },
     {
@@ -9196,7 +9217,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46091808167/jsm-five-case-auto-11281011-46091808167-1-2/auto-11281011-github.jsonl#auto-11281011:c5:ils:1:2@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46091808167/jsm-five-case-auto-11281011-46091808167-1-2/auto-11281011-github.jsonl#auto-11281011:c5:ils:1:2@4a439c2de5"
      ]
     },
     {
@@ -9213,7 +9234,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-5/auto-11280651-github.jsonl#auto-11280651:c5:ils:5:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-5/auto-11280651-github.jsonl#auto-11280651:c5:ils:5:1@4a439c2de5"
      ]
     },
     {
@@ -9230,9 +9251,9 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-2/auto-11280651-github.jsonl#auto-11280651:c5:ils:4:2@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c5:ils:2:0@07943a0950",
-      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-1/auto-11280859-github.jsonl#auto-11280859:c5:ils:2:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46072937649/jsm-five-case-auto-11280651-46072937649-1-2/auto-11280651-github.jsonl#auto-11280651:c5:ils:4:2@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-0/auto-11280859-github.jsonl#auto-11280859:c5:ils:2:0@4a439c2de5",
+      "장승민 · jsm:experiments/common/five-case/raw/github/46085440156/jsm-five-case-auto-11280859-46085440156-1-1/auto-11280859-github.jsonl#auto-11280859:c5:ils:2:1@4a439c2de5"
      ]
     },
     {
@@ -9249,7 +9270,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-5/auto-11272134-github.jsonl#auto-11272134:c5:ils:9:1@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/45999724397/jsm-five-case-auto-11272134-45999724397-1-5/auto-11272134-github.jsonl#auto-11272134:c5:ils:9:1@4a439c2de5"
      ]
     },
     {
@@ -9266,7 +9287,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-7/auto-11281211-github.jsonl#auto-11281211:c5:ils:0:7@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46101641131/jsm-five-case-auto-11281211-46101641131-1-7/auto-11281211-github.jsonl#auto-11281211:c5:ils:0:7@4a439c2de5"
      ]
     },
     {
@@ -9283,7 +9304,7 @@
       "장승민"
      ],
      "sources": [
-      "장승민 · jsm:experiments/common/five-case/raw/github/46091808167/jsm-five-case-auto-11281011-46091808167-1-0/auto-11281011-github.jsonl#auto-11281011:c5:ils:0:0@07943a0950"
+      "장승민 · jsm:experiments/common/five-case/raw/github/46091808167/jsm-five-case-auto-11281011-46091808167-1-0/auto-11281011-github.jsonl#auto-11281011:c5:ils:0:0@4a439c2de5"
      ]
     }
    ],
@@ -9309,9 +9330,9 @@
    },
    "teamPool": {
     "answers": 151,
-    "updated": "2026-11-29T06:45:49.944Z"
+    "updated": "2026-12-04T08:41:27.121Z"
    },
-   "candidates": 331,
+   "candidates": 332,
    "searchTasks": {
     "auto-11262209:github": {
      "planned": 8,
