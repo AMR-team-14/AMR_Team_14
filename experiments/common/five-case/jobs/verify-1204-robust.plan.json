@@ -1,0 +1,40 @@
+{
+  "batch": "verify-1204-robust",
+  "reason": "Validate the Case 3–5 comparison on two additional 500-seed blocks.",
+  "seeds": [
+    5501,
+    6001
+  ],
+  "cases": [
+    {
+      "case": 3,
+      "label": "jsm",
+      "candSha": "af817b334101c189c0f3d1c3a7935ee4ccd5c6b8e995a13d59f43e2defe90750"
+    },
+    {
+      "case": 3,
+      "label": "kmj",
+      "candSha": "0f61d990ab1e4d14c2f6c5d91b48e322c49bc43195f624de1ae1b0b48b63b995"
+    },
+    {
+      "case": 4,
+      "label": "jsm",
+      "candSha": "76de42acbc69fa29877873c770b6cf866cbdf4a6ca770047f728380e660750da"
+    },
+    {
+      "case": 4,
+      "label": "kmj",
+      "candSha": "5305c3ad9546b7ad7d98845a4c8e93b01232db23a0338581718098ca1e8d84c4"
+    },
+    {
+      "case": 5,
+      "label": "jsm",
+      "candSha": "b9a1e369250306844073e8a43805175e1b15bf6445375a42610d02cc6411fd32"
+    },
+    {
+      "case": 5,
+      "label": "kmj",
+      "candSha": "385d8d8f4fc549b04b9d95024e8125d99243bdc22db3ea235777e9e6f1801190"
+    }
+  ]
+}
