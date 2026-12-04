@@ -1,6 +1,12 @@
 # 물류관리 팀 프로젝트
 
-공통 평가기로 답안을 비교하고, 팀에서 공유하기로 한 결과와 대표 답안을 이 브랜치에 모은다. 각자의 실험 원본과 원시 로그는 개인 브랜치에서 관리한다.
+**[실험 종합 보고서](https://amr-team-14.github.io/AMR_Team_14/report/)** · [보고서 원본](docs/report/index.html)
+
+공통 평가기로 답안을 비교하고, 팀 대표 답안과 장승민의 실험 코드·결과를 이 브랜치에 모은다.
+
+- [Case 1 원본 실험](experiments/case1/original/JSM/) · [5개 케이스 실험 기록](experiments/common/five-case/)
+- [실험 D 코드](experiments/common/five-case/reports/expD-structure-transfer/) · [실험 D 실행 결과](experiments/common/five-case/reports/expD-structure-transfer/results/)
+- [머신러닝 대리모델 코드](experiments/ml-surrogate/) · [벤치마크 결과](experiments/ml-surrogate/results/)
 
 | 경로 | 내용 |
 |---|---|

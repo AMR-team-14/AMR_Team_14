@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+<rect width="720" height="380" fill="#fff"/>
+<text x="25" y="35" fill="#102840" font-family="sans-serif" font-size="21">Experiment D | loss vs. reoptimized home structure</text>
+<g font-size="15" fill="#102840" text-anchor="middle" font-family="sans-serif">
+<text x="112" y="72">Target C1</text>
+<text x="222" y="72">Target C2</text>
+<text x="332" y="72">Target C3</text>
+<text x="442" y="72">Target C4</text>
+<text x="552" y="72">Target C5</text>
+<text x="33" y="110">C1</text>
+<rect x="60" y="83" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1"/>
+<text x="112" y="111">0.00%</text>
+<rect x="170" y="83" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.234977347672825"/>
+<text x="222" y="111">7.35%</text>
+<rect x="280" y="83" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.13748684064961464"/>
+<text x="332" y="111">2.04%</text>
+<rect x="390" y="83" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1418064027599093"/>
+<text x="442" y="111">2.28%</text>
+<rect x="500" y="83" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.2291465366845854"/>
+<text x="552" y="111">7.04%</text>
+<text x="33" y="161">C2</text>
+<rect x="60" y="134" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.20891047623372433"/>
+<text x="112" y="162">5.93%</text>
+<rect x="170" y="134" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1"/>
+<text x="222" y="162">0.00%</text>
+<rect x="280" y="134" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.17373689017084737"/>
+<text x="332" y="162">4.02%</text>
+<rect x="390" y="134" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.14093287224500758"/>
+<text x="442" y="162">2.23%</text>
+<rect x="500" y="134" rx="3" width="104" height="46" fill="#189675" fill-opacity="0.12267593864170837"/>
+<text x="552" y="162">-1.24%</text>
+<text x="33" y="212">C3</text>
+<rect x="60" y="185" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.16948686932244633"/>
+<text x="112" y="213">3.79%</text>
+<rect x="170" y="185" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.5"/>
+<text x="222" y="213">21.79%</text>
+<rect x="280" y="185" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1"/>
+<text x="332" y="213">0.00%</text>
+<rect x="390" y="185" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.13911741761430424"/>
+<text x="442" y="213">2.13%</text>
+<rect x="500" y="185" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.11091568703436037"/>
+<text x="552" y="213">0.59%</text>
+<text x="33" y="263">C4</text>
+<rect x="60" y="236" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.16467899891796156"/>
+<text x="112" y="264">3.52%</text>
+<rect x="170" y="236" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.11559120479259795"/>
+<text x="222" y="264">0.85%</text>
+<rect x="280" y="236" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1369038275604124"/>
+<text x="332" y="264">2.01%</text>
+<rect x="390" y="236" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1"/>
+<text x="442" y="264">0.00%</text>
+<rect x="500" y="236" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.13078740919557286"/>
+<text x="552" y="264">1.68%</text>
+<text x="33" y="314">C5</text>
+<rect x="60" y="287" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.20937118202220117"/>
+<text x="112" y="315">5.96%</text>
+<rect x="170" y="287" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.21793334171200102"/>
+<text x="222" y="315">6.42%</text>
+<rect x="280" y="287" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.12919326359445724"/>
+<text x="332" y="315">1.59%</text>
+<rect x="390" y="287" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.12002187771665125"/>
+<text x="442" y="315">1.09%</text>
+<rect x="500" y="287" rx="3" width="104" height="46" fill="#dc7649" fill-opacity="0.1"/>
+<text x="552" y="315">0.00%</text>
+</g></svg>

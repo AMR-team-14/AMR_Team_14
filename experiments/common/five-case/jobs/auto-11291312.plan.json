@@ -1,0 +1,127 @@
+{
+ "batch": "auto-11291312",
+ "created": "2026-11-29T04:12:39.394Z",
+ "reason": "새 탐색기 첫 회차에서 1위 출발 ILS 12종이 모두 출발 답으로 돌아오거나 1-500에서 밀렸다(포화). 출발로 쓴 적 없는 공개 3~10위 답, C2의 새 qo 루트 D1 계열, 별도 시드 최고 계열에서 kick 5~6·큰 예산으로 넓힌다",
+ "experiments": [
+  {
+   "case": 2,
+   "type": "ils",
+   "start": "sha12:0e26b5cd0556",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "D1인데 루트가 qo max 2(e6c5와 같은 루트)인 새 공개 6위, 1-500도 공개 1위보다 낮음. 다른 루트 계열에서 613.6186 재도전"
+  },
+  {
+   "case": 2,
+   "type": "ils",
+   "start": "sha12:e11ec2f18ec8",
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 5,
+   "why": "공개 3위, 출발로 쓴 적 없음"
+  },
+  {
+   "case": 3,
+   "type": "ils",
+   "start": "sha12:8760e68a0851",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "공개 6위, 출발로 쓴 적 없음. 동점 1위 출발은 모두 962.4482로 돌아옴"
+  },
+  {
+   "case": 4,
+   "type": "ils",
+   "start": "sha12:0babb7ce742e",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "D13 공개 5위, 출발로 쓴 적 없음. 1e358·de58 출발은 포화"
+  },
+  {
+   "case": 4,
+   "type": "ils",
+   "start": "sha12:47c1ba227162",
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 6,
+   "why": "D11 공개 10위, 출발로 쓴 적 없음"
+  },
+  {
+   "case": 5,
+   "type": "ils",
+   "start": "sha12:65df1c29fdfd",
+   "budget": 3000,
+   "repeats": 6,
+   "objective": "public",
+   "kick": 6,
+   "why": "박진홍 공개 5위, 출발로 쓴 적 없음. aed2·c31d 출발은 포화"
+  },
+  {
+   "case": 5,
+   "type": "ils",
+   "start": "sha12:e96940ee7d3d",
+   "budget": 3000,
+   "repeats": 4,
+   "objective": "public",
+   "kick": 6,
+   "why": "공개 6위, 출발로 쓴 적 없음"
+  },
+  {
+   "case": 1,
+   "type": "ils",
+   "start": "sha12:eefd66d209ae",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "1-500 6위, cad5에서 27단계 이동한 다른 모양. 8e74·cad5 출발은 루트 0.00047로만 모임"
+  },
+  {
+   "case": 2,
+   "type": "ils",
+   "start": "sha12:e105273b19f4",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 5,
+   "why": "D2 별도 시드 동률 최고, 출발로 쓴 적 없음. 9c4f 출발 일부가 D3로 넘어감"
+  },
+  {
+   "case": 3,
+   "type": "ils",
+   "start": "sha12:fb690cfb1785",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "별도 시드 최고, kick 1로 한 번만 써 봄. 0f61 출발은 5e2b 계열로만 감"
+  },
+  {
+   "case": 4,
+   "type": "ils",
+   "start": "sha12:c7dc630d7437",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "D9 별도 시드 최고, kick 1로만 써 봄. D6 00b1 출발은 790.4409에서 막힘"
+  },
+  {
+   "case": 5,
+   "type": "ils",
+   "start": "sha12:db4e8c60e606",
+   "budget": 500,
+   "repeats": 4,
+   "objective": "robust",
+   "kick": 6,
+   "why": "1-500 8위, 출발로 쓴 적 없음. b9a1 kick 5는 1-500에서 밀린 루트 이동만 만듦"
+  }
+ ]
+}

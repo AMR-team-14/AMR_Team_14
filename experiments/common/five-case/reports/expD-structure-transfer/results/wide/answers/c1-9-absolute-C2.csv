@@ -1,0 +1,11 @@
+dir,000011111110001111111111100100110101
+fleet,24
+key,1,w,min,0.00155,2,3
+key,2,urg,min,0.5,4,0
+key,3,de,min,89.375,5,6
+key,4,dl,max,28.125,7,0
+key,5,qo,max,0,0,8
+key,6,urg,min,0.5,9,0
+key,7,de,max,135,0,0
+key,8,urg,max,0.5,0,0
+key,9,qo,max,6,0,0

@@ -1,0 +1,1 @@
+{"id":"verify-1204-robust:c5:kmj:5501","batch":"verify-1204-robust","env":"github","worker":0,"ms":8570,"out":{"status":"done","score":775.0437408034525,"veh":330,"wc":95.56368351743384,"uc":349.48005728601856,"mean":1.54334114207742,"u95":3.4948005728601856,"rejected":[],"nWait":2319647,"nUrgent":660454}}

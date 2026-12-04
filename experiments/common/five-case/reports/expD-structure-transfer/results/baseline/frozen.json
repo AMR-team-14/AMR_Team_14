@@ -1,0 +1,1644 @@
+{
+  "manifest": "83b993290e33601a43474354d5a7f13983bf067c35495f4909145c49c1566b19",
+  "selections": [
+    {
+      "target": 1,
+      "manifest": "83b993290e33601a43474354d5a7f13983bf067c35495f4909145c49c1566b19",
+      "cells": [
+        {
+          "from": 1,
+          "structure": "a8084bf77edad5f5697e7cdb9044a0302d4e6dcc78419d95ff02c3bd4a330156",
+          "winner": {
+            "sha": "28c475bcc2b13697564f2cc775cf5fc9c2621d471476ad131f722d3e0306bd28",
+            "text": "dir,000011110000000111100000000110101\nfleet,22\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,90,0,0\n",
+            "cost": 1185.4383,
+            "rejected": 0,
+            "selectionCost": 1184.784,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "28c475bcc2b13697564f2cc775cf5fc9c2621d471476ad131f722d3e0306bd28",
+              "text": "dir,000011110000000111100000000110101\nfleet,22\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,90,0,0\n",
+              "cost": 1185.4383,
+              "rejected": 0,
+              "selectionCost": 1184.784,
+              "selectionRejected": []
+            },
+            {
+              "sha": "659115f43cb88e9ebb0ec46cad102cb9f5e577901c406ca6a6f7163de661bd4c",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,14,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 1185.7194,
+              "rejected": 0,
+              "selectionCost": 1185.675,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2cd67b0ca1f497cb3ecc65dded4891c3603d4275d24533e64f19645a9887ce61",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,18,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 1185.7194,
+              "rejected": 0,
+              "selectionCost": 1185.7357,
+              "selectionRejected": []
+            },
+            {
+              "sha": "dbbc17fc23026c1e7292fda8bc5d5f02480eb7ed19cae20a2ca31e6ed256ab81",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,0,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 1185.7194,
+              "rejected": 0,
+              "selectionCost": 1185.7357,
+              "selectionRejected": []
+            },
+            {
+              "sha": "37d167b0f6407602583cbd594976bdebc7a1b7778dfbbcad5f93956dd0fc66c8",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.003239,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,16,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 1185.6396,
+              "rejected": 0,
+              "selectionCost": 1185.935,
+              "selectionRejected": []
+            },
+            {
+              "sha": "4ebcc5be06901754f9404fb33e794bbc037c94b228179463cbeb307bb32c0a2a",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.003239,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,-1,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 1185.6396,
+              "rejected": 0,
+              "selectionCost": 1185.935,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 8,
+          "milliseconds": 240522
+        },
+        {
+          "from": 2,
+          "structure": "204acc0cc0335478cc354379a8d3fc233f9c2d24dfcb26b8407ba9bf3471c5c9",
+          "winner": {
+            "sha": "b14ffe15e9fda015c1bb3f848a24003e188189de53e9ae255512994cf91c55a1",
+            "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,205,0,0\nkey,5,qo,min,17,0,6\nkey,6,urg,max,0.5,0,0\n",
+            "cost": 1248.9286,
+            "rejected": 0,
+            "selectionCost": 1253.6732,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "b14ffe15e9fda015c1bb3f848a24003e188189de53e9ae255512994cf91c55a1",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,205,0,0\nkey,5,qo,min,17,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1248.9286,
+              "rejected": 0,
+              "selectionCost": 1253.6732,
+              "selectionRejected": []
+            },
+            {
+              "sha": "dfb167b095b4470dc16f524d16ceac966b3de0254b0e72ea8f3657dd261b10d2",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,0,0,0\nkey,5,qo,min,17,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1248.9286,
+              "rejected": 0,
+              "selectionCost": 1253.6732,
+              "selectionRejected": []
+            },
+            {
+              "sha": "921d1a97d8a086d80676bde319b9b11d57a589f3ef752f7cb8a9674846138e49",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.0002,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,0,0,0\nkey,5,qo,min,0,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1253.6324,
+              "rejected": 0,
+              "selectionCost": 1254.1214,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1708258778b3649903969eeeddc794b41f645f2bbabf12a07c7a73fb3f27358f",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.00019,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,0,0,0\nkey,5,qo,min,0,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1253.6324,
+              "rejected": 0,
+              "selectionCost": 1254.2377,
+              "selectionRejected": []
+            },
+            {
+              "sha": "00b0414ae8c695110e33e2f78c678557879e80656f87e1c4768e048773c6ba58",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.01,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,0,0,0\nkey,5,qo,min,16,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1253.5543,
+              "rejected": 0,
+              "selectionCost": 1254.3988,
+              "selectionRejected": []
+            },
+            {
+              "sha": "38be9df21a5a1111f15063aced115fc6065ae223cb945181bc60169a2d657eda",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.01,2,3\nkey,2,dl,min,115,0,4\nkey,3,dl,min,115,5,0\nkey,4,de,max,205,0,0\nkey,5,qo,min,14,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1253.5543,
+              "rejected": 0,
+              "selectionCost": 1254.4113,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 13,
+          "milliseconds": 236674
+        },
+        {
+          "from": 3,
+          "structure": "03217dfb6fea9306a3ad3a6258755ee50a4b78687443d03026c27a48e4bbf2c9",
+          "winner": {
+            "sha": "02d86a945a5982f4b1080aed4d24338f8de41b9ca28e3b9b92e0d7b94d7f8255",
+            "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,65,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,115,0,0\n",
+            "cost": 1233.1419,
+            "rejected": 0,
+            "selectionCost": 1228.8627,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "02d86a945a5982f4b1080aed4d24338f8de41b9ca28e3b9b92e0d7b94d7f8255",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,65,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,115,0,0\n",
+              "cost": 1233.1419,
+              "rejected": 0,
+              "selectionCost": 1228.8627,
+              "selectionRejected": []
+            },
+            {
+              "sha": "6196a78f6c9d4d3c72df2aacce8abbba64590e387661313f73eb8dfc903f60fd",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.002,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,50,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,0,0,0\n",
+              "cost": 1232.4403,
+              "rejected": 0,
+              "selectionCost": 1229.1607,
+              "selectionRejected": []
+            },
+            {
+              "sha": "3ce897e2d3beaa114cbe3656a67f1ff0e574a1b1937be765ae7a815c1c3fcb71",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.00105,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,50,0,0\nkey,8,de,max,-0.001,0,0\nkey,9,de,max,155,0,0\n",
+              "cost": 1231.9552,
+              "rejected": 0,
+              "selectionCost": 1229.2772,
+              "selectionRejected": []
+            },
+            {
+              "sha": "502dad053f23c9c8865ad8a37ade3435b0564cf5f7235fccf6130545e0310182",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.00105,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,50,0,0\nkey,8,de,max,-0.001,0,0\nkey,9,de,max,180,0,0\n",
+              "cost": 1231.9552,
+              "rejected": 0,
+              "selectionCost": 1229.2772,
+              "selectionRejected": []
+            },
+            {
+              "sha": "6c54365145ad88377bb4b1a342bba820e25db0b94014d3b24f8306b3992a02f6",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.0019,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,25,0,0\nkey,8,de,max,155,0,0\nkey,9,de,max,0,0,0\n",
+              "cost": 1231.5292,
+              "rejected": 0,
+              "selectionCost": 1230.1651,
+              "selectionRejected": []
+            },
+            {
+              "sha": "758151f6b8125cfe4d97f5a8a4eedca8289fa5cf4c339ef4bcbed3fa13bff52c",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.0019,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,115,0,8\nkey,5,dl,min,115,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,25,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,0,0,0\n",
+              "cost": 1231.5292,
+              "rejected": 0,
+              "selectionCost": 1230.1651,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 1,
+          "milliseconds": 230565
+        },
+        {
+          "from": 4,
+          "structure": "c66e85db99f078aaf2d9b52eb69adcf1f856f361b2a151c28c8703e928a518dc",
+          "winner": {
+            "sha": "6ec2b070a4431875bd7ecee6be3196e10acf69178b091fb2bf4ce8ed0225e084",
+            "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,115,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,24.999,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,50,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 1227.7801,
+            "rejected": 0,
+            "selectionCost": 1226.1975,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "6ec2b070a4431875bd7ecee6be3196e10acf69178b091fb2bf4ce8ed0225e084",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,115,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,24.999,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,50,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1227.7801,
+              "rejected": 0,
+              "selectionCost": 1226.1975,
+              "selectionRejected": []
+            },
+            {
+              "sha": "b57495c9ef9a71cfb6b595ae147b632507cbd831f78edb748c647e6e057fb495",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,115,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,115,0,9\nkey,7,de,max,0,0,0\nkey,8,dl,min,50,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1234.7221,
+              "rejected": 0,
+              "selectionCost": 1233.0186,
+              "selectionRejected": []
+            },
+            {
+              "sha": "62f5611db576f7286883fa645d5b8658cc95895b93e81bc3e0b9aac3554fceb3",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,115,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,90,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,90,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1233.2748,
+              "rejected": 0,
+              "selectionCost": 1233.9636,
+              "selectionRejected": []
+            },
+            {
+              "sha": "a6872abef60d2eacff303163338045c3631277470efebcfbe96239fa632a3d4f",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,115,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,90,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1233.2748,
+              "rejected": 0,
+              "selectionCost": 1233.9636,
+              "selectionRejected": []
+            },
+            {
+              "sha": "27d158389fa98ad990432537ac163a79c17af4476320171a751173ddc6ebc65a",
+              "text": "dir,000011110000000111100000000110101\nfleet,19\nkey,1,w,max,0.002,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,115,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,90,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,50,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1234.4664,
+              "rejected": 0,
+              "selectionCost": 1235.4477,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 11,
+          "milliseconds": 222929
+        },
+        {
+          "from": 5,
+          "structure": "345cd2226191bb3d647e259c70ee7861a09487289ed95fb0019af7935e26b430",
+          "winner": {
+            "sha": "10a2944e916a4de5b155c4d7e021d39d0b12ddf24b8dd873d02a114ae2749f1b",
+            "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,24.999,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 1255.8352,
+            "rejected": 0,
+            "selectionCost": 1254.0739,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "10a2944e916a4de5b155c4d7e021d39d0b12ddf24b8dd873d02a114ae2749f1b",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,24.999,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1255.8352,
+              "rejected": 0,
+              "selectionCost": 1254.0739,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1824ce444932184daf68258b8ee78740e30ade30ccc93388b3b9d9c4b219ba2b",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,20,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1255.8352,
+              "rejected": 0,
+              "selectionCost": 1254.0739,
+              "selectionRejected": []
+            },
+            {
+              "sha": "227ca2d12707191d6bd6cc0d51f9c7c7537d3c947acdec65f10f9a56390075b4",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,0,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,9,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1255.8352,
+              "rejected": 0,
+              "selectionCost": 1254.0739,
+              "selectionRejected": []
+            },
+            {
+              "sha": "424771668ee7dd2d73a4840d3d9aa50c3fc3c8c80ab97395ca7b98c7cc46bac7",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,50,0,0\nkey,6,qo,min,9,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1255.8352,
+              "rejected": 0,
+              "selectionCost": 1254.0739,
+              "selectionRejected": []
+            },
+            {
+              "sha": "e83efb3b6cf77528cd45c21c92ac281a113efc828fcf8b8fde9e4533ccfa1e4f",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,7.6,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,50,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,21,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1262.3605,
+              "rejected": 0,
+              "selectionCost": 1261.9441,
+              "selectionRejected": []
+            },
+            {
+              "sha": "bc44278c955c80e3430c6f3a6fd36ab0e096d0394dbe97065c78b77881f9ed42",
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,min,7.6,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,115,5,6\nkey,4,dl,min,115,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,21,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,115,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1262.4312,
+              "rejected": 0,
+              "selectionCost": 1263.3292,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 12,
+          "milliseconds": 239298
+        }
+      ]
+    },
+    {
+      "target": 2,
+      "manifest": "83b993290e33601a43474354d5a7f13983bf067c35495f4909145c49c1566b19",
+      "cells": [
+        {
+          "from": 1,
+          "structure": "a8084bf77edad5f5697e7cdb9044a0302d4e6dcc78419d95ff02c3bd4a330156",
+          "winner": {
+            "sha": "043084e027774e19f2d0aa9f0e81560f362673d080b4764a01aa4df6f602f682",
+            "text": "dir,001011101110011100101000111001110101\nfleet,24\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,de,max,20,0,0\nkey,5,qo,max,-1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,20,0,0\n",
+            "cost": 651.3037,
+            "rejected": 0,
+            "selectionCost": 660.2194,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "043084e027774e19f2d0aa9f0e81560f362673d080b4764a01aa4df6f602f682",
+              "text": "dir,001011101110011100101000111001110101\nfleet,24\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,de,max,20,0,0\nkey,5,qo,max,-1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,20,0,0\n",
+              "cost": 651.3037,
+              "rejected": 0,
+              "selectionCost": 660.2194,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1d4bebc2e5c3fb02036ace9897dc5c5742688cf09052f3d670be7b6f3c3dfebf",
+              "text": "dir,001011101110011100101000111001110101\nfleet,24\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,de,max,20,0,0\nkey,5,qo,max,-1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,20,0,0\n",
+              "cost": 651.3037,
+              "rejected": 0,
+              "selectionCost": 660.221,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1c2fe08cc688a5b9ab87f17488fb09ade348bf7b8112b54027f9f1ea9dbe763a",
+              "text": "dir,001011111110001100101000111001110101\nfleet,24\nkey,1,w,max,0.055,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,90,5,6\nkey,4,de,max,42.5,0,0\nkey,5,qo,max,20,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,42.5,0,0\n",
+              "cost": 651.3191,
+              "rejected": 0,
+              "selectionCost": 660.772,
+              "selectionRejected": []
+            },
+            {
+              "sha": "dd12958798992e7fcaaad03cbf72340a88662ffc0fcae9bca9077796b95df75d",
+              "text": "dir,001011101110011100101000111001110101\nfleet,24\nkey,1,w,max,0.055,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,90,5,6\nkey,4,de,max,42.5,0,0\nkey,5,qo,max,20,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,42.5,0,0\n",
+              "cost": 651.3191,
+              "rejected": 0,
+              "selectionCost": 660.772,
+              "selectionRejected": []
+            },
+            {
+              "sha": "08ce5f12de1a3091373bf4d437a6506588095d7bb7a1b524421e7f41aed50a80",
+              "text": "dir,001011101110010000101000111001110101\nfleet,25\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,de,max,222.5,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,11,0,0\nkey,9,dl,min,19.999,0,0\n",
+              "cost": 754.9191,
+              "rejected": 0,
+              "selectionCost": 756.2743,
+              "selectionRejected": []
+            },
+            {
+              "sha": "14d7fcc55df096e924d6d0748fc58a2648800d9a13aed16de717b64b20ccd40b",
+              "text": "dir,001011101110010000101000111001110101\nfleet,25\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,200,5,6\nkey,4,de,max,222.5,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,19.999,0,0\n",
+              "cost": 754.9191,
+              "rejected": 0,
+              "selectionCost": 756.4961,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 115429
+        },
+        {
+          "from": 2,
+          "structure": "204acc0cc0335478cc354379a8d3fc233f9c2d24dfcb26b8407ba9bf3471c5c9",
+          "winner": {
+            "sha": "2e8679f3af818d62df64920f50177c956d26b39b94c8ee4e2ea30a50d1100c52",
+            "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.35,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,22.5,5,0\nkey,4,de,max,20,0,0\nkey,5,qo,min,19,0,6\nkey,6,urg,max,0.5,0,0\n",
+            "cost": 609.3391,
+            "rejected": 0,
+            "selectionCost": 615.2226,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "2e8679f3af818d62df64920f50177c956d26b39b94c8ee4e2ea30a50d1100c52",
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.35,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,22.5,5,0\nkey,4,de,max,20,0,0\nkey,5,qo,min,19,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 609.3391,
+              "rejected": 0,
+              "selectionCost": 615.2226,
+              "selectionRejected": []
+            },
+            {
+              "sha": "42ae6972a31422bb5eb63d5743906eaeef9f30837ff022a36da9968ae3b555e4",
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.35,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,22.5,5,0\nkey,4,de,max,20,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 609.3391,
+              "rejected": 0,
+              "selectionCost": 615.2226,
+              "selectionRejected": []
+            },
+            {
+              "sha": "a121ceccd4ab25d40d259aefa873370aa53523ae3ce708f59b04dc175135b3c5",
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.3,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,90,5,0\nkey,4,de,max,20,0,0\nkey,5,qo,min,10,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 609.6641,
+              "rejected": 0,
+              "selectionCost": 615.5177,
+              "selectionRejected": []
+            },
+            {
+              "sha": "9ffcc21ec6a86a8de0bc57dbb49adf46314a71123c793af26e4b51fea7d865aa",
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.325,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,90,5,0\nkey,4,de,max,20,0,0\nkey,5,qo,min,10,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 609.3734,
+              "rejected": 0,
+              "selectionCost": 615.608,
+              "selectionRejected": []
+            },
+            {
+              "sha": "285c505dbaee6a4be9024ff11e85d7f45f0429bdeceb9a58246502e5918d658a",
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.375,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,107.5,5,0\nkey,4,de,max,22.5,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 609.6938,
+              "rejected": 0,
+              "selectionCost": 616.2596,
+              "selectionRejected": []
+            },
+            {
+              "sha": "b971266be3ece0de608fdc21f035c71260b59668249613e0da55790fd23e041e",
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.375,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,107.5,5,0\nkey,4,de,max,20,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 609.6938,
+              "rejected": 0,
+              "selectionCost": 616.2596,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 116659
+        },
+        {
+          "from": 3,
+          "structure": "03217dfb6fea9306a3ad3a6258755ee50a4b78687443d03026c27a48e4bbf2c9",
+          "winner": {
+            "sha": "0f62d8c4ddeda486c64cdf7912de40ce5a1ae159091bd73f580278ec869dcdcc",
+            "text": "dir,111101110001100000000111100111001110\nfleet,25\nkey,1,w,max,0.095,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,207.5,0,8\nkey,5,dl,min,187.5,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,75,0,0\nkey,8,de,max,135,0,0\nkey,9,de,max,187.5,0,0\n",
+            "cost": 746.1627,
+            "rejected": 0,
+            "selectionCost": 746.7695,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "0f62d8c4ddeda486c64cdf7912de40ce5a1ae159091bd73f580278ec869dcdcc",
+              "text": "dir,111101110001100000000111100111001110\nfleet,25\nkey,1,w,max,0.095,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,207.5,0,8\nkey,5,dl,min,187.5,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,75,0,0\nkey,8,de,max,135,0,0\nkey,9,de,max,187.5,0,0\n",
+              "cost": 746.1627,
+              "rejected": 0,
+              "selectionCost": 746.7695,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1389985a100571cd6654c8fa42df92f16b1af7a905b55cb0d1c8e3ce59038d1e",
+              "text": "dir,111101110001100000000111100111001110\nfleet,25\nkey,1,w,max,0.095,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,207.5,0,8\nkey,5,dl,min,187.5,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,75,0,0\nkey,8,de,max,110,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 746.1627,
+              "rejected": 0,
+              "selectionCost": 746.7695,
+              "selectionRejected": []
+            },
+            {
+              "sha": "09a04d54fb8fa87f442ed3c38fa7c4084b65c2bb3a5d0fdcd84c9edf721fe095",
+              "text": "dir,001011101110010000101000111001110101\nfleet,24\nkey,1,w,max,0.05,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,245,0,8\nkey,5,dl,min,180,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,92.5,0,0\nkey,8,de,max,137.5,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 749.5702,
+              "rejected": 0,
+              "selectionCost": 756.9126,
+              "selectionRejected": []
+            },
+            {
+              "sha": "42cab102c4417e0ac191f9fbe67a74e80e9e82ec563d6368216bf24da70c9788",
+              "text": "dir,001011101110010000101000111001110101\nfleet,24\nkey,1,w,max,0.065,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,245,0,8\nkey,5,dl,min,180,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,92.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 749.5702,
+              "rejected": 0,
+              "selectionCost": 756.9512,
+              "selectionRejected": []
+            },
+            {
+              "sha": "052822b9e42c499492f61a34f7ab47892eae2e586429d096f37080247fd9c069",
+              "text": "dir,001011101110010000101000111001110101\nfleet,24\nkey,1,w,max,0.175,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,245,0,8\nkey,5,dl,min,180,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,92.5,0,0\nkey,8,de,max,92.5,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 749.5419,
+              "rejected": 0,
+              "selectionCost": 757.0294,
+              "selectionRejected": []
+            },
+            {
+              "sha": "0bc7ec627f7c59bb91140245ec89dcaf9abc59c162f91cb8d1608fd623752955",
+              "text": "dir,001011101110010000101000111001110101\nfleet,24\nkey,1,w,max,0.175,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,92.5,6,7\nkey,4,dl,min,245,0,8\nkey,5,dl,min,180,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,92.5,0,0\nkey,8,de,max,152.5,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 749.5419,
+              "rejected": 0,
+              "selectionCost": 757.0294,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 115247
+        },
+        {
+          "from": 4,
+          "structure": "c66e85db99f078aaf2d9b52eb69adcf1f856f361b2a151c28c8703e928a518dc",
+          "winner": {
+            "sha": "22fd6f8e12a19577d090e4e17d41cb8e8989e628447d0f30691744355dddecb9",
+            "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,5,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,22.5,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,42.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 618.7757,
+            "rejected": 0,
+            "selectionCost": 618.3016,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "22fd6f8e12a19577d090e4e17d41cb8e8989e628447d0f30691744355dddecb9",
+              "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,5,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,22.5,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,42.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 618.7757,
+              "rejected": 0,
+              "selectionCost": 618.3016,
+              "selectionRejected": []
+            },
+            {
+              "sha": "23cb4a52e12226b3b8890f8b53696a9f8563eae9b532b4d9a9e84c2f0840a362",
+              "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,12,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,22.5,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,42.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 618.7757,
+              "rejected": 0,
+              "selectionCost": 618.3016,
+              "selectionRejected": []
+            },
+            {
+              "sha": "344c8d0e30eefe58141b44fd4236c4f74104821af2c3973db4756b1add36df79",
+              "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,0.1,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,160,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,42.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 618.7757,
+              "rejected": 0,
+              "selectionCost": 618.3025,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2d817c4c8928df926e6c3dd0b0fc2aa4e1cc0cd06cbafbdebf798b5aceba590c",
+              "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,2.25,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,72.5,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,42.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 618.7757,
+              "rejected": 0,
+              "selectionCost": 618.304,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2e2d7021d551abb29ab3369fbbd0b56af870229375ccd08e19d339bff776a80e",
+              "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,0.1,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,160,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,90,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 618.7757,
+              "rejected": 0,
+              "selectionCost": 618.3041,
+              "selectionRejected": []
+            },
+            {
+              "sha": "190c98b3098217622b3a510f8cd5640d22bb8b89b783ba4400c0d04409ecbfb4",
+              "text": "dir,001011111110000001101000111001110101\nfleet,27\nkey,1,w,max,3.25,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,72.5,5,6\nkey,4,dl,max,137.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,92.5,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,42.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 618.7757,
+              "rejected": 0,
+              "selectionCost": 618.3061,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 137320
+        },
+        {
+          "from": 5,
+          "structure": "345cd2226191bb3d647e259c70ee7861a09487289ed95fb0019af7935e26b430",
+          "winner": {
+            "sha": "1f0bbb00ebdbb31727a5ca653cc37a2981f56f7eaf441f3e6935e3da5e994e50",
+            "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0.45,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,72.5,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 657.0792,
+            "rejected": 0,
+            "selectionCost": 653.1897,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "1f0bbb00ebdbb31727a5ca653cc37a2981f56f7eaf441f3e6935e3da5e994e50",
+              "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0.45,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,72.5,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 657.0792,
+              "rejected": 0,
+              "selectionCost": 653.1897,
+              "selectionRejected": []
+            },
+            {
+              "sha": "12651ba1832b76b2d2ac62a75663de99f5759386a8a0a05b3001393b0b064622",
+              "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,132.5,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 657.0792,
+              "rejected": 0,
+              "selectionCost": 653.2292,
+              "selectionRejected": []
+            },
+            {
+              "sha": "25007413448b17da63393325969f968652889590d8326df761ef0c6a282741d4",
+              "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,72.5,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 657.0792,
+              "rejected": 0,
+              "selectionCost": 653.2301,
+              "selectionRejected": []
+            },
+            {
+              "sha": "0d30b922137a339eca3ba2d077abefcf4234f3df9886b65d9e33ff23a8590954",
+              "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,155,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,72.5,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 657.0792,
+              "rejected": 0,
+              "selectionCost": 653.2759,
+              "selectionRejected": []
+            },
+            {
+              "sha": "01996d991c2ff1ef6d39a233dbdf197f2fd721716e7086eec41532ef9b525f15",
+              "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,72.5,0,0\nkey,6,qo,min,10,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 657.0792,
+              "rejected": 0,
+              "selectionCost": 653.2761,
+              "selectionRejected": []
+            },
+            {
+              "sha": "142a475610678f3da149702855f408aa3a59236b75256fde61a0a0216f97cfae",
+              "text": "dir,000011111110001110011111101100110101\nfleet,27\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,72.5,0,0\nkey,6,qo,min,15,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,135,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 657.0792,
+              "rejected": 0,
+              "selectionCost": 653.2761,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 118979
+        }
+      ]
+    },
+    {
+      "target": 3,
+      "manifest": "83b993290e33601a43474354d5a7f13983bf067c35495f4909145c49c1566b19",
+      "cells": [
+        {
+          "from": 1,
+          "structure": "a8084bf77edad5f5697e7cdb9044a0302d4e6dcc78419d95ff02c3bd4a330156",
+          "winner": {
+            "sha": "5cec9700fca307199258414f379b848542d7a4648e036234d2c15be53e67f423",
+            "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,100,5,6\nkey,4,de,max,60,0,0\nkey,5,qo,max,0,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,17,0,0\nkey,9,dl,min,60,0,0\n",
+            "cost": 996.0994,
+            "rejected": 0,
+            "selectionCost": 997.1582,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "5cec9700fca307199258414f379b848542d7a4648e036234d2c15be53e67f423",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,100,5,6\nkey,4,de,max,60,0,0\nkey,5,qo,max,0,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,17,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 996.0994,
+              "rejected": 0,
+              "selectionCost": 997.1582,
+              "selectionRejected": []
+            },
+            {
+              "sha": "f1cdb4e40b134f106a613ad38fa0f276d24faf7bca11e61a772eaaac496929d8",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,100,5,6\nkey,4,de,max,60,0,0\nkey,5,qo,max,0,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,17,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 996.9832,
+              "rejected": 0,
+              "selectionCost": 999.5393,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1e12f0e5245f841c230ac22e89519d8a39133253149da27dcf834df516434fb5",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,220,5,6\nkey,4,de,max,0,0,0\nkey,5,qo,max,10,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 1005.1146,
+              "rejected": 0,
+              "selectionCost": 1011.1186,
+              "selectionRejected": []
+            },
+            {
+              "sha": "3004c34dc1c96bf102af16c91094ef387fea03408b81cc10803ba238443ff918",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,220,5,6\nkey,4,de,max,0,0,0\nkey,5,qo,max,17,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 1005.1146,
+              "rejected": 0,
+              "selectionCost": 1011.1186,
+              "selectionRejected": []
+            },
+            {
+              "sha": "9f66d88555c0c2870292b877030e6d7d6958b2923f26cfe77359663da050f113",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.00358,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,60,5,6\nkey,4,de,max,200,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,17,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 1044.6892,
+              "rejected": 0,
+              "selectionCost": 1044.8646,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2495a0386e3acbbf927e32f3682cb7bf39d527d885c49c54a0d22f415473c17f",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.003239,2,3\nkey,2,dl,min,40,4,0\nkey,3,de,min,60,5,6\nkey,4,de,max,200,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,17,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 1044.6892,
+              "rejected": 0,
+              "selectionCost": 1044.8883,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 117943
+        },
+        {
+          "from": 2,
+          "structure": "204acc0cc0335478cc354379a8d3fc233f9c2d24dfcb26b8407ba9bf3471c5c9",
+          "winner": {
+            "sha": "05fbe955ca47d1f5c9323533baebd65580a5a863d55c063826296965821bdf6c",
+            "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.002,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,300,5,0\nkey,4,de,max,340,0,0\nkey,5,qo,min,9,0,6\nkey,6,urg,max,0.5,0,0\n",
+            "cost": 1012.2526,
+            "rejected": 0,
+            "selectionCost": 1016.6179,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "05fbe955ca47d1f5c9323533baebd65580a5a863d55c063826296965821bdf6c",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.002,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,300,5,0\nkey,4,de,max,340,0,0\nkey,5,qo,min,9,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1012.2526,
+              "rejected": 0,
+              "selectionCost": 1016.6179,
+              "selectionRejected": []
+            },
+            {
+              "sha": "e6502ad5fa0dea40f4f87a09286a2010129f03e9ddce5ddb6e0f7dda2f9148d0",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,20,2,3\nkey,2,dl,min,300,0,4\nkey,3,dl,min,39.999,5,0\nkey,4,de,max,60,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1014.0625,
+              "rejected": 0,
+              "selectionCost": 1017.0918,
+              "selectionRejected": []
+            },
+            {
+              "sha": "ab9b41257963213faf54a7e734afa67bcbd01722a4a948ecb142228f12011ed7",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.002,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,300,5,0\nkey,4,de,max,340,0,0\nkey,5,qo,min,3,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1012.2196,
+              "rejected": 0,
+              "selectionCost": 1017.2126,
+              "selectionRejected": []
+            },
+            {
+              "sha": "61ba8e3f9ac0a4f28763576bfd1cff615d3db72a8d711c60b130a830731d5073",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.045,2,3\nkey,2,dl,min,300,0,4\nkey,3,dl,min,39.999,5,0\nkey,4,de,max,60,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1015.1784,
+              "rejected": 0,
+              "selectionCost": 1017.9714,
+              "selectionRejected": []
+            },
+            {
+              "sha": "265b75eee8570205da538dfd57ad3a3d56b00d966a5336a940e15133d969b30d",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,260,5,0\nkey,4,de,max,340,0,0\nkey,5,qo,min,11,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1015.0262,
+              "rejected": 0,
+              "selectionCost": 1018.7422,
+              "selectionRejected": []
+            },
+            {
+              "sha": "320f45b1b7dc3b1c90b6184c733d6f608d5700d42647e6ea750b4b32ca617c77",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,260,5,0\nkey,4,de,max,340,0,0\nkey,5,qo,min,7,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 1015.0262,
+              "rejected": 0,
+              "selectionCost": 1018.7422,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 119258
+        },
+        {
+          "from": 3,
+          "structure": "03217dfb6fea9306a3ad3a6258755ee50a4b78687443d03026c27a48e4bbf2c9",
+          "winner": {
+            "sha": "0cf14fc6c1cba788df6052e5713658b66d644bbd7a4b51409728859d300082c1",
+            "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,100,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,140,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+            "cost": 972.1271,
+            "rejected": 0,
+            "selectionCost": 976.6789,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "0cf14fc6c1cba788df6052e5713658b66d644bbd7a4b51409728859d300082c1",
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,100,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,140,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "cost": 972.1271,
+              "rejected": 0,
+              "selectionCost": 976.6789,
+              "selectionRejected": []
+            },
+            {
+              "sha": "7d4f77f65c88f7811bff3ffea37fb5f12b7af6233843a22056b6452525a31240",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0002,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,100,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,39.999,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,80,0,0\n",
+              "cost": 973.7112,
+              "rejected": 0,
+              "selectionCost": 976.8687,
+              "selectionRejected": []
+            },
+            {
+              "sha": "11ab6ed5c6eb08475ec6bf6031b33fbbf0d760bb437326494ab63683519e7be5",
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.0002,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,100,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,39.999,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,80,0,0\n",
+              "cost": 973.5777,
+              "rejected": 0,
+              "selectionCost": 976.9941,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2fbc0aaa40a75d0215b4165482da7bfe041458f66fd5f0d7b5010f01e28065c7",
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,100,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,80,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "cost": 972.0427,
+              "rejected": 0,
+              "selectionCost": 977.0868,
+              "selectionRejected": []
+            },
+            {
+              "sha": "cb74b01ab86bdd0d732c53c27bbf24e4ae50bd4f93730e6917d2c9d785d6b7c0",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,120,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,100,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 974.751,
+              "rejected": 0,
+              "selectionCost": 978.7889,
+              "selectionRejected": []
+            },
+            {
+              "sha": "d412cdbc2f897bb70dcf7c181080650160ea96549a253b73eb7c9b409eb5a15e",
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.02,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,120,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,100,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 974.6524,
+              "rejected": 0,
+              "selectionCost": 978.9727,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 121088
+        },
+        {
+          "from": 4,
+          "structure": "c66e85db99f078aaf2d9b52eb69adcf1f856f361b2a151c28c8703e928a518dc",
+          "winner": {
+            "sha": "ae4cb573bf8d950bc095485e81c19558a23cb5059e717302d2788f5f71b9763e",
+            "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.003,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,100,5,6\nkey,4,dl,max,260,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,240,0,9\nkey,7,de,max,120,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 994.2479,
+            "rejected": 0,
+            "selectionCost": 996.9804,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "ae4cb573bf8d950bc095485e81c19558a23cb5059e717302d2788f5f71b9763e",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.003,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,100,5,6\nkey,4,dl,max,260,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,240,0,9\nkey,7,de,max,120,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 994.2479,
+              "rejected": 0,
+              "selectionCost": 996.9804,
+              "selectionRejected": []
+            },
+            {
+              "sha": "963b147f70d5ccae6bbf6592aa8d529a639604a26fc2678a42095a1acf0bf742",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.003,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,100,5,6\nkey,4,dl,max,260,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,200,0,9\nkey,7,de,max,120,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 994.443,
+              "rejected": 0,
+              "selectionCost": 997.6854,
+              "selectionRejected": []
+            },
+            {
+              "sha": "87fb461a4e7154969428f34e65c3e0bb415eb5a76c297fcd53c0734170b781fb",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,100,5,6\nkey,4,dl,max,240,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,80,0,9\nkey,7,de,max,320,0,0\nkey,8,dl,min,180,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1005.0297,
+              "rejected": 0,
+              "selectionCost": 1007.8906,
+              "selectionRejected": []
+            },
+            {
+              "sha": "96e6028b912376fb2d670adee2baf63a7971f5849d403850429937557e7a1535",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,max,0.125,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,100,5,6\nkey,4,dl,max,240,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,80,0,9\nkey,7,de,max,320,0,0\nkey,8,dl,min,180,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1009.3674,
+              "rejected": 0,
+              "selectionCost": 1009.6121,
+              "selectionRejected": []
+            },
+            {
+              "sha": "190c9b8567166b932cf3a29d01a6c5a1b35de25d4d3f50da6cc4439a51fc2966",
+              "text": "dir,1111111100000000011101011001101\nfleet,21\nkey,1,w,max,0.1,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,max,240,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,300,0,9\nkey,7,de,max,-0.001,0,0\nkey,8,dl,min,340,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1008.7438,
+              "rejected": 0,
+              "selectionCost": 1011.7865,
+              "selectionRejected": []
+            },
+            {
+              "sha": "ba4ce359743c30246c6f0ff07148cfa4c88f4dae6dbbd0a1e75c72abf0f634fc",
+              "text": "dir,1111111100000000011101011001101\nfleet,22\nkey,1,w,max,0.1,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,max,240,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,300,0,9\nkey,7,de,max,-0.001,0,0\nkey,8,dl,min,340,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1009.4724,
+              "rejected": 0,
+              "selectionCost": 1012.8401,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 119691
+        },
+        {
+          "from": 5,
+          "structure": "345cd2226191bb3d647e259c70ee7861a09487289ed95fb0019af7935e26b430",
+          "winner": {
+            "sha": "4594f475006d4ab57514a5795fac080adb3d7620da0e8c37425b92e8fec61905",
+            "text": "dir,1111111100000000011101011001101\nfleet,22\nkey,1,w,min,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,300,0,7\nkey,5,dl,max,160,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 993.1582,
+            "rejected": 0,
+            "selectionCost": 992.2707,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "4594f475006d4ab57514a5795fac080adb3d7620da0e8c37425b92e8fec61905",
+              "text": "dir,1111111100000000011101011001101\nfleet,22\nkey,1,w,min,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,300,0,7\nkey,5,dl,max,160,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 993.1582,
+              "rejected": 0,
+              "selectionCost": 992.2707,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1bccd75054df9d90ff18cc1f82194f5da76b19291b77189ad293ed6fa35289ea",
+              "text": "dir,1111111100000000011101011001101\nfleet,22\nkey,1,w,min,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,300,0,7\nkey,5,dl,max,160,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,120,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 991.7223,
+              "rejected": 0,
+              "selectionCost": 992.2802,
+              "selectionRejected": []
+            },
+            {
+              "sha": "88f701fd27de25821c280dbf22a1852eb796fb47e98e02413bef82d50e524d13",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,min,0.01,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,220,0,7\nkey,5,dl,max,160,0,0\nkey,6,qo,min,-1,8,9\nkey,7,de,max,300,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1006.7114,
+              "rejected": 0,
+              "selectionCost": 1008.8005,
+              "selectionRejected": []
+            },
+            {
+              "sha": "c0a75f42f11dc91a619d37781e4ace333694b8adb7a17db06c523ac7c816cd1b",
+              "text": "dir,1111111100000000011111011001101\nfleet,21\nkey,1,w,min,0.01,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,140,5,6\nkey,4,dl,min,220,0,7\nkey,5,dl,max,160,0,0\nkey,6,qo,min,-1,8,9\nkey,7,de,max,340,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1007.5787,
+              "rejected": 0,
+              "selectionCost": 1008.8599,
+              "selectionRejected": []
+            },
+            {
+              "sha": "7a1ff9c542c673e88d8a6aab846bed58ec97d09007e758bbd50df9025faf9933",
+              "text": "dir,1111111100000000010111011001101\nfleet,22\nkey,1,w,min,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,160,5,6\nkey,4,dl,min,180,0,7\nkey,5,dl,max,100,0,0\nkey,6,qo,min,6,8,9\nkey,7,de,max,240,0,0\nkey,8,dl,min,100,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1065.0425,
+              "rejected": 0,
+              "selectionCost": 1065.7368,
+              "selectionRejected": []
+            },
+            {
+              "sha": "f69d10d8daf2753b2f06f303fc0b8ee4e14945fae0da4645216546e9f3840a55",
+              "text": "dir,1111111100000000010111011001101\nfleet,22\nkey,1,w,min,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,160,5,6\nkey,4,dl,min,180,0,7\nkey,5,dl,max,100,0,0\nkey,6,qo,min,6,8,9\nkey,7,de,max,240,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 1065.3023,
+              "rejected": 0,
+              "selectionCost": 1065.9931,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 121479
+        }
+      ]
+    },
+    {
+      "target": 4,
+      "manifest": "83b993290e33601a43474354d5a7f13983bf067c35495f4909145c49c1566b19",
+      "cells": [
+        {
+          "from": 1,
+          "structure": "a8084bf77edad5f5697e7cdb9044a0302d4e6dcc78419d95ff02c3bd4a330156",
+          "winner": {
+            "sha": "6b6e159373df7ca36aff9ab5d20e8bba872c35927d154dfea81717bf07501618",
+            "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,17\nkey,1,w,max,0,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,186.2,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,21,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+            "cost": 807.7567,
+            "rejected": 0,
+            "selectionCost": 807.379,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "6b6e159373df7ca36aff9ab5d20e8bba872c35927d154dfea81717bf07501618",
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,17\nkey,1,w,max,0,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,186.2,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,21,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 807.7567,
+              "rejected": 0,
+              "selectionCost": 807.379,
+              "selectionRejected": []
+            },
+            {
+              "sha": "a6a80068f0103217aa3916ff717b0d771780390767bd1c587d17bf8d3f67fe0f",
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,17\nkey,1,w,max,0.001,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,186.2,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,21,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 807.7567,
+              "rejected": 0,
+              "selectionCost": 807.3798,
+              "selectionRejected": []
+            },
+            {
+              "sha": "034311e48ebe2360649757e07d80a077f6c84ee3ffe6bbc90e8b6f7e4560a2e7",
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,16\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,96.2,4,0\nkey,3,de,min,75,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 813.7635,
+              "rejected": 0,
+              "selectionCost": 813.2411,
+              "selectionRejected": []
+            },
+            {
+              "sha": "0068771246db756384aecbceb995e5af06480dbb729cf9a905f10084e9f2b906",
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,16\nkey,1,w,max,0.00341,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,75,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 813.7635,
+              "rejected": 0,
+              "selectionCost": 813.247,
+              "selectionRejected": []
+            },
+            {
+              "sha": "42dba61493e92ffd86d92c2f0e10b578f9155a1882cf7f4c3e5841d58601ddf0",
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,16\nkey,1,w,max,0.225,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,60,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 813.9325,
+              "rejected": 0,
+              "selectionCost": 815.512,
+              "selectionRejected": []
+            },
+            {
+              "sha": "308991a78b5abcecd4b44bb435780ad7736a56f46ef3df21c3e850faee24e038",
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,16\nkey,1,w,max,0.375,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,60,5,6\nkey,4,de,max,171.2,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,60,0,0\n",
+              "cost": 813.922,
+              "rejected": 0,
+              "selectionCost": 816.661,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 178496
+        },
+        {
+          "from": 2,
+          "structure": "204acc0cc0335478cc354379a8d3fc233f9c2d24dfcb26b8407ba9bf3471c5c9",
+          "winner": {
+            "sha": "811654a9cdbaad6c8879317229d86845a03b1a43b32371dfd766551482e8b2e2",
+            "text": "dir,1111111111011111111000111111000111100000110000001100000110011100011111101111\nfleet,17\nkey,1,w,max,6,2,3\nkey,2,dl,min,141.2,0,4\nkey,3,dl,min,141.2,5,0\nkey,4,de,max,15,0,0\nkey,5,qo,min,9,0,6\nkey,6,urg,max,0.5,0,0\n",
+            "cost": 807.4798,
+            "rejected": 0,
+            "selectionCost": 806.9931,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "811654a9cdbaad6c8879317229d86845a03b1a43b32371dfd766551482e8b2e2",
+              "text": "dir,1111111111011111111000111111000111100000110000001100000110011100011111101111\nfleet,17\nkey,1,w,max,6,2,3\nkey,2,dl,min,141.2,0,4\nkey,3,dl,min,141.2,5,0\nkey,4,de,max,15,0,0\nkey,5,qo,min,9,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 807.4798,
+              "rejected": 0,
+              "selectionCost": 806.9931,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1bad30ca77d08112eab105fdbcd194923d35cc3e893d46e31bfab8f59c4e1163",
+              "text": "dir,1111111111011111111000111111000111100000110000001100000110011100011111101111\nfleet,17\nkey,1,w,max,6,2,3\nkey,2,dl,min,141.2,0,4\nkey,3,dl,min,141.2,5,0\nkey,4,de,max,15,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 807.4798,
+              "rejected": 0,
+              "selectionCost": 806.9939,
+              "selectionRejected": []
+            },
+            {
+              "sha": "423bcedb56817452741412baf69ddf840c8a22ecdc90fd969b4265b04f30d70f",
+              "text": "dir,1111111111011111111000001111110111100000110011011101000100011110011111101111\nfleet,18\nkey,1,w,max,3.25,2,3\nkey,2,dl,min,150,0,4\nkey,3,dl,min,51.2,5,0\nkey,4,de,max,15,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 816.0773,
+              "rejected": 0,
+              "selectionCost": 812.8757,
+              "selectionRejected": []
+            },
+            {
+              "sha": "41a02c571c64997e02b0972f57201aad3c6bc8c4453be8a9ed4b4a5245bfb19a",
+              "text": "dir,1111111111011111111000001111110111100000110011011101000100011110011111101111\nfleet,18\nkey,1,w,max,3.25,2,3\nkey,2,dl,min,150,0,4\nkey,3,dl,min,105,5,0\nkey,4,de,max,15,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 816.0773,
+              "rejected": 0,
+              "selectionCost": 812.9003,
+              "selectionRejected": []
+            },
+            {
+              "sha": "34a291b42406d3207642fd406348c671581dcfbd77a0867e47f3147334c96d2d",
+              "text": "dir,1111111111011111111000001111110111100000110011011101000100011110011111101111\nfleet,18\nkey,1,w,max,3.25,2,3\nkey,2,dl,min,150,0,4\nkey,3,dl,min,150,5,0\nkey,4,de,max,15,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 816.0773,
+              "rejected": 0,
+              "selectionCost": 812.9572,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 169364
+        },
+        {
+          "from": 3,
+          "structure": "03217dfb6fea9306a3ad3a6258755ee50a4b78687443d03026c27a48e4bbf2c9",
+          "winner": {
+            "sha": "00149d620db1eb4e86e67e1b9405430f9f4ddb2ab6bd69a33d7d6cb44c16a9a8",
+            "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,0,0,0\nkey,9,de,max,15,0,0\n",
+            "cost": 807.3168,
+            "rejected": 0,
+            "selectionCost": 808.2543,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "00149d620db1eb4e86e67e1b9405430f9f4ddb2ab6bd69a33d7d6cb44c16a9a8",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,0,0,0\nkey,9,de,max,15,0,0\n",
+              "cost": 807.3168,
+              "rejected": 0,
+              "selectionCost": 808.2543,
+              "selectionRejected": []
+            },
+            {
+              "sha": "08b795f48d54a361a3d89636fd72af9818e9c691b38a962c7816cd8c073e2e35",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,60,0,0\nkey,9,de,max,15,0,0\n",
+              "cost": 807.3168,
+              "rejected": 0,
+              "selectionCost": 808.2543,
+              "selectionRejected": []
+            },
+            {
+              "sha": "0da87b0c0ddeb7a0750f5948443c4089e213fa4b2998adaf22af511e311ec90e",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,135,0,0\nkey,9,de,max,51.2,0,0\n",
+              "cost": 807.3168,
+              "rejected": 0,
+              "selectionCost": 808.2543,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2133e34b7b218863aacc8a9e80f94339fca8ccbbf1c7578219bdbbe0a3c2fc05",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,105,0,0\nkey,9,de,max,15,0,0\n",
+              "cost": 807.3168,
+              "rejected": 0,
+              "selectionCost": 808.2543,
+              "selectionRejected": []
+            },
+            {
+              "sha": "3105785ab4d358d786f75b3a06fdde279b4f95a2385a16d63e9ccaf4f279d14f",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,135,0,0\nkey,9,de,max,186.2,0,0\n",
+              "cost": 807.3168,
+              "rejected": 0,
+              "selectionCost": 808.2543,
+              "selectionRejected": []
+            },
+            {
+              "sha": "a1a2334559d4c36ad1dfb6fe2286193c91acb9074f4a96711fe4c7b9be19e875",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,16\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,96.2,6,7\nkey,4,dl,min,150,0,8\nkey,5,dl,min,150,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,96.2,0,0\nkey,8,de,max,135,0,0\nkey,9,de,max,105,0,0\n",
+              "cost": 807.3168,
+              "rejected": 0,
+              "selectionCost": 808.2543,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 179820
+        },
+        {
+          "from": 4,
+          "structure": "c66e85db99f078aaf2d9b52eb69adcf1f856f361b2a151c28c8703e928a518dc",
+          "winner": {
+            "sha": "5611576cfcc90bf7976d98cf192023cbd5c7262fc0e39016beb72c6f42965a33",
+            "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,90,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,105,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,96.2,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 793.4891,
+            "rejected": 0,
+            "selectionCost": 790.5374,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "5611576cfcc90bf7976d98cf192023cbd5c7262fc0e39016beb72c6f42965a33",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,90,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,105,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,96.2,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 793.4891,
+              "rejected": 0,
+              "selectionCost": 790.5374,
+              "selectionRejected": []
+            },
+            {
+              "sha": "3241944577a9aba0567a2ab58a0c77f20a893ae1f25174ad85c0faf24674a1c2",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,90,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,96.2,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,96.2,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 793.5278,
+              "rejected": 0,
+              "selectionCost": 790.5519,
+              "selectionRejected": []
+            },
+            {
+              "sha": "4e1f3f922744b66eabb197558966803e13bb8db169435be1a2e5f4fdfc4869e1",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.0005,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,81.2,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,141.2,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 793.6248,
+              "rejected": 0,
+              "selectionCost": 790.5956,
+              "selectionRejected": []
+            },
+            {
+              "sha": "7521e4c8f9989d04075df5be2025ce4869a7622ddcc8fa8037d6bd66480de8ec",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.0002,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,81.2,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,141.2,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 793.6248,
+              "rejected": 0,
+              "selectionCost": 790.5956,
+              "selectionRejected": []
+            },
+            {
+              "sha": "676294dd11fc08fc8e7a46d560b7c29eaff690a1e0ec819014ac3abf2c679a3c",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.07,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,96.2,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,96.2,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,96.2,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 793.6665,
+              "rejected": 0,
+              "selectionCost": 791.1495,
+              "selectionRejected": []
+            },
+            {
+              "sha": "dfc76733171ffa662a7b2bd7499c090fc7f0ca46549f13224431e113b296604e",
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,max,0.07,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,96.2,5,6\nkey,4,dl,max,141.2,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,96.2,0,9\nkey,7,de,max,90,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 793.6464,
+              "rejected": 0,
+              "selectionCost": 791.1498,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 184638
+        },
+        {
+          "from": 5,
+          "structure": "345cd2226191bb3d647e259c70ee7861a09487289ed95fb0019af7935e26b430",
+          "winner": {
+            "sha": "5c2d717b8abf00f69358f0111cbb78e8f337216a23aed719540282fe60897b02",
+            "text": "dir,1111111111011111111000001111110111100000110111011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,150,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,81.2,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 804.0141,
+            "rejected": 0,
+            "selectionCost": 798.3451,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "5c2d717b8abf00f69358f0111cbb78e8f337216a23aed719540282fe60897b02",
+              "text": "dir,1111111111011111111000001111110111100000110111011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,150,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,81.2,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 804.0141,
+              "rejected": 0,
+              "selectionCost": 798.3451,
+              "selectionRejected": []
+            },
+            {
+              "sha": "512826373a70a6ad0e00bbe7eaa26e414916a6114cc4d739cdc74af95a520ab8",
+              "text": "dir,1111111111011111111000001111110111100000110011011101000100011110011111101111\nfleet,19\nkey,1,w,min,0.04,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,51.2,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,75,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,60,0,0\nkey,8,dl,min,45,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 807.0991,
+              "rejected": 0,
+              "selectionCost": 805.8705,
+              "selectionRejected": []
+            },
+            {
+              "sha": "3396b9e72bd4c483445c5a66bc465bbd504607e3d64ccc90e93dbc31cf31ebbc",
+              "text": "dir,1111111111011111111000001111110111100000110011011101000100011110011111101111\nfleet,19\nkey,1,w,min,0.04,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,51.2,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,75,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,60,0,0\nkey,8,dl,min,96.2,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 807.209,
+              "rejected": 0,
+              "selectionCost": 805.8763,
+              "selectionRejected": []
+            },
+            {
+              "sha": "cdf09097af3e44db12a605834cd05f7d4d4ae69b1d6958cf15feb2d7349495c7",
+              "text": "dir,1111111111011111111000001110110111100000110111011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,150,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,81.2,0,0\nkey,8,dl,min,60,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 809.7617,
+              "rejected": 0,
+              "selectionCost": 807.3833,
+              "selectionRejected": []
+            },
+            {
+              "sha": "6a159cf7de0a71f85f359d137db170e38e8cadd359fe2968213be69916430ec1",
+              "text": "dir,1111111111011111111000001111110111100000111011011101000100011110011111101111\nfleet,18\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,111.2,0,7\nkey,5,dl,max,45,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,30,0,0\nkey,8,dl,min,150,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 810.2675,
+              "rejected": 0,
+              "selectionCost": 807.8365,
+              "selectionRejected": []
+            },
+            {
+              "sha": "49a7eb71e209d6b8d5645ccb0712ccaa6e8530b678f4f3c8933989773b708b78",
+              "text": "dir,1111111111011111111000001111110111100000111011011101000100011110011111101111\nfleet,18\nkey,1,w,min,20,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,45,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,30,0,0\nkey,8,dl,min,150,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 811.2677,
+              "rejected": 0,
+              "selectionCost": 808.0523,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 182933
+        }
+      ]
+    },
+    {
+      "target": 5,
+      "manifest": "83b993290e33601a43474354d5a7f13983bf067c35495f4909145c49c1566b19",
+      "cells": [
+        {
+          "from": 1,
+          "structure": "a8084bf77edad5f5697e7cdb9044a0302d4e6dcc78419d95ff02c3bd4a330156",
+          "winner": {
+            "sha": "e42aaab5c29b28d9c8e02e0552951dd7a553e3870b03b85d134933ff586a0cb4",
+            "text": "dir,000111100111100001001110010011\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,85,5,6\nkey,4,de,max,220,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,65,0,0\n",
+            "cost": 837.0928,
+            "rejected": 0,
+            "selectionCost": 841.9765,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "e42aaab5c29b28d9c8e02e0552951dd7a553e3870b03b85d134933ff586a0cb4",
+              "text": "dir,000111100111100001001110010011\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,85,5,6\nkey,4,de,max,220,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 837.0928,
+              "rejected": 0,
+              "selectionCost": 841.9765,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2edd851a06ad26b25a0702a625b9c01887bc8365066f160f77878484a365dfd8",
+              "text": "dir,000111100111100001001110010011\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,85,5,6\nkey,4,de,max,220,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,4,0,0\nkey,9,dl,min,65,0,0\n",
+              "cost": 837.0928,
+              "rejected": 0,
+              "selectionCost": 841.9986,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1d6c3b6e1aa6d030fb20486683b3370acdcd363e110a54239e6afb8783e741dc",
+              "text": "dir,000111100100011110001110011100\nfleet,22\nkey,1,w,max,0.005,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,70,5,6\nkey,4,de,max,175,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,110,0,0\n",
+              "cost": 861.1449,
+              "rejected": 0,
+              "selectionCost": 864.8932,
+              "selectionRejected": []
+            },
+            {
+              "sha": "7f6d4b28faadda6d52f811a9d41e507423f3f95d88005a281cbe3a7cd5780814",
+              "text": "dir,000111100100011110000010011100\nfleet,22\nkey,1,w,max,0.005,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,70,5,6\nkey,4,de,max,175,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,110,0,0\n",
+              "cost": 861.1449,
+              "rejected": 0,
+              "selectionCost": 864.8932,
+              "selectionRejected": []
+            },
+            {
+              "sha": "9b84f9527d89601b6deacd9b2a4a0cc2657337e83e183da82c817c5e9d80dc1f",
+              "text": "dir,000111100111100001001110010011\nfleet,22\nkey,1,w,max,0,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,95,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,135,0,0\n",
+              "cost": 868.8054,
+              "rejected": 0,
+              "selectionCost": 870.4434,
+              "selectionRejected": []
+            },
+            {
+              "sha": "ebe44eb5a1798f86197b0fabf7c53dfa3abd441adfcad8e26d12cb3f0ccc4e5e",
+              "text": "dir,000111100111100001001110010011\nfleet,22\nkey,1,w,max,0,2,3\nkey,2,dl,min,45,4,0\nkey,3,de,min,95,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,17,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,135,0,0\n",
+              "cost": 868.6097,
+              "rejected": 0,
+              "selectionCost": 871.4914,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 154711
+        },
+        {
+          "from": 2,
+          "structure": "204acc0cc0335478cc354379a8d3fc233f9c2d24dfcb26b8407ba9bf3471c5c9",
+          "winner": {
+            "sha": "0d92cf619a8410ca586bcc4b6583d5e5bd0e776cd38603c4e38226c10f307164",
+            "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.07,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,185,5,0\nkey,4,de,max,150,0,0\nkey,5,qo,min,18,0,6\nkey,6,urg,max,0.5,0,0\n",
+            "cost": 774.3026,
+            "rejected": 0,
+            "selectionCost": 776.4889,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "0d92cf619a8410ca586bcc4b6583d5e5bd0e776cd38603c4e38226c10f307164",
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.07,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,185,5,0\nkey,4,de,max,150,0,0\nkey,5,qo,min,18,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 774.3026,
+              "rejected": 0,
+              "selectionCost": 776.4889,
+              "selectionRejected": []
+            },
+            {
+              "sha": "e98835e4fd3422bb147dd26366df67fdb1301df53e9cc83f77f15c5b0263c04d",
+              "text": "dir,111000010011100001001101100011\nfleet,22\nkey,1,w,max,0.07,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,185,5,0\nkey,4,de,max,150,0,0\nkey,5,qo,min,18,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 774.3026,
+              "rejected": 0,
+              "selectionCost": 776.4889,
+              "selectionRejected": []
+            },
+            {
+              "sha": "59081dc9569087fb6fc4611153bdcb4016e536f0eb221046654aad5a06cd7629",
+              "text": "dir,111000011011100001000001100011\nfleet,21\nkey,1,w,max,0.06,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,19.999,5,0\nkey,4,de,max,130,0,0\nkey,5,qo,min,1,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 793.2681,
+              "rejected": 0,
+              "selectionCost": 795.0925,
+              "selectionRejected": []
+            },
+            {
+              "sha": "7d305896180d82811d35d11b08e5a500157d993783833a0b78a12c5ac422e35d",
+              "text": "dir,111000011011100001000001100011\nfleet,21\nkey,1,w,max,0.06,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,19.999,5,0\nkey,4,de,max,130,0,0\nkey,5,qo,min,8,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 793.2681,
+              "rejected": 0,
+              "selectionCost": 795.0925,
+              "selectionRejected": []
+            },
+            {
+              "sha": "35722bb9eb3db5bff93051bea09d3f84dd053688ff07d8f7c2e83eec761b4c3f",
+              "text": "dir,111000011011100001000001100011\nfleet,22\nkey,1,w,max,0.085,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,225,5,0\nkey,4,de,max,65,0,0\nkey,5,qo,min,8,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 798.4631,
+              "rejected": 0,
+              "selectionCost": 798.5729,
+              "selectionRejected": []
+            },
+            {
+              "sha": "d713b3d571ed8d9e5f766a6b2f76acb172dd2b6cdb0d2e8e2d4e5d47872c16a9",
+              "text": "dir,111000011011100001001101100011\nfleet,22\nkey,1,w,max,0.085,2,3\nkey,2,dl,min,155,0,4\nkey,3,dl,min,225,5,0\nkey,4,de,max,65,0,0\nkey,5,qo,min,8,0,6\nkey,6,urg,max,0.5,0,0\n",
+              "cost": 798.4631,
+              "rejected": 0,
+              "selectionCost": 798.5729,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 141232
+        },
+        {
+          "from": 3,
+          "structure": "03217dfb6fea9306a3ad3a6258755ee50a4b78687443d03026c27a48e4bbf2c9",
+          "winner": {
+            "sha": "14918927f8d79b3d08b49ad82b31333e5bd32efdf9dfdcf3ad70ccec1c788881",
+            "text": "dir,000111101011100001000010010011\nfleet,21\nkey,1,w,max,0.025,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,95,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,65,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,115,0,0\nkey,8,de,max,160,0,0\nkey,9,de,max,20,0,0\n",
+            "cost": 788.6324,
+            "rejected": 0,
+            "selectionCost": 790.7294,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "14918927f8d79b3d08b49ad82b31333e5bd32efdf9dfdcf3ad70ccec1c788881",
+              "text": "dir,000111101011100001000010010011\nfleet,21\nkey,1,w,max,0.025,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,95,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,65,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,115,0,0\nkey,8,de,max,160,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 788.6324,
+              "rejected": 0,
+              "selectionCost": 790.7294,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2c413b2a4ef75e817eca0d200d3254c413466f392ca6d91b0a64c8625f665d39",
+              "text": "dir,000111101011100001000010010011\nfleet,21\nkey,1,w,max,0.025,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,95,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,65,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,115,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,40,0,0\n",
+              "cost": 788.6324,
+              "rejected": 0,
+              "selectionCost": 790.7294,
+              "selectionRejected": []
+            },
+            {
+              "sha": "07d89ecfd9669d486d1da1cf8a9796589a84b3020521c74d62c2e1c413aaeb2c",
+              "text": "dir,111000011011100001000001100011\nfleet,21\nkey,1,w,max,0.04,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,95,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,205,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,155,0,0\nkey,8,de,max,225,0,0\nkey,9,de,max,20,0,0\n",
+              "cost": 823.4033,
+              "rejected": 0,
+              "selectionCost": 826.2269,
+              "selectionRejected": []
+            },
+            {
+              "sha": "2dcde30e9251e2e336db0d29c47de3c304c127ae11b4ff96f33012b314623e56",
+              "text": "dir,111000011011100001000001100011\nfleet,21\nkey,1,w,max,0.04,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,95,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,205,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,155,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,95,0,0\n",
+              "cost": 823.4033,
+              "rejected": 0,
+              "selectionCost": 826.2269,
+              "selectionRejected": []
+            },
+            {
+              "sha": "02860a3bfeb8d995bd9632ba2fc8f431b03c4b2debda1f5b370c736b32bbc881",
+              "text": "dir,111000011011100001000001100011\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,85,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,205,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,85,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,90,0,0\n",
+              "cost": 824.5623,
+              "rejected": 0,
+              "selectionCost": 826.5121,
+              "selectionRejected": []
+            },
+            {
+              "sha": "4993fa36e412aa51bb647cf364fdcaf5734a0fad8b0935744e80d218883fcaa2",
+              "text": "dir,111000011011100001000001100011\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,85,6,7\nkey,4,dl,min,225,0,8\nkey,5,dl,min,205,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,85,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,205,0,0\n",
+              "cost": 824.5623,
+              "rejected": 0,
+              "selectionCost": 826.5121,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 143255
+        },
+        {
+          "from": 4,
+          "structure": "c66e85db99f078aaf2d9b52eb69adcf1f856f361b2a151c28c8703e928a518dc",
+          "winner": {
+            "sha": "8b2ca177d3472d7b6e1314d068aa530fd372936c70ccf1088fb6fb4684fc41e1",
+            "text": "dir,111000010100011110100001101100\nfleet,23\nkey,1,w,max,0.06825,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,95,5,6\nkey,4,dl,max,135,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,135,0,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,45,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 801.8801,
+            "rejected": 0,
+            "selectionCost": 800.5801,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "8b2ca177d3472d7b6e1314d068aa530fd372936c70ccf1088fb6fb4684fc41e1",
+              "text": "dir,111000010100011110100001101100\nfleet,23\nkey,1,w,max,0.06825,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,95,5,6\nkey,4,dl,max,135,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,135,0,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,45,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 801.8801,
+              "rejected": 0,
+              "selectionCost": 800.5801,
+              "selectionRejected": []
+            },
+            {
+              "sha": "33dc7963abe1682c979a6b5b00af814d733fac52430ab1df2ebc08d0e4f7021d",
+              "text": "dir,111000010000011110101101101100\nfleet,24\nkey,1,w,max,5.75,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,135,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,130,0,9\nkey,7,de,max,105,0,0\nkey,8,dl,min,85,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 797.534,
+              "rejected": 0,
+              "selectionCost": 801.0584,
+              "selectionRejected": []
+            },
+            {
+              "sha": "81a6db4778cff33cc17dd774ae9c55e6762999b6f74f53b32743d842983f5d10",
+              "text": "dir,111000010000011110100001101100\nfleet,23\nkey,1,w,max,0.06825,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,105,5,6\nkey,4,dl,max,135,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,135,0,9\nkey,7,de,max,140,0,0\nkey,8,dl,min,45,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 803.6824,
+              "rejected": 0,
+              "selectionCost": 802.703,
+              "selectionRejected": []
+            },
+            {
+              "sha": "1a10673f9130fd95a24bcd55c9b14ecae62f87e3ee838ad86d57ef69cdc424ec",
+              "text": "dir,111000010000011110001101101100\nfleet,24\nkey,1,w,max,5.75,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,135,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,130,0,9\nkey,7,de,max,105,0,0\nkey,8,dl,min,85,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 828.1993,
+              "rejected": 0,
+              "selectionCost": 827.1119,
+              "selectionRejected": []
+            },
+            {
+              "sha": "7cc184f92451c5dc783c074e7f021655ea9721788360b985de4e2c93f78ae1db",
+              "text": "dir,011100110000011110101100111100\nfleet,24\nkey,1,w,max,0.003,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,95,5,6\nkey,4,dl,max,140,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,85,0,9\nkey,7,de,max,85,0,0\nkey,8,dl,min,20,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 845.2915,
+              "rejected": 0,
+              "selectionCost": 845.1029,
+              "selectionRejected": []
+            },
+            {
+              "sha": "e9ec4f260a1c05ee51323fbb9f537e802bcf5b0d0c19ab8c3e31b9466331fb18",
+              "text": "dir,011100110000011110100000111100\nfleet,24\nkey,1,w,max,0.003,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,95,5,6\nkey,4,dl,max,140,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,dl,max,85,0,9\nkey,7,de,max,85,0,0\nkey,8,dl,min,20,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 845.2915,
+              "rejected": 0,
+              "selectionCost": 845.1029,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 162453
+        },
+        {
+          "from": 5,
+          "structure": "345cd2226191bb3d647e259c70ee7861a09487289ed95fb0019af7935e26b430",
+          "winner": {
+            "sha": "1205ac19596a4f4d5e9e2868dc7db4caa08f3ef727e29a250aa9a808de4ec661",
+            "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.015,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,40,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,14,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+            "cost": 785.6819,
+            "rejected": 0,
+            "selectionCost": 786.2848,
+            "selectionRejected": []
+          },
+          "shortlist": [
+            {
+              "sha": "1205ac19596a4f4d5e9e2868dc7db4caa08f3ef727e29a250aa9a808de4ec661",
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.015,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,40,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,14,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 785.6819,
+              "rejected": 0,
+              "selectionCost": 786.2848,
+              "selectionRejected": []
+            },
+            {
+              "sha": "471155712c370fb4d9670542616f7f3dda591c0a43fbf1c9c6e2c568da9384b9",
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.015,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,40,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,21,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 785.6819,
+              "rejected": 0,
+              "selectionCost": 786.2848,
+              "selectionRejected": []
+            },
+            {
+              "sha": "894e36c064050283c92f265a4097ef45d66a09132e9c0e89fa94534f1aeaa86f",
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.045,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,21,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 785.5937,
+              "rejected": 0,
+              "selectionCost": 786.4911,
+              "selectionRejected": []
+            },
+            {
+              "sha": "4569cd3d2b027f77923353242d8fe7b2f6a11496b983d51dbf94c0498ee3c8b8",
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.045,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,16,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,20,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 785.5937,
+              "rejected": 0,
+              "selectionCost": 786.5134,
+              "selectionRejected": []
+            },
+            {
+              "sha": "0e62fa44e89b8026ed6cdb97c32b3a47733e4056f670e5dfb357eef61c70579c",
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.375,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,125,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,7,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,105,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 785.4765,
+              "rejected": 0,
+              "selectionCost": 786.8121,
+              "selectionRejected": []
+            },
+            {
+              "sha": "34091157a196182d07d35011edafb92de2c6c5eababd3aae500059db272de548",
+              "text": "dir,111000010000011110101101101100\nfleet,24\nkey,1,w,min,0.375,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,125,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,7,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,105,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "cost": 785.4765,
+              "rejected": 0,
+              "selectionCost": 786.8121,
+              "selectionRejected": []
+            }
+          ],
+          "trials": 300,
+          "rejectedTrials": 0,
+          "milliseconds": 158512
+        }
+      ]
+    }
+  ]
+}

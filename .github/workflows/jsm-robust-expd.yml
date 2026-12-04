@@ -1,0 +1,163 @@
+name: JSM Experiment D robustness
+on:
+  push:
+    branches: [jsm-robust-expd]
+    paths:
+      - .github/workflows/jsm-robust-expd.yml
+      - experiments/common/five-case/reports/expD-structure-transfer/request.txt
+permissions:
+  contents: read
+concurrency:
+  group: jsm-robust-expd
+  cancel-in-progress: false
+env:
+  EXPD: experiments/common/five-case/reports/expD-structure-transfer
+  OUT: out-expd
+  SPARSE: |
+    /best/
+    /simulator/
+    /experiments/common/five-case/*.cjs
+    /experiments/common/five-case/inputs.json
+    /experiments/common/five-case/team/scores.json
+    /experiments/common/five-case/reports/expC-transfer/
+    /experiments/common/five-case/reports/expD-structure-transfer/
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - name: Record input hashes and protocol
+        run: node "$EXPD/run.cjs" plan "$OUT" "$(cat "$EXPD/request.txt")"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expd-plan
+          path: out-expd/manifest.json
+          if-no-files-found: error
+          overwrite: true
+
+  search:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: expd-plan
+          path: out-expd
+      - name: Search on training seeds and select on confirmation seeds
+        run: node "$EXPD/run.cjs" search "$OUT" ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expd-selection-${{ matrix.target }}
+          path: out-expd/selection-${{ matrix.target }}.json
+          if-no-files-found: error
+          overwrite: true
+
+  freeze:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: expd-{plan,selection-*}
+          merge-multiple: true
+          path: out-expd
+      - name: Verify all 25 selections before evaluation
+        run: node "$EXPD/run.cjs" freeze "$OUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expd-frozen
+          path: |
+            out-expd/manifest.json
+            out-expd/frozen.json
+          if-no-files-found: error
+          overwrite: true
+
+  evaluate:
+    needs: freeze
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        target: [1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          name: expd-frozen
+          path: out-expd
+      - name: Evaluate frozen answers on common seeds
+        run: node "$EXPD/run.cjs" evaluate "$OUT" ${{ matrix.target }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expd-evaluation-${{ matrix.target }}
+          path: out-expd/evaluation-${{ matrix.target }}.json
+          if-no-files-found: error
+          overwrite: true
+
+  report:
+    needs: evaluate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: ${{ env.SPARSE }}
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22.23.5'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: expd-{frozen,evaluation-*}
+          merge-multiple: true
+          path: out-expd
+      - name: Build reproducible summaries
+        run: |
+          node "$EXPD/run.cjs" report "$OUT"
+          cat "$OUT/analysis.md" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expd-results-${{ github.run_id }}-${{ github.run_attempt }}
+          path: out-expd/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30

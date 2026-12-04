@@ -1,0 +1,186 @@
+name: JSM GPT analysis
+# GitHub/Kaggle results are archived and scored by deterministic code.
+# The OpenAI Responses API interprets the digest and returns a bounded experiment proposal.
+on:
+  workflow_call:
+  push:
+    branches: [jsm]
+    paths:
+      - 'experiments/case3/JSM-*.csv'
+      - 'experiments/case4/JSM-*.csv'
+      - 'experiments/case5/JSM-*.csv'
+      - 'experiments/common/five-case/raw/**'
+      - 'experiments/JSM/five-case/raw/**'
+      - 'experiments/common/five-case/claude-analysis-prompt.md'
+      - 'experiments/common/five-case/gpt-analysis.cjs'
+      - '.github/workflows/jsm-analyze.yml'
+      - 'experiments/common/five-case/digest.cjs'
+      - 'experiments/common/five-case/team-gather.cjs'
+      - 'experiments/common/five-case/kick.txt'
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: jsm-analyze
+  cancel-in-progress: false
+jobs:
+  check-openai:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[gpt check]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    environment: claude-jsm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: experiments/common/five-case
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check OpenAI API access
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+        run: node experiments/common/five-case/gpt-analysis.cjs --check
+  analyze:
+    if: ${{ !(github.event_name == 'push' && contains(github.event.head_commit.message, '[gpt check]')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    # The existing jsm environment controls secret access and allowed branches.
+    environment: claude-jsm
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 2
+          # JSM_PUSH_TOKEN (owner's fine-grained token) makes the next-experiment push start a new run;
+          # pushes made with the default token never trigger workflows.
+          token: ${{ secrets.JSM_PUSH_TOKEN || github.token }}
+          sparse-checkout: |
+            insights
+            best
+            docs/tree-viewer
+            experiments/case1/candidates
+            experiments/case2/candidates
+            experiments/case3
+            experiments/case4
+            experiments/case5
+            experiments/common/five-case
+            simulator
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Archive experiment artifacts not yet in the repo
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ARCH=experiments/common/five-case/raw/github
+          mkdir -p "$ARCH"
+          gh api --paginate "repos/${{ github.repository }}/actions/artifacts?per_page=100" \
+            -q '.artifacts[] | select(.expired|not) | select(.workflow_run.head_branch=="jsm")
+                | select(.name=="batch-summary" or (.name|startswith("jsm-five-case-"))) | .workflow_run.id' \
+            | sort -u > runs.txt
+          while read -r RUN; do
+            [ -d "$ARCH/$RUN" ] && continue
+            gh run download "$RUN" -R "${{ github.repository }}" -D "$ARCH/$RUN" -p 'jsm-five-case-*' -p batch-summary \
+              && echo "$RUN" >> new-runs.txt || rm -rf "$ARCH/$RUN"
+          done < runs.txt
+          echo "새로 보관한 실행: $(cat new-runs.txt 2>/dev/null | tr '\n' ' ')"
+      - name: Gather and re-score every team answer (no AI)
+        id: team
+        run: |
+          node experiments/common/five-case/team-gather.cjs --cases 1,2,3,4,5 --top 10 --max500 1000 | tee gather.txt
+          echo "new=$(sed -n 's/.*scored public \([0-9]*\).*/\1/p' gather.txt)" >> "$GITHUB_OUTPUT"
+      - name: Compute digest and basic report (no AI)
+        id: digest
+        run: |
+          node experiments/common/five-case/digest.cjs --out digest.json --md basic.md
+          echo "new=$(node -e 'console.log(require("./digest.json").sources.new.length)')" >> "$GITHUB_OUTPUT"
+      - name: Decide whether anything is new
+        id: gate
+        run: |
+          N=$(( ${{ steps.team.outputs.new || 0 }} + ${{ steps.digest.outputs.new || 0 }} ))
+          if [ "$N" -gt 0 ] || [ "${{ github.event_name }}" = "push" -a -n "$(git diff --name-only HEAD~1 HEAD 2>/dev/null | grep -E 'claude-analysis-prompt|gpt-analysis|jsm-analyze|kick.txt' )" ]; then echo "run=1" >> "$GITHUB_OUTPUT"; else echo "run=0" >> "$GITHUB_OUTPUT"; fi
+          echo "새 결과 파일 ${{ steps.digest.outputs.new }}개, 새 팀 답안 ${{ steps.team.outputs.new }}개"
+      - name: Deep analysis (OpenAI)
+        id: gpt
+        if: steps.gate.outputs.run == '1'
+        continue-on-error: true
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          RUN: ${{ github.run_id }}
+        run: node experiments/common/five-case/gpt-analysis.cjs
+      - name: Combine report (code basic + GPT deep)
+        if: steps.gate.outputs.run == '1'
+        run: |
+          cp basic.md report.md
+          printf '\n---\n\n' >> report.md
+          if [ -s deep.md ] && [ -s next.json ]; then
+            cat deep.md gpt-usage.md >> report.md
+          else
+            echo '> GPT 심화 분석 기록 없음. Actions의 Deep analysis (OpenAI) 단계 확인.' >> report.md
+          fi
+      - name: Top answers board with tree pictures (no AI)
+        if: steps.gate.outputs.run == '1'
+        continue-on-error: true
+        run: |
+          node experiments/common/five-case/top-board.cjs
+          NEED=$(node -e 'const fs=require("fs"),d="insights/trees/";console.log(JSON.parse(fs.readFileSync(d+"manifest.json")).filter(m=>!fs.existsSync(d+m.png)).length)')
+          if [ "$NEED" -gt 0 ]; then
+            npm install -g playwright@1.49.1 >/dev/null && npx -y playwright@1.49.1 install --with-deps chromium >/dev/null
+            NODE_PATH=$(npm root -g) node experiments/common/five-case/render-trees.cjs
+          fi
+      - name: Publish report
+        if: always()
+        run: |
+          [ -s report.md ] && cat report.md >> "$GITHUB_STEP_SUMMARY" || echo "report.md 없음" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit report to jsm
+        if: always() && github.ref == 'refs/heads/jsm' && steps.gate.outputs.run == '1'
+        run: |
+          [ -s report.md ] || { echo "no report"; exit 0; }
+          DIR=experiments/common/five-case/reports
+          NAME="$(TZ=Asia/Seoul date +%m%d-%H%M)-run${{ github.run_id }}"
+          mkdir -p "$DIR"; cp report.md "$DIR/$NAME.md"; cp digest.json "$DIR/digest-latest.json"
+          if [ -s next.json ]; then
+            node experiments/common/five-case/digest.cjs --save-state --out /dev/null
+          fi
+          node experiments/common/five-case/readme-board.cjs > /dev/null
+          node experiments/common/five-case/top-board.cjs > /dev/null
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git fetch --depth=1 origin jsm && git reset -q --mixed FETCH_HEAD
+            # README.md is edited by people too: start from the latest version and rewrite only the board block.
+            # Only generated files are added; anything else people pushed since this run's checkout stays as pushed.
+            git show FETCH_HEAD:README.md > README.md && node experiments/common/five-case/readme-board.cjs > /dev/null
+            for f in "$DIR/$NAME.md" insights/known-insights.md insights/experiment-findings.jsonl insights/TOP.md insights/trees "$DIR/digest-latest.json" "$DIR/digest-state.json" "$DIR/usage.jsonl" experiments/common/five-case/raw/github experiments/common/five-case/team/scores.json README.md best; do
+              if [ -e "$f" ]; then git add -f "$f"; fi
+            done
+            git commit -q -m "GPT analysis $NAME [skip ci]" && git push origin HEAD:jsm && exit 0
+            sleep $((i*5))
+          done
+          exit 1
+      - name: Start the next experiment (AI proposal, code limits)
+        if: always() && github.ref == 'refs/heads/jsm' && steps.gpt.outcome == 'success' && hashFiles('next.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_PAT: ${{ secrets.JSM_PUSH_TOKEN != '' }}
+          MAX_PER_DAY: ${{ vars.AUTO_MAX_PER_DAY || '0' }}
+          MIN_GAP_MIN: ${{ vars.AUTO_MIN_GAP_MIN || '0' }}
+        run: bash experiments/common/five-case/start-next.sh "${{ github.repository }}" "${{ github.run_id }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gpt-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            report.md
+            deep.md
+            next.json
+            insights/experiment-findings.jsonl
+            digest.json
+            gpt-log.json
+          if-no-files-found: warn
+          retention-days: 30

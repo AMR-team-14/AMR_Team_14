@@ -1,0 +1,111 @@
+name: JSM overnight experiments
+# Runs only when experiments/common/five-case/overnight-request.txt changes on jsm.
+# overnight-request.txt: one line "<batch> <workers>", e.g. "B1 4". Results come back as an artifact; nothing is committed.
+on:
+  push:
+    branches: [jsm]
+    paths: ['experiments/common/five-case/overnight-request.txt']
+permissions:
+  contents: read
+concurrency:
+  group: jsm-five-case
+  cancel-in-progress: false
+jobs:
+  # Pacing: wait until start-after.txt (written by start-next.sh) so analyses stay inside the 5-hour usage window.
+  wait:
+    if: github.ref == 'refs/heads/jsm'
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: experiments/common/five-case
+      - name: Wait for the start time
+        run: |
+          F=experiments/common/five-case/start-after.txt
+          # spacing is off unless the repository variable AUTO_MIN_GAP_MIN is set above 0
+          GAP="${{ vars.AUTO_MIN_GAP_MIN || '0' }}"
+          if [ "$GAP" = "0" ]; then echo "no spacing: start now"; exit 0; fi
+          [ -s "$F" ] || { echo "no start time"; exit 0; }
+          T=$(date -u -d "$(cat $F)" +%s); NOW=$(date -u +%s); W=$(( T - NOW ))
+          [ "$W" -gt 19800 ] && W=19800
+          if [ "$W" -gt 0 ]; then echo "waiting $((W/60)) min until $(cat $F)"; sleep "$W"; else echo "start now"; fi
+  run:
+    needs: wait
+    if: github.ref == 'refs/heads/jsm'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: experiments/common/five-case
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Run assigned tasks
+        working-directory: experiments/common/five-case
+        run: |
+          set -euo pipefail
+          read -r BATCH WANT < overnight-request.txt
+          echo "BATCH=$BATCH" >> "$GITHUB_ENV"
+          mkdir -p out/github
+          if [ ! -s "jobs/$BATCH-g${{ matrix.shard }}.jsonl" ]; then echo "shard ${{ matrix.shard }}: no tasks"; echo empty > out/github/run.txt; exit 0; fi
+          NP=$(nproc)
+          echo "nproc=$NP cpu.max=$(cat /sys/fs/cgroup/cpu.max 2>/dev/null || echo n/a)"
+          W=$(( WANT < NP ? WANT : NP )); W=$(( W > 4 ? 4 : W ))
+          node run.cjs "jobs/$BATCH-g${{ matrix.shard }}.jsonl" --env github --workers "$W" --out out/github
+          printf '%s %s %s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > out/github/run.txt
+          echo "BATCH=$BATCH" >> "$GITHUB_ENV"
+          RESULT_FILE="out/github/$BATCH-github.jsonl" TASK_FILE="jobs/$BATCH-g${{ matrix.shard }}.jsonl" node -e 'const fs = require("node:fs"); const read = p => fs.readFileSync(p, "utf8").trim().split(/\r?\n/).map(JSON.parse); const tasks = read(process.env.TASK_FILE); const results = read(process.env.RESULT_FILE); if (results.length !== tasks.length || results.some(row => row.out.status !== "done")) process.exitCode = 1;'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: jsm-five-case-${{ env.BATCH }}-${{ github.run_id }}-${{ github.run_attempt }}-${{ matrix.shard }}
+          path: experiments/common/five-case/out/github/
+          if-no-files-found: error
+          retention-days: 30
+
+  summarize:
+    needs: run
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          sparse-checkout: experiments/common/five-case
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: jsm-five-case-*
+          path: artifacts
+      - name: Summarize coverage, failures and costs
+        run: |
+          read -r BATCH WANT < experiments/common/five-case/overnight-request.txt
+          node experiments/common/five-case/summarize-batch.cjs "$BATCH" artifacts > summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: batch-summary
+          path: summary.json
+          if-no-files-found: error
+
+  analyze:
+    needs: summarize
+    if: always()
+    permissions:
+      contents: write
+      actions: read
+    uses: ./.github/workflows/jsm-analyze.yml
+    secrets: inherit

@@ -1,0 +1,90 @@
+{
+  "batch": "verify-1204-robust",
+  "planned": 12,
+  "returned": 12,
+  "missing": [],
+  "failures": [],
+  "cases": {
+    "3": {
+      "evaluations": 4,
+      "searchEvaluations": 0,
+      "fleets": {
+        "jsm": {
+          "blocks": 2,
+          "rejected": 0,
+          "mean": 976.5021573718285,
+          "p95": 975.5600588928104,
+          "worst": 977.4442558508466,
+          "vehicle": 330,
+          "wait": 121.90125524993604,
+          "urgent": 524.6009021218924
+        },
+        "kmj": {
+          "blocks": 2,
+          "rejected": 0,
+          "mean": 976.6567359007702,
+          "p95": 976.0215071990983,
+          "worst": 977.291964602442,
+          "vehicle": 330,
+          "wait": 121.99276831114122,
+          "urgent": 524.663967589629
+        }
+      },
+      "bestSearch": []
+    },
+    "4": {
+      "evaluations": 4,
+      "searchEvaluations": 0,
+      "fleets": {
+        "jsm": {
+          "blocks": 2,
+          "rejected": 0,
+          "mean": 789.2991539612436,
+          "p95": 788.8201089880944,
+          "worst": 789.7781989343929,
+          "vehicle": 270,
+          "wait": 74.55932948827389,
+          "urgent": 444.73982447296976
+        },
+        "kmj": {
+          "blocks": 2,
+          "rejected": 0,
+          "mean": 790.481395554879,
+          "p95": 789.840843231083,
+          "worst": 791.121947878675,
+          "vehicle": 270,
+          "wait": 74.34236630450394,
+          "urgent": 446.1390292503751
+        }
+      },
+      "bestSearch": []
+    },
+    "5": {
+      "evaluations": 4,
+      "searchEvaluations": 0,
+      "fleets": {
+        "jsm": {
+          "blocks": 2,
+          "rejected": 0,
+          "mean": 774.518769096565,
+          "p95": 774.3428944278542,
+          "worst": 774.6946437652759,
+          "vehicle": 330,
+          "wait": 95.51804406187156,
+          "urgent": 349.00072503469346
+        },
+        "kmj": {
+          "blocks": 2,
+          "rejected": 0,
+          "mean": 774.9116590384294,
+          "p95": 774.7795772734064,
+          "worst": 775.0437408034525,
+          "vehicle": 330,
+          "wait": 95.50265636891181,
+          "urgent": 349.4090026695176
+        }
+      },
+      "bestSearch": []
+    }
+  }
+}

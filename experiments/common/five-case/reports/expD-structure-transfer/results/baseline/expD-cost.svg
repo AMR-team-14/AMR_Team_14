@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+<rect width="720" height="380" fill="#fff"/>
+<text x="25" y="35" fill="#102840" font-family="sans-serif" font-size="21">Experiment D | structure transfer costs</text>
+<g font-size="15" fill="#102840" text-anchor="middle" font-family="sans-serif">
+<text x="112" y="72">Target C1</text>
+<text x="222" y="72">Target C2</text>
+<text x="332" y="72">Target C3</text>
+<text x="442" y="72">Target C4</text>
+<text x="552" y="72">Target C5</text>
+<text x="33" y="110">C1</text>
+<rect x="60" y="83" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.4775062252997202"/>
+<text x="112" y="111">1183.7</text>
+<rect x="170" y="83" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3100122082209676"/>
+<text x="222" y="111">658.5</text>
+<rect x="280" y="83" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.4182353443942962"/>
+<text x="332" y="111">997.9</text>
+<rect x="390" y="83" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.35736977259796565"/>
+<text x="442" y="111">807.0</text>
+<rect x="500" y="83" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3677494074484181"/>
+<text x="552" y="111">839.6</text>
+<text x="33" y="161">C2</text>
+<rect x="60" y="134" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.49990524915231316"/>
+<text x="112" y="162">1253.9</text>
+<rect x="170" y="134" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.29562672694661807"/>
+<text x="222" y="162">613.4</text>
+<rect x="280" y="134" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.42439437273726943"/>
+<text x="332" y="162">1017.2</text>
+<rect x="390" y="134" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.35725001849730453"/>
+<text x="442" y="162">806.6</text>
+<rect x="500" y="134" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.34705892858509657"/>
+<text x="552" y="162">774.7</text>
+<text x="33" y="212">C3</text>
+<rect x="60" y="185" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.4917972108616173"/>
+<text x="112" y="213">1228.5</text>
+<rect x="170" y="185" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.33825752840293"/>
+<text x="222" y="213">747.1</text>
+<rect x="280" y="185" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.4118661802938648"/>
+<text x="332" y="213">977.9</text>
+<rect x="390" y="185" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3570011340761171"/>
+<text x="442" y="213">805.9</text>
+<rect x="500" y="185" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3516368200964922"/>
+<text x="552" y="213">789.0</text>
+<text x="33" y="263">C4</text>
+<rect x="60" y="236" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.4908084023686756"/>
+<text x="112" y="264">1225.4</text>
+<rect x="170" y="236" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.297288390836563"/>
+<text x="222" y="264">618.6</text>
+<rect x="280" y="236" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.4181362881395284"/>
+<text x="332" y="264">997.5</text>
+<rect x="390" y="236" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.35163844658361165"/>
+<text x="442" y="264">789.0</text>
+<rect x="500" y="236" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.35434495304236013"/>
+<text x="552" y="264">797.5</text>
+<text x="33" y="314">C5</text>
+<rect x="60" y="287" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.5"/>
+<text x="112" y="315">1254.2</text>
+<rect x="170" y="287" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3081957091356273"/>
+<text x="222" y="315">652.8</text>
+<rect x="280" y="287" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.41682623249453377"/>
+<text x="332" y="315">993.4</text>
+<rect x="390" y="287" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3543832871113334"/>
+<text x="442" y="315">797.6</text>
+<rect x="500" y="287" rx="3" width="104" height="46" fill="#3073b5" fill-opacity="0.3501492222202379"/>
+<text x="552" y="315">784.4</text>
+</g></svg>

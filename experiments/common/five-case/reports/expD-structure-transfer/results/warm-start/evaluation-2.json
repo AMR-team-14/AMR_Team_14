@@ -1,0 +1,2850 @@
+{
+  "target": 2,
+  "frozen": "82b435da85584957cbb10cb0207a70bff80b00e62e7b86597266f1c78dc35546",
+  "baseline": {
+    "case": 2,
+    "fleet": 24,
+    "first_seed": 401,
+    "seeds": 5,
+    "pooled_cost": 618.8324,
+    "rejected": [],
+    "pooled": {
+      "cost": 618.8324227009749,
+      "fleet_cost": 360,
+      "waiting_cost": 78.68447261834456,
+      "urgent_cost": 180.14795008263036,
+      "urgent_p95": 1.8014795008263036
+    },
+    "per_seed": [
+      {
+        "seed": 401,
+        "max_queue": 1,
+        "end_queue": 0,
+        "rejection": null,
+        "cost": 597.2607838877728,
+        "fleet_cost": 360,
+        "waiting_cost": 76.32016483544695,
+        "urgent_cost": 160.94061905232593,
+        "urgent_p95": 1.6094061905232593
+      },
+      {
+        "seed": 402,
+        "max_queue": 8,
+        "end_queue": 0,
+        "rejection": null,
+        "cost": 574.2135970049251,
+        "fleet_cost": 360,
+        "waiting_cost": 77.13648391062382,
+        "urgent_cost": 137.07711309430124,
+        "urgent_p95": 1.3707711309430124
+      },
+      {
+        "seed": 403,
+        "max_queue": 1,
+        "end_queue": 0,
+        "rejection": null,
+        "cost": 639.1061937577628,
+        "fleet_cost": 360,
+        "waiting_cost": 82.10619375776005,
+        "urgent_cost": 197.00000000000273,
+        "urgent_p95": 1.9700000000000273
+      },
+      {
+        "seed": 404,
+        "max_queue": 3,
+        "end_queue": 0,
+        "rejection": null,
+        "cost": 590.1783159679698,
+        "fleet_cost": 360,
+        "waiting_cost": 80.64415869411587,
+        "urgent_cost": 149.5341572738539,
+        "urgent_p95": 1.495341572738539
+      },
+      {
+        "seed": 405,
+        "max_queue": 1,
+        "end_queue": 0,
+        "rejection": null,
+        "cost": 656.0280071209245,
+        "fleet_cost": 360,
+        "waiting_cost": 77.17398692329931,
+        "urgent_cost": 218.85402019762523,
+        "urgent_p95": 2.1885402019762523
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "c1-1",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 1013.5623,
+        "rejected": [],
+        "pooled": {
+          "cost": 1013.5622784531779,
+          "fleet_cost": 360,
+          "waiting_cost": 108.56227845321878,
+          "urgent_cost": 544.9999999999591,
+          "urgent_p95": 5.449999999999591
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1021.8195643236544,
+            "fleet_cost": 360,
+            "waiting_cost": 109.989032275102,
+            "urgent_cost": 551.8305320485524,
+            "urgent_p95": 5.518305320485524
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 900.0470260017282,
+            "fleet_cost": 360,
+            "waiting_cost": 106.19365767292766,
+            "urgent_cost": 433.85336832880057,
+            "urgent_p95": 4.338533683288006
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1044.7866722312492,
+            "fleet_cost": 360,
+            "waiting_cost": 114.24102110535487,
+            "urgent_cost": 570.5456511258944,
+            "urgent_p95": 5.705456511258944
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 937.277958577506,
+            "fleet_cost": 360,
+            "waiting_cost": 106.85023057882054,
+            "urgent_cost": 470.42772799868544,
+            "urgent_p95": 4.704277279986854
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 949.7409874514914,
+            "fleet_cost": 360,
+            "waiting_cost": 105.4206507808566,
+            "urgent_cost": 484.3203366706348,
+            "urgent_p95": 4.843203366706348
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-1",
+      "arm": "raw_start",
+      "text": "dir,001111101111111110001100100011111101\nfleet,24\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,42.5,9,0\nkey,9,qo,max,2,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 827.5879,
+        "rejected": [],
+        "pooled": {
+          "cost": 827.5878755942509,
+          "fleet_cost": 360,
+          "waiting_cost": 138.65267068860626,
+          "urgent_cost": 328.9352049056447,
+          "urgent_p95": 3.289352049056447
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 812.0443953890806,
+            "fleet_cost": 360,
+            "waiting_cost": 137.683096754941,
+            "urgent_cost": 314.36129863413953,
+            "urgent_p95": 3.1436129863413953
+          },
+          {
+            "seed": 402,
+            "max_queue": 15,
+            "end_queue": 5,
+            "rejection": null,
+            "cost": 835.7558245851426,
+            "fleet_cost": 360,
+            "waiting_cost": 138.1657701140495,
+            "urgent_cost": 337.590054471093,
+            "urgent_p95": 3.3759005447109303
+          },
+          {
+            "seed": 403,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 851.1392515541717,
+            "fleet_cost": 360,
+            "waiting_cost": 141.5843987963295,
+            "urgent_cost": 349.5548527578421,
+            "urgent_p95": 3.4955485275784213
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 832.3281541785564,
+            "fleet_cost": 360,
+            "waiting_cost": 134.32815417856818,
+            "urgent_cost": 337.9999999999882,
+            "urgent_p95": 3.3799999999998818
+          },
+          {
+            "seed": 405,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 794.5666972072912,
+            "fleet_cost": 360,
+            "waiting_cost": 141.56669720730756,
+            "urgent_cost": 292.99999999998363,
+            "urgent_p95": 2.9299999999998363
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-1",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111000100110101\nfleet,23\nkey,1,w,max,0.003069,2,3\nkey,2,dl,min,135,4,0\nkey,3,de,min,42.5,5,6\nkey,4,de,max,185,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,180,9,0\nkey,9,qo,max,1,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 23,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 1063.8088,
+        "rejected": [],
+        "pooled": {
+          "cost": 1063.8088306960049,
+          "fleet_cost": 345,
+          "waiting_cost": 142.80883069593764,
+          "urgent_cost": 576.0000000000673,
+          "urgent_p95": 5.760000000000673
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1070.418619728369,
+            "fleet_cost": 345,
+            "waiting_cost": 148.79260892735903,
+            "urgent_cost": 576.6260108010101,
+            "urgent_p95": 5.766260108010101
+          },
+          {
+            "seed": 402,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1011.7320121909677,
+            "fleet_cost": 345,
+            "waiting_cost": 136.95945640693824,
+            "urgent_cost": 529.7725557840295,
+            "urgent_p95": 5.297725557840295
+          },
+          {
+            "seed": 403,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1072.3418445524119,
+            "fleet_cost": 345,
+            "waiting_cost": 150.32843616069908,
+            "urgent_cost": 577.0134083917128,
+            "urgent_p95": 5.770134083917128
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1028.5579344287655,
+            "fleet_cost": 345,
+            "waiting_cost": 138.55793442869282,
+            "urgent_cost": 545.0000000000728,
+            "urgent_p95": 5.450000000000728
+          },
+          {
+            "seed": 405,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1060.2645054074692,
+            "fleet_cost": 345,
+            "waiting_cost": 139.2645054074018,
+            "urgent_cost": 576.0000000000673,
+            "urgent_p95": 5.760000000000673
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-1",
+      "arm": "best_start",
+      "text": "dir,001111101111111110001100100011111101\nfleet,24\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,42.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,42.5,9,0\nkey,9,qo,max,2,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 827.5879,
+        "rejected": [],
+        "pooled": {
+          "cost": 827.5878755942509,
+          "fleet_cost": 360,
+          "waiting_cost": 138.65267068860626,
+          "urgent_cost": 328.9352049056447,
+          "urgent_p95": 3.289352049056447
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 812.0443953890806,
+            "fleet_cost": 360,
+            "waiting_cost": 137.683096754941,
+            "urgent_cost": 314.36129863413953,
+            "urgent_p95": 3.1436129863413953
+          },
+          {
+            "seed": 402,
+            "max_queue": 15,
+            "end_queue": 5,
+            "rejection": null,
+            "cost": 835.7558245851426,
+            "fleet_cost": 360,
+            "waiting_cost": 138.1657701140495,
+            "urgent_cost": 337.590054471093,
+            "urgent_p95": 3.3759005447109303
+          },
+          {
+            "seed": 403,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 851.1392515541717,
+            "fleet_cost": 360,
+            "waiting_cost": 141.5843987963295,
+            "urgent_cost": 349.5548527578421,
+            "urgent_p95": 3.4955485275784213
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 832.3281541785564,
+            "fleet_cost": 360,
+            "waiting_cost": 134.32815417856818,
+            "urgent_cost": 337.9999999999882,
+            "urgent_p95": 3.3799999999998818
+          },
+          {
+            "seed": 405,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 794.5666972072912,
+            "fleet_cost": 360,
+            "waiting_cost": 141.56669720730756,
+            "urgent_cost": 292.99999999998363,
+            "urgent_p95": 2.9299999999998363
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-9",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.001,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,max,50,7,0\nkey,5,qo,max,1,0,8\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,180,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,qo,max,0,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 1013.6132,
+        "rejected": [],
+        "pooled": {
+          "cost": 1013.6132307076955,
+          "fleet_cost": 360,
+          "waiting_cost": 108.61323070773636,
+          "urgent_cost": 544.9999999999591,
+          "urgent_p95": 5.449999999999591
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1021.8195643236544,
+            "fleet_cost": 360,
+            "waiting_cost": 109.989032275102,
+            "urgent_cost": 551.8305320485524,
+            "urgent_p95": 5.518305320485524
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 900.0422534491207,
+            "fleet_cost": 360,
+            "waiting_cost": 106.18888512032015,
+            "urgent_cost": 433.85336832880057,
+            "urgent_p95": 4.338533683288006
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1045.0442242850577,
+            "fleet_cost": 360,
+            "waiting_cost": 114.49857315916312,
+            "urgent_cost": 570.5456511258944,
+            "urgent_p95": 5.705456511258944
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 937.277958577506,
+            "fleet_cost": 360,
+            "waiting_cost": 106.85023057882054,
+            "urgent_cost": 470.42772799868544,
+            "urgent_p95": 4.704277279986854
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 949.740783525317,
+            "fleet_cost": 360,
+            "waiting_cost": 105.42044685468221,
+            "urgent_cost": 484.3203366706348,
+            "urgent_p95": 4.843203366706348
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-9",
+      "arm": "raw_start",
+      "text": "dir,111100000001111110011111100111001010\nfleet,23\nkey,1,w,min,0.001,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,dl,max,42.5,7,0\nkey,5,qo,max,1,0,8\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,180,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,qo,max,0,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 23,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 859.9136,
+        "rejected": [],
+        "pooled": {
+          "cost": 859.9135548530044,
+          "fleet_cost": 345,
+          "waiting_cost": 59.913554853031656,
+          "urgent_cost": 454.9999999999727,
+          "urgent_p95": 4.549999999999727
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 867.6900998931987,
+            "fleet_cost": 345,
+            "waiting_cost": 60.11664512664857,
+            "urgent_cost": 462.5734547665502,
+            "urgent_p95": 4.625734547665502
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 850.8804510932397,
+            "fleet_cost": 345,
+            "waiting_cost": 55.880451093262444,
+            "urgent_cost": 449.99999999997726,
+            "urgent_p95": 4.499999999999773
+          },
+          {
+            "seed": 403,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 863.2560665831624,
+            "fleet_cost": 345,
+            "waiting_cost": 63.25606658309866,
+            "urgent_cost": 455.00000000006366,
+            "urgent_p95": 4.550000000000637
+          },
+          {
+            "seed": 404,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 860.1002019126919,
+            "fleet_cost": 345,
+            "waiting_cost": 60.729920630474346,
+            "urgent_cost": 454.37028128221755,
+            "urgent_p95": 4.5437028128221755
+          },
+          {
+            "seed": 405,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 854.5749253422429,
+            "fleet_cost": 345,
+            "waiting_cost": 59.574925342151936,
+            "urgent_cost": 450.00000000009095,
+            "urgent_p95": 4.5000000000009095
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-9",
+      "arm": "scaled_start",
+      "text": "dir,111100000001111110011111100111001010\nfleet,22\nkey,1,w,min,0.001508,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,dl,max,135,7,0\nkey,5,qo,max,1,0,8\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,207.5,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,qo,max,0,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 22,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 972.6652,
+        "rejected": [],
+        "pooled": {
+          "cost": 972.6652255649618,
+          "fleet_cost": 330,
+          "waiting_cost": 134.39400010725998,
+          "urgent_cost": 508.2712254577018,
+          "urgent_p95": 5.082712254577018
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 10,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 982.3486987010848,
+            "fleet_cost": 330,
+            "waiting_cost": 135.40721651532763,
+            "urgent_cost": 516.9414821857572,
+            "urgent_p95": 5.169414821857572
+          },
+          {
+            "seed": 402,
+            "max_queue": 13,
+            "end_queue": 5,
+            "rejection": null,
+            "cost": 972.8308308196407,
+            "fleet_cost": 330,
+            "waiting_cost": 134.4150680526369,
+            "urgent_cost": 508.4157627670038,
+            "urgent_p95": 5.084157627670038
+          },
+          {
+            "seed": 403,
+            "max_queue": 12,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 995.6439105245878,
+            "fleet_cost": 330,
+            "waiting_cost": 137.92417793563038,
+            "urgent_cost": 527.7197325889574,
+            "urgent_p95": 5.277197325889574
+          },
+          {
+            "seed": 404,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 953.4844087969441,
+            "fleet_cost": 330,
+            "waiting_cost": 131.36216748874625,
+            "urgent_cost": 492.1222413081978,
+            "urgent_p95": 4.921222413081978
+          },
+          {
+            "seed": 405,
+            "max_queue": 9,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 953.0382718306403,
+            "fleet_cost": 330,
+            "waiting_cost": 132.7847035265252,
+            "urgent_cost": 490.2535683041151,
+            "urgent_p95": 4.902535683041151
+          }
+        ]
+      }
+    },
+    {
+      "id": "c1-9",
+      "arm": "best_start",
+      "text": "dir,111100000001111110011111100111001010\nfleet,23\nkey,1,w,min,0.001,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,min,62.5,5,6\nkey,4,dl,max,42.5,7,0\nkey,5,qo,max,1,0,8\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,180,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,qo,max,0,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 23,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 859.9136,
+        "rejected": [],
+        "pooled": {
+          "cost": 859.9135548530044,
+          "fleet_cost": 345,
+          "waiting_cost": 59.913554853031656,
+          "urgent_cost": 454.9999999999727,
+          "urgent_p95": 4.549999999999727
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 867.6900998931987,
+            "fleet_cost": 345,
+            "waiting_cost": 60.11664512664857,
+            "urgent_cost": 462.5734547665502,
+            "urgent_p95": 4.625734547665502
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 850.8804510932397,
+            "fleet_cost": 345,
+            "waiting_cost": 55.880451093262444,
+            "urgent_cost": 449.99999999997726,
+            "urgent_p95": 4.499999999999773
+          },
+          {
+            "seed": 403,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 863.2560665831624,
+            "fleet_cost": 345,
+            "waiting_cost": 63.25606658309866,
+            "urgent_cost": 455.00000000006366,
+            "urgent_p95": 4.550000000000637
+          },
+          {
+            "seed": 404,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 860.1002019126919,
+            "fleet_cost": 345,
+            "waiting_cost": 60.729920630474346,
+            "urgent_cost": 454.37028128221755,
+            "urgent_p95": 4.5437028128221755
+          },
+          {
+            "seed": 405,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 854.5749253422429,
+            "fleet_cost": 345,
+            "waiting_cost": 59.574925342151936,
+            "urgent_cost": 450.00000000009095,
+            "urgent_p95": 4.5000000000009095
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-2",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,25,0,0\nkey,4,dl,min,205,5,6\nkey,5,qo,min,0,0,0\nkey,6,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8501,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8500887780767,
+          "fleet_cost": 360,
+          "waiting_cost": 78.7021386954464,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.3015782921254,
+            "fleet_cost": 360,
+            "waiting_cost": 77.22446519782423,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-2",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,25,0,0\nkey,4,dl,min,205,5,6\nkey,5,qo,min,0,0,0\nkey,6,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8501,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8500887780767,
+          "fleet_cost": 360,
+          "waiting_cost": 78.7021386954464,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.3015782921254,
+            "fleet_cost": 360,
+            "waiting_cost": 77.22446519782423,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-2",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,25,0,0\nkey,4,dl,min,205,5,6\nkey,5,qo,min,0,0,0\nkey,6,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8501,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8500887780767,
+          "fleet_cost": 360,
+          "waiting_cost": 78.7021386954464,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.3015782921254,
+            "fleet_cost": 360,
+            "waiting_cost": 77.22446519782423,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-2",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,25,0,0\nkey,4,dl,min,205,5,6\nkey,5,qo,min,0,0,0\nkey,6,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8501,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8500887780767,
+          "fleet_cost": 360,
+          "waiting_cost": 78.7021386954464,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.3015782921254,
+            "fleet_cost": 360,
+            "waiting_cost": 77.22446519782423,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-6",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.001,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,25,0,0\nkey,4,dl,max,205,0,5\nkey,5,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8501,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8500887780767,
+          "fleet_cost": 360,
+          "waiting_cost": 78.7021386954464,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.3015782921254,
+            "fleet_cost": 360,
+            "waiting_cost": 77.22446519782423,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-6",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.001,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,19.999999,0,0\nkey,4,dl,max,205,0,5\nkey,5,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8231,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8230548038791,
+          "fleet_cost": 360,
+          "waiting_cost": 78.67510472124874,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.1671219456489,
+            "fleet_cost": 360,
+            "waiting_cost": 77.0900088513476,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-6",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.001,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,19.999999,0,0\nkey,4,dl,max,205,0,5\nkey,5,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8231,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8230548038791,
+          "fleet_cost": 360,
+          "waiting_cost": 78.67510472124874,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.1671219456489,
+            "fleet_cost": 360,
+            "waiting_cost": 77.0900088513476,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c2-6",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.001,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,19.999999,0,0\nkey,4,dl,max,205,0,5\nkey,5,de,max,62.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 618.8231,
+        "rejected": [],
+        "pooled": {
+          "cost": 618.8230548038791,
+          "fleet_cost": 360,
+          "waiting_cost": 78.67510472124874,
+          "urgent_cost": 180.14795008263036,
+          "urgent_p95": 1.8014795008263036
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 597.2607838877728,
+            "fleet_cost": 360,
+            "waiting_cost": 76.32016483544695,
+            "urgent_cost": 160.94061905232593,
+            "urgent_p95": 1.6094061905232593
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 574.1671219456489,
+            "fleet_cost": 360,
+            "waiting_cost": 77.0900088513476,
+            "urgent_cost": 137.07711309430124,
+            "urgent_p95": 1.3707711309430124
+          },
+          {
+            "seed": 403,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 639.1061937577628,
+            "fleet_cost": 360,
+            "waiting_cost": 82.10619375776005,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 590.1783159679698,
+            "fleet_cost": 360,
+            "waiting_cost": 80.64415869411587,
+            "urgent_cost": 149.5341572738539,
+            "urgent_p95": 1.495341572738539
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.0280071209245,
+            "fleet_cost": 360,
+            "waiting_cost": 77.17398692329931,
+            "urgent_cost": 218.85402019762523,
+            "urgent_p95": 2.1885402019762523
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3-10",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,100,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,100,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 991.1328,
+        "rejected": [],
+        "pooled": {
+          "cost": 991.1327701166113,
+          "fleet_cost": 360,
+          "waiting_cost": 66.94987087031797,
+          "urgent_cost": 564.1828992462933,
+          "urgent_p95": 5.6418289924629335
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 998.6969204016018,
+            "fleet_cost": 360,
+            "waiting_cost": 67.08465724178363,
+            "urgent_cost": 571.6122631598182,
+            "urgent_p95": 5.716122631598182
+          },
+          {
+            "seed": 402,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 966.4539816878585,
+            "fleet_cost": 360,
+            "waiting_cost": 66.45398168780389,
+            "urgent_cost": 540.0000000000546,
+            "urgent_p95": 5.400000000000546
+          },
+          {
+            "seed": 403,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 975.7020747554169,
+            "fleet_cost": 360,
+            "waiting_cost": 70.70207475534417,
+            "urgent_cost": 545.0000000000728,
+            "urgent_p95": 5.450000000000728
+          },
+          {
+            "seed": 404,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 965.8442978084856,
+            "fleet_cost": 360,
+            "waiting_cost": 65.84429780847658,
+            "urgent_cost": 540.0000000000091,
+            "urgent_p95": 5.400000000000091
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 1015.80169193276,
+            "fleet_cost": 360,
+            "waiting_cost": 64.57255127642736,
+            "urgent_cost": 591.2291406563327,
+            "urgent_p95": 5.912291406563327
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3-10",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,22\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,97.5,6,7\nkey,4,dl,min,257.5,0,8\nkey,5,dl,min,207.5,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,97.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 22,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 976.9751,
+        "rejected": [],
+        "pooled": {
+          "cost": 976.9750582742856,
+          "fleet_cost": 330,
+          "waiting_cost": 73.65772571846016,
+          "urgent_cost": 573.3173325558255,
+          "urgent_p95": 5.733173325558255
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 968.7341882605278,
+            "fleet_cost": 330,
+            "waiting_cost": 73.02282386378003,
+            "urgent_cost": 565.7113643967477,
+            "urgent_p95": 5.657113643967477
+          },
+          {
+            "seed": 402,
+            "max_queue": 9,
+            "end_queue": 2,
+            "rejection": null,
+            "cost": 988.5500219250391,
+            "fleet_cost": 330,
+            "waiting_cost": 73.550021925071,
+            "urgent_cost": 584.9999999999682,
+            "urgent_p95": 5.849999999999682
+          },
+          {
+            "seed": 403,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 970.0188642377803,
+            "fleet_cost": 330,
+            "waiting_cost": 77.97087389624595,
+            "urgent_cost": 562.0479903415344,
+            "urgent_p95": 5.620479903415344
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 971.4745561821304,
+            "fleet_cost": 330,
+            "waiting_cost": 73.09634427069918,
+            "urgent_cost": 568.3782119114312,
+            "urgent_p95": 5.683782119114312
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 974.0483124497605,
+            "fleet_cost": 330,
+            "waiting_cost": 70.53367008977327,
+            "urgent_cost": 573.5146423599872,
+            "urgent_p95": 5.735146423599872
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3-10",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,22\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,75,6,7\nkey,4,dl,min,180,0,8\nkey,5,dl,min,135,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,72.5,0,0\nkey,8,de,max,112.5,0,0\nkey,9,de,max,0,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 22,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 976.2193,
+        "rejected": [],
+        "pooled": {
+          "cost": 976.2192887504274,
+          "fleet_cost": 330,
+          "waiting_cost": 103.50083117146497,
+          "urgent_cost": 542.7184575789624,
+          "urgent_p95": 5.427184575789624
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 986.7224583656438,
+            "fleet_cost": 330,
+            "waiting_cost": 100.83179639811114,
+            "urgent_cost": 555.8906619675327,
+            "urgent_p95": 5.5589066196753265
+          },
+          {
+            "seed": 402,
+            "max_queue": 10,
+            "end_queue": 3,
+            "rejection": null,
+            "cost": 982.6267276063359,
+            "fleet_cost": 330,
+            "waiting_cost": 107.30313611591468,
+            "urgent_cost": 545.3235914904212,
+            "urgent_p95": 5.453235914904212
+          },
+          {
+            "seed": 403,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 958.6672644792482,
+            "fleet_cost": 330,
+            "waiting_cost": 104.62283031116674,
+            "urgent_cost": 524.0444341680814,
+            "urgent_p95": 5.2404443416808135
+          },
+          {
+            "seed": 404,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 975.0623448210807,
+            "fleet_cost": 330,
+            "waiting_cost": 105.0623448210773,
+            "urgent_cost": 540.0000000000034,
+            "urgent_p95": 5.400000000000034
+          },
+          {
+            "seed": 405,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 969.5585505502618,
+            "fleet_cost": 330,
+            "waiting_cost": 99.55855055029811,
+            "urgent_cost": 539.9999999999636,
+            "urgent_p95": 5.399999999999636
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3-10",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,22\nkey,1,w,max,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,97.5,6,7\nkey,4,dl,min,257.5,0,8\nkey,5,dl,min,207.5,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,97.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 22,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 976.9751,
+        "rejected": [],
+        "pooled": {
+          "cost": 976.9750582742856,
+          "fleet_cost": 330,
+          "waiting_cost": 73.65772571846016,
+          "urgent_cost": 573.3173325558255,
+          "urgent_p95": 5.733173325558255
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 968.7341882605278,
+            "fleet_cost": 330,
+            "waiting_cost": 73.02282386378003,
+            "urgent_cost": 565.7113643967477,
+            "urgent_p95": 5.657113643967477
+          },
+          {
+            "seed": 402,
+            "max_queue": 9,
+            "end_queue": 2,
+            "rejection": null,
+            "cost": 988.5500219250391,
+            "fleet_cost": 330,
+            "waiting_cost": 73.550021925071,
+            "urgent_cost": 584.9999999999682,
+            "urgent_p95": 5.849999999999682
+          },
+          {
+            "seed": 403,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 970.0188642377803,
+            "fleet_cost": 330,
+            "waiting_cost": 77.97087389624595,
+            "urgent_cost": 562.0479903415344,
+            "urgent_p95": 5.620479903415344
+          },
+          {
+            "seed": 404,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 971.4745561821304,
+            "fleet_cost": 330,
+            "waiting_cost": 73.09634427069918,
+            "urgent_cost": 568.3782119114312,
+            "urgent_p95": 5.683782119114312
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 974.0483124497605,
+            "fleet_cost": 330,
+            "waiting_cost": 70.53367008977327,
+            "urgent_cost": 573.5146423599872,
+            "urgent_p95": 5.735146423599872
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-4",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,149.7,0,8\nkey,5,qo,max,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,95.9,0,0\nkey,9,dl,max,105,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 663.9098,
+        "rejected": [],
+        "pooled": {
+          "cost": 663.9097587557724,
+          "fleet_cost": 360,
+          "waiting_cost": 91.736314685814,
+          "urgent_cost": 212.17344406995835,
+          "urgent_p95": 2.1217344406995835
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 742.6049959204022,
+            "fleet_cost": 360,
+            "waiting_cost": 89.60499592037301,
+            "urgent_cost": 293.0000000000291,
+            "urgent_p95": 2.930000000000291
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 645.9452122361654,
+            "fleet_cost": 360,
+            "waiting_cost": 88.94521223616265,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 758.84720849347,
+            "fleet_cost": 360,
+            "waiting_cost": 98.79904578985483,
+            "urgent_cost": 300.04816270361516,
+            "urgent_p95": 3.0004816270361516
+          },
+          {
+            "seed": 404,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.5337239959729,
+            "fleet_cost": 360,
+            "waiting_cost": 91.40954105254087,
+            "urgent_cost": 150.12418294343206,
+            "urgent_p95": 1.5012418294343206
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 691.5731996702657,
+            "fleet_cost": 360,
+            "waiting_cost": 89.85293233035958,
+            "urgent_cost": 241.72026733990606,
+            "urgent_p95": 2.4172026733990606
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-4",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,26\nkey,1,w,min,0.003,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,75,6,7\nkey,4,dl,min,135,0,8\nkey,5,qo,max,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,92.5,0,0\nkey,9,dl,max,97.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 26,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 634.2029,
+        "rejected": [],
+        "pooled": {
+          "cost": 634.2028681588414,
+          "fleet_cost": 390,
+          "waiting_cost": 87.36805999037247,
+          "urgent_cost": 156.83480816846895,
+          "urgent_p95": 1.5683480816846895
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 656.8364434015689,
+            "fleet_cost": 390,
+            "waiting_cost": 85.111226625047,
+            "urgent_cost": 181.72521677652185,
+            "urgent_p95": 1.8172521677652185
+          },
+          {
+            "seed": 402,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 609.372113915847,
+            "fleet_cost": 390,
+            "waiting_cost": 84.03863090395583,
+            "urgent_cost": 135.33348301189108,
+            "urgent_p95": 1.3533348301189108
+          },
+          {
+            "seed": 403,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 681.2707102946008,
+            "fleet_cost": 390,
+            "waiting_cost": 94.27071029457538,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          },
+          {
+            "seed": 404,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 606.0112206465867,
+            "fleet_cost": 390,
+            "waiting_cost": 87.77710425912055,
+            "urgent_cost": 128.2341163874662,
+            "urgent_p95": 1.282341163874662
+          },
+          {
+            "seed": 405,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 672.5796650091377,
+            "fleet_cost": 390,
+            "waiting_cost": 85.57966500911225,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-4",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003673,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,112.5,6,7\nkey,4,dl,min,180,0,8\nkey,5,qo,max,3,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,132.5,0,0\nkey,9,dl,max,120,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 636.4565,
+        "rejected": [],
+        "pooled": {
+          "cost": 636.4564887841275,
+          "fleet_cost": 360,
+          "waiting_cost": 93.67109302659033,
+          "urgent_cost": 182.78539575753712,
+          "urgent_p95": 1.8278539575753712
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.700395805145,
+            "fleet_cost": 360,
+            "waiting_cost": 90.70039580514798,
+            "urgent_cost": 196.99999999999704,
+            "urgent_p95": 1.9699999999999704
+          },
+          {
+            "seed": 402,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 649.4925187296441,
+            "fleet_cost": 360,
+            "waiting_cost": 92.49251872964135,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.2626287398424,
+            "fleet_cost": 360,
+            "waiting_cost": 97.11824531155881,
+            "urgent_cost": 144.14438342828362,
+            "urgent_p95": 1.4414438342828362
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 614.1494358081713,
+            "fleet_cost": 360,
+            "waiting_cost": 96.98713855340837,
+            "urgent_cost": 157.16229725476296,
+            "urgent_p95": 1.5716229725476296
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.9845115514928,
+            "fleet_cost": 360,
+            "waiting_cost": 90.98451155146736,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-4",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003673,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,112.5,6,7\nkey,4,dl,min,180,0,8\nkey,5,qo,max,3,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,132.5,0,0\nkey,9,dl,max,120,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 636.4565,
+        "rejected": [],
+        "pooled": {
+          "cost": 636.4564887841275,
+          "fleet_cost": 360,
+          "waiting_cost": 93.67109302659033,
+          "urgent_cost": 182.78539575753712,
+          "urgent_p95": 1.8278539575753712
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.700395805145,
+            "fleet_cost": 360,
+            "waiting_cost": 90.70039580514798,
+            "urgent_cost": 196.99999999999704,
+            "urgent_p95": 1.9699999999999704
+          },
+          {
+            "seed": 402,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 649.4925187296441,
+            "fleet_cost": 360,
+            "waiting_cost": 92.49251872964135,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.2626287398424,
+            "fleet_cost": 360,
+            "waiting_cost": 97.11824531155881,
+            "urgent_cost": 144.14438342828362,
+            "urgent_p95": 1.4414438342828362
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 614.1494358081713,
+            "fleet_cost": 360,
+            "waiting_cost": 96.98713855340837,
+            "urgent_cost": 157.16229725476296,
+            "urgent_p95": 1.5716229725476296
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.9845115514928,
+            "fleet_cost": 360,
+            "waiting_cost": 90.98451155146736,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-3",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,149.7,0,8\nkey,5,qo,max,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,max,3,0,0\nkey,8,de,max,95.9,0,0\nkey,9,dl,max,135,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 663.9107,
+        "rejected": [],
+        "pooled": {
+          "cost": 663.9107176353514,
+          "fleet_cost": 360,
+          "waiting_cost": 91.73727356539295,
+          "urgent_cost": 212.17344406995835,
+          "urgent_p95": 2.1217344406995835
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 742.6049959204022,
+            "fleet_cost": 360,
+            "waiting_cost": 89.60499592037301,
+            "urgent_cost": 293.0000000000291,
+            "urgent_p95": 2.930000000000291
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 645.9499636860717,
+            "fleet_cost": 360,
+            "waiting_cost": 88.94996368606897,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 758.84720849347,
+            "fleet_cost": 360,
+            "waiting_cost": 98.79904578985483,
+            "urgent_cost": 300.04816270361516,
+            "urgent_p95": 3.0004816270361516
+          },
+          {
+            "seed": 404,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.5337239959729,
+            "fleet_cost": 360,
+            "waiting_cost": 91.40954105254087,
+            "urgent_cost": 150.12418294343206,
+            "urgent_p95": 1.5012418294343206
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 691.5731996702657,
+            "fleet_cost": 360,
+            "waiting_cost": 89.85293233035958,
+            "urgent_cost": 241.72026733990606,
+            "urgent_p95": 2.4172026733990606
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-3",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,75,6,7\nkey,4,dl,min,135,0,8\nkey,5,qo,max,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,max,3,0,0\nkey,8,de,max,92.5,0,0\nkey,9,dl,max,135,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 663.9107,
+        "rejected": [],
+        "pooled": {
+          "cost": 663.9107176353514,
+          "fleet_cost": 360,
+          "waiting_cost": 91.73727356539295,
+          "urgent_cost": 212.17344406995835,
+          "urgent_p95": 2.1217344406995835
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 742.6049959204022,
+            "fleet_cost": 360,
+            "waiting_cost": 89.60499592037301,
+            "urgent_cost": 293.0000000000291,
+            "urgent_p95": 2.930000000000291
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 645.9499636860717,
+            "fleet_cost": 360,
+            "waiting_cost": 88.94996368606897,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 758.84720849347,
+            "fleet_cost": 360,
+            "waiting_cost": 98.79904578985483,
+            "urgent_cost": 300.04816270361516,
+            "urgent_p95": 3.0004816270361516
+          },
+          {
+            "seed": 404,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.5337239959729,
+            "fleet_cost": 360,
+            "waiting_cost": 91.40954105254087,
+            "urgent_cost": 150.12418294343206,
+            "urgent_p95": 1.5012418294343206
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 691.5731996702657,
+            "fleet_cost": 360,
+            "waiting_cost": 89.85293233035958,
+            "urgent_cost": 241.72026733990606,
+            "urgent_p95": 2.4172026733990606
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-3",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003673,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,112.5,6,7\nkey,4,dl,min,180,0,8\nkey,5,qo,max,3,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,max,4,0,0\nkey,8,de,max,132.5,0,0\nkey,9,dl,max,135,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 633.9764,
+        "rejected": [],
+        "pooled": {
+          "cost": 633.9763685792482,
+          "fleet_cost": 360,
+          "waiting_cost": 93.64680530645863,
+          "urgent_cost": 180.32956327278953,
+          "urgent_p95": 1.8032956327278953
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.700395805145,
+            "fleet_cost": 360,
+            "waiting_cost": 90.70039580514798,
+            "urgent_cost": 196.99999999999704,
+            "urgent_p95": 1.9699999999999704
+          },
+          {
+            "seed": 402,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 649.5774849010179,
+            "fleet_cost": 360,
+            "waiting_cost": 92.57748490101524,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.2626287398424,
+            "fleet_cost": 360,
+            "waiting_cost": 97.11824531155881,
+            "urgent_cost": 144.14438342828362,
+            "urgent_p95": 1.4414438342828362
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 607.3714687686904,
+            "fleet_cost": 360,
+            "waiting_cost": 96.78020803517286,
+            "urgent_cost": 150.59126073351763,
+            "urgent_p95": 1.5059126073351763
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.9845115514928,
+            "fleet_cost": 360,
+            "waiting_cost": 90.98451155146736,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          }
+        ]
+      }
+    },
+    {
+      "id": "c4-3",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0.003673,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,112.5,6,7\nkey,4,dl,min,180,0,8\nkey,5,qo,max,3,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,qo,max,4,0,0\nkey,8,de,max,132.5,0,0\nkey,9,dl,max,135,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 633.9764,
+        "rejected": [],
+        "pooled": {
+          "cost": 633.9763685792482,
+          "fleet_cost": 360,
+          "waiting_cost": 93.64680530645863,
+          "urgent_cost": 180.32956327278953,
+          "urgent_p95": 1.8032956327278953
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.700395805145,
+            "fleet_cost": 360,
+            "waiting_cost": 90.70039580514798,
+            "urgent_cost": 196.99999999999704,
+            "urgent_p95": 1.9699999999999704
+          },
+          {
+            "seed": 402,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 649.5774849010179,
+            "fleet_cost": 360,
+            "waiting_cost": 92.57748490101524,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 601.2626287398424,
+            "fleet_cost": 360,
+            "waiting_cost": 97.11824531155881,
+            "urgent_cost": 144.14438342828362,
+            "urgent_p95": 1.4414438342828362
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 607.3714687686904,
+            "fleet_cost": 360,
+            "waiting_cost": 96.78020803517286,
+            "urgent_cost": 150.59126073351763,
+            "urgent_p95": 1.5059126073351763
+          },
+          {
+            "seed": 405,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 647.9845115514928,
+            "fleet_cost": 360,
+            "waiting_cost": 90.98451155146736,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-8",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0.0008,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,180,0,8\nkey,5,dl,min,95,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,153.2,0,0\nkey,9,dl,min,150,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 644.8109,
+        "rejected": [],
+        "pooled": {
+          "cost": 644.8108848477016,
+          "fleet_cost": 360,
+          "waiting_cost": 87.60535653657979,
+          "urgent_cost": 197.20552831112172,
+          "urgent_p95": 1.9720552831112172
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 641.9295269600018,
+            "fleet_cost": 360,
+            "waiting_cost": 84.92952695997629,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          },
+          {
+            "seed": 402,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 642.8108816969666,
+            "fleet_cost": 360,
+            "waiting_cost": 85.81088169696389,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 744.7076147981309,
+            "fleet_cost": 360,
+            "waiting_cost": 91.7076147981472,
+            "urgent_cost": 292.99999999998363,
+            "urgent_p95": 2.9299999999998363
+          },
+          {
+            "seed": 404,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 663.3135965310594,
+            "fleet_cost": 360,
+            "waiting_cost": 92.07096963778716,
+            "urgent_cost": 211.24262689327225,
+            "urgent_p95": 2.1124262689327225
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 608.1176259471838,
+            "fleet_cost": 360,
+            "waiting_cost": 83.38787032344474,
+            "urgent_cost": 164.72975562373904,
+            "urgent_p95": 1.6472975562373904
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-8",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0.0008,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,87.5,6,7\nkey,4,dl,min,180,0,8\nkey,5,dl,min,92.5,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,140,0,0\nkey,9,dl,min,135,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 644.8109,
+        "rejected": [],
+        "pooled": {
+          "cost": 644.8108848477016,
+          "fleet_cost": 360,
+          "waiting_cost": 87.60535653657979,
+          "urgent_cost": 197.20552831112172,
+          "urgent_p95": 1.9720552831112172
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 641.9295269600018,
+            "fleet_cost": 360,
+            "waiting_cost": 84.92952695997629,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          },
+          {
+            "seed": 402,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 642.8108816969666,
+            "fleet_cost": 360,
+            "waiting_cost": 85.81088169696389,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 744.7076147981309,
+            "fleet_cost": 360,
+            "waiting_cost": 91.7076147981472,
+            "urgent_cost": 292.99999999998363,
+            "urgent_p95": 2.9299999999998363
+          },
+          {
+            "seed": 404,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 663.3135965310594,
+            "fleet_cost": 360,
+            "waiting_cost": 92.07096963778716,
+            "urgent_cost": 211.24262689327225,
+            "urgent_p95": 2.1124262689327225
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 608.1176259471838,
+            "fleet_cost": 360,
+            "waiting_cost": 83.38787032344474,
+            "urgent_cost": 164.72975562373904,
+            "urgent_p95": 1.6472975562373904
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-8",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0.0009,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,87.5,6,7\nkey,4,dl,min,227.5,0,8\nkey,5,dl,min,120,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,140,0,0\nkey,9,dl,min,180,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 833.1078,
+        "rejected": [],
+        "pooled": {
+          "cost": 833.1078417304229,
+          "fleet_cost": 360,
+          "waiting_cost": 59.10784173042437,
+          "urgent_cost": 413.99999999999864,
+          "urgent_p95": 4.139999999999986
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 831.858057395335,
+            "fleet_cost": 360,
+            "waiting_cost": 57.85805739533627,
+            "urgent_cost": 413.99999999999864,
+            "urgent_p95": 4.139999999999986
+          },
+          {
+            "seed": 402,
+            "max_queue": 6,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 732.2539686868527,
+            "fleet_cost": 360,
+            "waiting_cost": 55.497666651406234,
+            "urgent_cost": 316.7563020354464,
+            "urgent_p95": 3.1675630203544642
+          },
+          {
+            "seed": 403,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 857.0850122169277,
+            "fleet_cost": 360,
+            "waiting_cost": 64.29228794439678,
+            "urgent_cost": 432.7927242725309,
+            "urgent_p95": 4.327927242725309
+          },
+          {
+            "seed": 404,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 833.0609724175157,
+            "fleet_cost": 360,
+            "waiting_cost": 59.060972417517036,
+            "urgent_cost": 413.99999999999864,
+            "urgent_p95": 4.139999999999986
+          },
+          {
+            "seed": 405,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 744.9263754568846,
+            "fleet_cost": 360,
+            "waiting_cost": 58.811664897935856,
+            "urgent_cost": 326.1147105589487,
+            "urgent_p95": 3.2611471055894867
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-8",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0.0008,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,87.5,6,7\nkey,4,dl,min,180,0,8\nkey,5,dl,min,92.5,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,140,0,0\nkey,9,dl,min,135,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 644.8109,
+        "rejected": [],
+        "pooled": {
+          "cost": 644.8108848477016,
+          "fleet_cost": 360,
+          "waiting_cost": 87.60535653657979,
+          "urgent_cost": 197.20552831112172,
+          "urgent_p95": 1.9720552831112172
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 641.9295269600018,
+            "fleet_cost": 360,
+            "waiting_cost": 84.92952695997629,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          },
+          {
+            "seed": 402,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 642.8108816969666,
+            "fleet_cost": 360,
+            "waiting_cost": 85.81088169696389,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 744.7076147981309,
+            "fleet_cost": 360,
+            "waiting_cost": 91.7076147981472,
+            "urgent_cost": 292.99999999998363,
+            "urgent_p95": 2.9299999999998363
+          },
+          {
+            "seed": 404,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 663.3135965310594,
+            "fleet_cost": 360,
+            "waiting_cost": 92.07096963778716,
+            "urgent_cost": 211.24262689327225,
+            "urgent_p95": 2.1124262689327225
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 608.1176259471838,
+            "fleet_cost": 360,
+            "waiting_cost": 83.38787032344474,
+            "urgent_cost": 164.72975562373904,
+            "urgent_p95": 1.6472975562373904
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-3",
+      "arm": "transfer",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,90,5,6\nkey,4,dl,min,155,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,150,0,0\nkey,8,dl,max,20,0,0\nkey,9,dl,min,185,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 649.611,
+        "rejected": [],
+        "pooled": {
+          "cost": 649.6110405804302,
+          "fleet_cost": 360,
+          "waiting_cost": 92.61104058040475,
+          "urgent_cost": 197.00000000002547,
+          "urgent_p95": 1.9700000000002547
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 636.1162836024223,
+            "fleet_cost": 360,
+            "waiting_cost": 89.34458187264585,
+            "urgent_cost": 186.7717017297764,
+            "urgent_p95": 1.867717017297764
+          },
+          {
+            "seed": 402,
+            "max_queue": 9,
+            "end_queue": 3,
+            "rejection": null,
+            "cost": 647.6415945221585,
+            "fleet_cost": 360,
+            "waiting_cost": 90.64159452215573,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 652.7126754297726,
+            "fleet_cost": 360,
+            "waiting_cost": 95.71267542976996,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 404,
+            "max_queue": 5,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 654.5156076984911,
+            "fleet_cost": 360,
+            "waiting_cost": 97.51560769846566,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          },
+          {
+            "seed": 405,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 646.0474178197453,
+            "fleet_cost": 360,
+            "waiting_cost": 89.77139814558973,
+            "urgent_cost": 196.27601967415558,
+            "urgent_p95": 1.9627601967415558
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-3",
+      "arm": "raw_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,87.5,5,6\nkey,4,dl,min,180,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,140,0,0\nkey,8,dl,max,20,0,0\nkey,9,dl,min,180,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 644.814,
+        "rejected": [],
+        "pooled": {
+          "cost": 644.8140304188303,
+          "fleet_cost": 360,
+          "waiting_cost": 87.6085021077086,
+          "urgent_cost": 197.20552831112172,
+          "urgent_p95": 1.9720552831112172
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 641.9295269600018,
+            "fleet_cost": 360,
+            "waiting_cost": 84.92952695997629,
+            "urgent_cost": 197.00000000002547,
+            "urgent_p95": 1.9700000000002547
+          },
+          {
+            "seed": 402,
+            "max_queue": 7,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 642.8260773914667,
+            "fleet_cost": 360,
+            "waiting_cost": 85.82607739146398,
+            "urgent_cost": 197.00000000000273,
+            "urgent_p95": 1.9700000000000273
+          },
+          {
+            "seed": 403,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 744.7076147981309,
+            "fleet_cost": 360,
+            "waiting_cost": 91.7076147981472,
+            "urgent_cost": 292.99999999998363,
+            "urgent_p95": 2.9299999999998363
+          },
+          {
+            "seed": 404,
+            "max_queue": 4,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 663.3135965310594,
+            "fleet_cost": 360,
+            "waiting_cost": 92.07096963778716,
+            "urgent_cost": 211.24262689327225,
+            "urgent_p95": 2.1124262689327225
+          },
+          {
+            "seed": 405,
+            "max_queue": 1,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 608.1176259471838,
+            "fleet_cost": 360,
+            "waiting_cost": 83.38787032344474,
+            "urgent_cost": 164.72975562373904,
+            "urgent_p95": 1.6472975562373904
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-3",
+      "arm": "scaled_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,87.5,5,6\nkey,4,dl,min,207.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,140,0,0\nkey,8,dl,max,25,0,0\nkey,9,dl,min,227.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 726.0529,
+        "rejected": [],
+        "pooled": {
+          "cost": 726.0528820932445,
+          "fleet_cost": 360,
+          "waiting_cost": 73.05288209321547,
+          "urgent_cost": 293.0000000000291,
+          "urgent_p95": 2.930000000000291
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 740.0834933382541,
+            "fleet_cost": 360,
+            "waiting_cost": 70.27718755646879,
+            "urgent_cost": 309.80630578178534,
+            "urgent_p95": 3.0980630578178534
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 3,
+            "rejection": null,
+            "cost": 643.3134921783626,
+            "fleet_cost": 360,
+            "waiting_cost": 71.7834736564642,
+            "urgent_cost": 211.53001852189846,
+            "urgent_p95": 2.1153001852189846
+          },
+          {
+            "seed": 403,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 753.7519656997279,
+            "fleet_cost": 360,
+            "waiting_cost": 78.32505799538701,
+            "urgent_cost": 315.4269077043409,
+            "urgent_p95": 3.154269077043409
+          },
+          {
+            "seed": 404,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 735.0056726986452,
+            "fleet_cost": 360,
+            "waiting_cost": 75.20211921141373,
+            "urgent_cost": 299.8035534872315,
+            "urgent_p95": 2.998035534872315
+          },
+          {
+            "seed": 405,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 722.5638036864102,
+            "fleet_cost": 360,
+            "waiting_cost": 69.56380368638106,
+            "urgent_cost": 293.0000000000291,
+            "urgent_p95": 2.930000000000291
+          }
+        ]
+      }
+    },
+    {
+      "id": "c5-3",
+      "arm": "best_start",
+      "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,87.5,5,6\nkey,4,dl,min,207.5,0,7\nkey,5,urg,max,0.5,8,0\nkey,6,urg,min,0.5,9,0\nkey,7,de,max,140,0,0\nkey,8,dl,max,25,0,0\nkey,9,dl,min,227.5,0,0\n",
+      "evaluation": {
+        "case": 2,
+        "fleet": 24,
+        "first_seed": 401,
+        "seeds": 5,
+        "pooled_cost": 726.0529,
+        "rejected": [],
+        "pooled": {
+          "cost": 726.0528820932445,
+          "fleet_cost": 360,
+          "waiting_cost": 73.05288209321547,
+          "urgent_cost": 293.0000000000291,
+          "urgent_p95": 2.930000000000291
+        },
+        "per_seed": [
+          {
+            "seed": 401,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 740.0834933382541,
+            "fleet_cost": 360,
+            "waiting_cost": 70.27718755646879,
+            "urgent_cost": 309.80630578178534,
+            "urgent_p95": 3.0980630578178534
+          },
+          {
+            "seed": 402,
+            "max_queue": 8,
+            "end_queue": 3,
+            "rejection": null,
+            "cost": 643.3134921783626,
+            "fleet_cost": 360,
+            "waiting_cost": 71.7834736564642,
+            "urgent_cost": 211.53001852189846,
+            "urgent_p95": 2.1153001852189846
+          },
+          {
+            "seed": 403,
+            "max_queue": 3,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 753.7519656997279,
+            "fleet_cost": 360,
+            "waiting_cost": 78.32505799538701,
+            "urgent_cost": 315.4269077043409,
+            "urgent_p95": 3.154269077043409
+          },
+          {
+            "seed": 404,
+            "max_queue": 2,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 735.0056726986452,
+            "fleet_cost": 360,
+            "waiting_cost": 75.20211921141373,
+            "urgent_cost": 299.8035534872315,
+            "urgent_p95": 2.998035534872315
+          },
+          {
+            "seed": 405,
+            "max_queue": 0,
+            "end_queue": 0,
+            "rejection": null,
+            "cost": 722.5638036864102,
+            "fleet_cost": 360,
+            "waiting_cost": 69.56380368638106,
+            "urgent_cost": 293.0000000000291,
+            "urgent_p95": 2.930000000000291
+          }
+        ]
+      }
+    }
+  ]
+}

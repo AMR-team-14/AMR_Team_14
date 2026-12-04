@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AMR 14팀 실험 보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<style>
+
+:root {
+  color-scheme: light; --bg:#f3f6fa; --paper:#fff; --ink:#14243a; --soft:#445972;
+  --line:#ccd7e4; --rule:#e3eaf1; --accent:#155d65; --accent-bg:#e0f1ef; --mark:#984819;
+  --sans:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111c2a;--paper:#1b293b;--ink:#eef4fd;
+  --soft:#bbcadd;--line:#41546b;--rule:#33445a;--accent:#8bddd2;--accent-bg:#263f46;--mark:#ffbd91}}
+.kmj-insight{color:#a61b28;font-weight:700}
+@media(prefers-color-scheme:dark){.kmj-insight{color:#ff969c}}
+*{box-sizing:border-box} html{scroll-padding-top:1.25rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.0625rem/1.72 var(--sans);overflow-wrap:anywhere;word-break:keep-all}
+.wrap{width:min(100% - 2rem,1264px);margin:0 auto;display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:0 2rem}
+a{color:var(--accent);text-decoration-thickness:.08em;text-underline-offset:.2em}
+:where(a,summary,[tabindex]):focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;top:0;left:1rem;z-index:4;transform:translateY(-115%);padding:.5rem 1rem;background:var(--paper)}
+.skip:focus{transform:translateY(.25rem)}
+header.top{grid-column:1/-1;margin-top:1.25rem;padding:clamp(1.3rem,4vw,3rem);border-radius:1rem;background:#112b44;color:#f3f8ff}
+.kicker{margin:0;color:#a8e5dc;font-size:.875rem;font-weight:700}
+header h1{font-size:clamp(1.75rem,4vw,3.25rem);line-height:1.19;letter-spacing:-.035em;margin:.35rem 0 .85rem;text-wrap:balance}
+header .lead{max-width:44rem;margin:0;color:#e0e9f4}
+.read-path{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.read-path a{background:#e3f6f2;color:#164c53;padding:.45rem .75rem;border-radius:.45rem;font-size:.875rem;font-weight:700;text-decoration:none}
+.read-path a:hover{text-decoration:underline}.read-path a:focus-visible{outline-color:#b1f3e9}
+nav.toc{position:sticky;top:1rem;align-self:start;max-height:calc(100vh - 2rem);overflow:auto;margin-top:1.25rem;padding:.55rem}
+summary{cursor:pointer;font-weight:700;color:var(--ink);padding:.35rem .15rem}
+nav.toc summary{display:none}
+nav.toc a{display:block;color:var(--soft);text-decoration:none;font-size:.9rem;line-height:1.4;padding:.38rem .55rem;border-left:2px solid transparent}
+nav.toc a.sub{padding-left:1rem;font-size:.875rem}
+nav.toc a.child{padding-left:1.6rem}
+.toc-toggle{display:flex;align-items:center;gap:.38rem;background:var(--paper);border:1px solid var(--line);border-radius:.45rem;color:var(--ink);font:600 .86rem var(--sans);cursor:pointer;padding:.34rem .55rem;margin:.12rem 0 .48rem auto}
+.toc-toggle[hidden]{display:none}
+.toc-toggle:hover{border-color:var(--accent);color:var(--accent)}
+.toc-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.toc-toggle>span:first-child{font:700 1.25rem/1 var(--sans)}
+@media(min-width:851px){
+ .wrap.toc-collapsed{grid-template-columns:5.1rem minmax(0,1fr);column-gap:.75rem}
+ .toc-collapsed nav.toc{overflow:visible;padding:.35rem 0}
+ .toc-collapsed .toc-toggle{margin-inline:0;padding-inline:.37rem;white-space:nowrap}
+}
+@media(max-width:850px){.toc-toggle{display:none}}
+nav.toc a:hover,nav.toc a[aria-current="location"]{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+nav.toc a[aria-current="location"]{font-weight:700}
+table.case-pairs tbody+tbody{border-top:2px solid var(--soft)}
+.case-pairs tbody tr:last-child>*{border-bottom:0}
+.graph-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+.graph-pair figure{margin:0;padding:.75rem;background:var(--bg);border:1px solid var(--line);border-radius:.45rem}
+.graph-pair svg{display:block;width:100%;max-height:10rem}
+.graph-pair figcaption{margin:0 0 .4rem}
+.case3-figure{--cycle-red:#ae2632}
+@media(prefers-color-scheme:dark){.case3-figure{--cycle-red:#ff858c}}
+.case3-map .map-edge{stroke:var(--soft);stroke-width:1.25;opacity:.68}
+.case3-map .cycle-edge{stroke:var(--cycle-red);stroke-width:2.5;stroke-linecap:round}
+.case3-map marker path,.case3-map .cycle-node{fill:var(--cycle-red)}
+.case3-map .map-node{fill:var(--soft)}
+.case3-map .map-ring{fill:none;stroke:var(--cycle-red);stroke-width:1.2}
+.case3-map text{fill:var(--cycle-red);font:700 11px var(--mono);text-anchor:middle}
+.skeleton-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:.7rem}
+.skeleton-grid figure{background:var(--bg);border:1px solid var(--line);border-radius:.45rem;padding:.55rem .65rem;margin:0}
+.skeleton-grid figcaption{margin:0 0 .25rem}
+.skeleton-grid svg{display:block;width:100%;max-height:8.6rem}
+.skeleton-grid rect{fill:var(--paper);stroke:var(--accent);stroke-width:.9}
+.skeleton-grid path{fill:none;stroke:var(--soft);stroke-width:1}
+.skeleton-grid text{font:600 11px var(--mono);text-anchor:middle;fill:var(--ink)}
+.skeleton-grid path+text,.skeleton-grid .tree-end{font:500 10px var(--sans);fill:var(--soft)}
+.map-card ul,.cell-list{margin:0;padding-inline-start:1.15em}
+.formula{font:600 1.05rem var(--mono);line-height:1.7}
+.workflow-outer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.55rem;margin-bottom:.6rem}
+.workflow-outer div,.workflow-inner{border:1px solid var(--line);background:var(--bg);border-radius:.45rem;padding:.65rem .8rem}
+.workflow-inner{margin:.7rem 0}.workflow-outer b{display:block}
+@media(min-width:1100px){.workflow-outer{gap:.85rem}.workflow-outer div{position:relative}.workflow-outer div:not(:last-child)::after{content:"→";position:absolute;left:calc(100% + .06rem);top:50%;transform:translateY(-50%);color:var(--accent);font-weight:700}}
+main{min-width:0;padding-bottom:2rem}
+main h2{margin:2.9rem 0 .85rem;padding-top:1.05rem;border-top:1px solid var(--line);font-size:clamp(1.55rem,3vw,1.95rem);letter-spacing:-.025em;line-height:1.27}
+main>h2:first-child{margin-top:.95rem;border-top:0}
+main h3{font-size:1.24rem;line-height:1.42;margin:1.9rem 0 .55rem;letter-spacing:-.02em}
+main p,main li{max-width:48rem} main p{margin:.6rem 0 1rem}
+main ul,main ol{padding-left:1.25em}main li{margin:.36rem 0}
+code{font:.87em/1.5 var(--mono);background:var(--accent-bg);padding:.08em .32em;border-radius:.24rem;overflow-wrap:anywhere}
+pre.code{padding:.8rem 1rem;background:var(--paper);border:1px solid var(--line);border-radius:.55rem;white-space:pre-wrap}
+pre.code code{background:none;padding:0}
+.tablewrap{overflow:auto;margin:.8rem 0 1.3rem;border:1px solid var(--line);border-radius:.65rem;background:var(--paper)}
+table{border-collapse:collapse;width:100%;font-size:.93rem;line-height:1.5;font-variant-numeric:tabular-nums}
+caption{text-align:left;padding:.65rem .8rem;color:var(--soft);font-weight:700}
+th,td{padding:.56rem .72rem;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--ink);background:var(--bg)}
+tbody th[scope=row]{background:var(--paper);white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+td.num,th.num{text-align:right;white-space:nowrap}
+table.compare{min-width:34rem}
+.table-note{color:var(--soft);font-size:.9rem}
+.diagram,.atlas,.qa{margin:1rem 0 1.45rem;padding:clamp(.85rem,2.5vw,1.25rem);background:var(--paper);border:1px solid var(--line);border-radius:.72rem}
+.diagram figcaption{font-weight:700;margin:0 0 .8rem}
+.diagram .note{font-size:.91rem;color:var(--soft);margin:.65rem 0 0}
+.timeline,.stages{display:grid;gap:.55rem;margin:0;list-style:none;padding:0!important}
+.timeline li,.stages li{margin:0;max-width:none;padding:.65rem .75rem;border:1px solid var(--line);border-radius:.48rem;background:var(--bg)}
+.timeline li{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.2rem .8rem}
+.timeline time{color:var(--accent);font-weight:700;font-size:.9rem}
+.stages{grid-template-columns:repeat(3,minmax(0,1fr));counter-reset:stage}
+.stages li{counter-increment:stage;position:relative;padding-left:2.55rem}
+.stages li::before{content:counter(stage);position:absolute;left:.72rem;top:.72rem;width:1.42rem;height:1.42rem;display:grid;place-items:center;background:var(--accent-bg);color:var(--accent);border-radius:50%;font:bold .75rem var(--mono)}
+.stages b,.timeline b,.stages span,.timeline span{display:block}
+.stages span,.timeline span{font-size:.92rem;color:var(--soft);line-height:1.5}
+.loop-return{display:flex;align-items:center;gap:.55rem;margin-top:.6rem;padding:.45rem .7rem;border-radius:.4rem;background:var(--accent-bg);color:var(--accent);font-size:.9rem;font-weight:700}
+.loop-return strong{font-size:1.45rem;line-height:1}.atlas{padding:0;border:0;background:transparent}
+.map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.55rem}
+.map-card{margin:0;min-width:0;background:var(--paper);border:1px solid var(--line);padding:.7rem;border-radius:.55rem}
+.map-card svg{width:100%;height:5.9rem;display:block;color:var(--soft);margin:.2rem 0}
+.map-card figcaption{font-size:.9rem;color:var(--soft);line-height:1.45}
+.map-card figcaption strong{display:block;color:var(--ink);margin-bottom:.15rem}
+.cost-chart{list-style:none;padding:0!important;margin:0}.cost-row{display:grid;grid-template-columns:4rem minmax(5rem,1fr) 4.6rem;align-items:center;gap:.6rem}
+.cost-bar{display:flex;height:.86rem;border-radius:.2rem;overflow:hidden}.cost-bar span{width:var(--pct)}
+.cost-fleet{background:#467ea9}.cost-mean{background:#a97728}.cost-urgent{background:#217970}
+.cost-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;font-size:.9rem;margin-top:.7rem}
+.cost-legend i{display:inline-block;width:.7rem;height:.7rem;margin-right:.3rem;border-radius:.12rem}
+.qa details+details{border-top:1px solid var(--rule);padding-top:.3rem}.qa p{margin:.2rem 0 .7rem}
+.callout{padding:.7rem .9rem;border-left:4px solid var(--accent);background:var(--accent-bg);border-radius:0 .35rem .35rem 0}
+footer{grid-column:1/-1;border-top:1px solid var(--line);padding:1rem 0 2rem;color:var(--soft);font-size:.9rem}
+@media(max-width:850px){
+ .wrap{grid-template-columns:minmax(0,1fr);width:min(100% - 1.5rem,740px);gap:0}
+ nav.toc{position:static;margin-top:.65rem;padding:.25rem .8rem;max-height:none;background:var(--paper);border:1px solid var(--line);border-radius:.55rem}
+ nav.toc summary{display:list-item} nav.toc .sub{display:none}
+ main h2{margin-top:2rem}
+}
+@media(max-width:630px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.timeline li{grid-template-columns:1fr}}
+@media(max-width:410px){.stages{grid-template-columns:minmax(0,1fr)}.cost-row{grid-template-columns:3.65rem minmax(0,1fr) 4.2rem;gap:.35rem}}
+@media print{nav.toc,.read-path,.skip{display:none}.wrap{width:100%;display:block}body,header.top{background:#fff;color:#111}header .lead,.kicker{color:#333}.diagram,.map-card,.tablewrap{break-inside:avoid}}
+nav.toc a.sub{display:none}
+@media(min-width:1100px){nav.toc a.sub{display:block}}
+.source-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.18rem 1.4rem}
+
+.tree-root{width:fit-content;margin:0 auto;padding:.45rem .8rem;background:var(--accent-bg);border:1px solid var(--line);border-radius:.45rem;text-align:center;font-weight:700;position:relative}
+.tree-root::after{content:"";position:absolute;top:100%;left:50%;height:.7rem;border-left:1px solid var(--accent)}
+.tree-fork{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;padding-top:1.4rem;text-align:center}
+.tree-fork::before{content:"";position:absolute;top:.7rem;left:25%;right:25%;border-top:1px solid var(--accent)}
+.tree-fork>div{position:relative}.tree-fork>div::before{content:"";position:absolute;left:50%;top:-.7rem;height:.7rem;border-left:1px solid var(--accent)}
+.tree-fork b{display:block;margin:.25rem 0;color:var(--accent);font-size:.87rem}
+.tree-fork section{padding:.65rem;border:1px solid var(--line);border-radius:.45rem;background:var(--bg);font-size:.94rem}
+.flow-art{display:block;width:100%;height:auto;max-width:40rem;margin:.4rem auto;font:16px var(--sans)}
+.flow-art text{fill:var(--ink);text-anchor:middle;font-weight:700}.flow-art .svg-sub{fill:var(--soft);font-size:14px;font-weight:500}
+.flow-art .svg-box{fill:var(--bg);stroke:var(--line);stroke-width:1.5}.flow-art .svg-highlight{fill:var(--accent-bg);stroke:var(--accent);stroke-width:1.5}
+.flow-art .svg-wire{fill:none;stroke:var(--accent);stroke-width:2.5}.flow-art .svg-arrow{fill:var(--accent)}
+.stages.pipeline{grid-template-columns:minmax(0,1fr);gap:1.75rem;max-width:42rem;margin-inline:auto}
+.pipeline li:not(:last-child)::after{content:"";position:absolute;inline-size:.52rem;block-size:.52rem;border:solid var(--accent);border-width:0 2px 2px 0;rotate:45deg;inset-inline-start:calc(50% - .26rem);inset-block-end:-1.08rem}
+.cycle-art{max-width:36rem}.cycle-art text{font-size:20px}.cycle-art .cycle-center{font-size:17px;fill:var(--soft)}
+.cycle-run{fill:#087664}.cycle-code{fill:#2563a7}.cycle-ai{fill:#6952a8}.cycle-next{fill:#bf592a}
+@media(max-width:460px){.cycle-art text{font-size:24px}.cycle-art .cycle-center{font-size:22px}}
+@media(max-width:460px){.tree-fork{gap:.35rem}.tree-fork section{padding:.35rem;font-size:.86rem}.flow-art{min-height:9rem}}
+th[scope="colgroup"]{text-align:center}
+.seed-compare{min-width:52rem!important}
+.transfer-matrix .heat-baseline{background:#17634f;color:#fff}
+.transfer-matrix .heat-value{background:color-mix(in srgb, #70bd99 var(--heat), var(--paper))}
+@media(prefers-color-scheme:dark){.transfer-matrix .heat-baseline{background:#297255}.transfer-matrix .heat-value{background:color-mix(in srgb, #347758 var(--heat), var(--paper))}}
+#fixed-tree-threshold-test,#fixed-tree-threshold-test+details{margin-block:.8rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#report-content">본문으로 이동</a>
+<div class="wrap">
+<header class="top">
+  <div class="kicker">IE325 물류관리 · AMR 14팀 · 11/19 ~ 11/29</div>
+  <h1>AMR 14팀 실험 종합 보고서</h1>
+  <p class="lead">배차 규칙과 통로를 함께 바꿔 비용을 줄이고, dashboard와 robust 답안을 같은 조건에서 비교했다.</p>
+<div class="read-path" aria-label="빠른 이동"><a href="#s-요약">결과 요약</a><a href="#s-답의-구조와-작동-원리">배차 원리</a><a href="#s-발표-구성-제안">발표 준비</a></div>
+</header>
+<nav class="toc" aria-label="목차"><button type="button" class="toc-toggle" aria-controls="report-toc" aria-expanded="true" hidden><span aria-hidden="true">‹</span><span class="toc-toggle-label">목차 접기</span></button><details id="report-toc" open><summary>전체 목차</summary>
+<a href="#s-요약">0. 요약</a>
+<a href="#s-문제">1. 문제</a>
+<a class="sub" href="#s-정하는-것과-재는-것">1.1 결정 변수와 제약</a>
+<a class="sub" href="#s-비용-정의">1.2 비용 함수</a>
+<a class="sub" href="#s-채점-규칙-11-23-수업-녹음">1.3 채점·시뮬레이션 규칙</a>
+<a class="sub" href="#s-다섯-지도">Case별 특징</a>
+<a href="#s-실험-체계">2. 실험 방법</a>
+<a class="sub" href="#s-전체-구조">2.1 전체 구조와 평가기 대조</a>
+<a class="sub" href="#s-case-2-5-공통-탐색">2.2 초기 공통 탐색 · C2~C5</a>
+<a class="sub child" href="#s-기준선에서-최종까지">공통 탐색 결과</a>
+<a class="sub" href="#s-배차-진단">2.3 배차 로그에서 후속 가설 만들기</a>
+<a class="sub" href="#s-자동-실험-순환">2.4 자동 실험과 ILS</a>
+<a href="#s-무엇이-점수를-움직였나">3. 실험 A · 공개 리더보드 탐색 (11~15)</a>
+<a class="sub" href="#s-레버의-크기">3.1 공개 점수를 바꾼 요인</a>
+<a class="sub" href="#s-효과가-없었던-것">3.2 추가 검증이 필요한 공개 탐색</a>
+<a href="#s-시드-강건성">4. 실험 B · 시드 강건성 (1~500)</a>
+<a class="sub" href="#s-500시드-비교">4.1 공개 답안과 500시드 답안 비교</a>
+<a class="sub" href="#s-강건한-답은-새-시드에서도-버텼다">4.2 두 500시드 묶음의 순위 비교</a>
+<a href="#s-범용성-검증">5. 실험 C·D · Case 간 트리 범용성</a>
+<a class="sub" href="#s-나무는-옮겨지지-않았다-실험-c">5.1 실험 C · 트리 그대로 이식</a>
+<a class="sub" href="#s-스케일링-초기값">5.2 실험 D · 트리 구조 고정 후 튜닝</a>
+<a class="sub" href="#d-scaling">5.3 실험 D 후속 · 변수별 스케일링</a>
+<a href="#s-답의-구조와-작동-원리">6. 배차 인사이트</a>
+<a class="sub" href="#s-나무는-어떻게-차를-고르나">6.1 배차 트리 읽는 법</a>
+<a class="sub" href="#s-두-상황을-가르는-루트">6.2 즉시 배차와 대기 후 배차</a>
+<a class="sub" href="#s-먼-빈-차를-일부러-보내는-이유">6.3 회송 가지가 빈 차를 움직이는 방식</a>
+<a class="sub" href="#s-긴급-꼬리를-줄이는-다른-장치">6.4 긴급 꼬리를 줄이는 다른 장치</a>
+<a class="sub" href="#s-지도-쪽-병목">6.5 Case별 통로 병목</a>
+<a class="sub" href="#s-대수">6.6 대수</a>
+<a href="#s-결과">7. 결과표</a>
+<a class="sub" href="#s-케이스별-두-벌의-답">7.1 공개 상위안과 강건 상위안</a>
+<a class="sub" href="#s-비용이-어디서-나오나-11-23-공통-절차-답-기준">7.2 C2의 낮은 긴급 대기비</a>
+<a href="#s-실험-기록">8. 실험 기록과 남은 질문</a>
+<a class="sub" href="#s-트리-실험-기록">8.1 실험 기록을 누적하는 방법</a>
+<a class="sub" href="#s-틀렸던-판단과-교훈">8.2 실패한 설계와 다시 확인할 교훈</a>
+<a class="sub" href="#s-한계와-남은-질문">8.3 적용 범위와 남은 질문</a>
+<a href="#s-발표-구성-제안">9. 발표 구성 제안</a>
+<a href="#s-부록-a-자료-지도">부록 A. 자료 지도</a>
+<a href="#s-부록-b-용어">부록 B. 용어</a>
+</details></nav>
+<main id="report-content">
+
+<h2 id="s-요약">0. 요약</h2><div class="tablewrap" tabindex="0" role="region" aria-label="공개·강건성 비용과 기준선 대비 변화"><table class="compare"><caption>공개·강건성 비용과 기준선 대비 변화</caption><thead><tr><th scope="col">Case</th><th scope="col">기준선<br>11–15</th><th scope="col">기준선<br>1–500</th><th scope="col">14팀 dashboard<br>11–15</th><th scope="col">13팀 dashboard<br>11–15</th><th scope="col">14팀 robust<br>1–500</th></tr></thead><tbody><tr><th scope="row">C1</th><td class="num">1,248.42</td><td class="num">1,252.50</td><td class="num"><strong>1,170.20</strong><br><span class="table-note">-6.3%</span></td><td class="num">1,178.00<br><span class="table-note">-5.6%</span></td><td class="num"><strong>1,180.56</strong><br><span class="table-note">-5.7%</span></td></tr><tr><th scope="row">C2</th><td class="num">1,251.90</td><td class="num">1,283.77</td><td class="num"><strong>613.16</strong><br><span class="table-note">-51.0%</span></td><td class="num">615.20<br><span class="table-note">-50.9%</span></td><td class="num"><strong>603.48</strong><br><span class="table-note">-53.0%</span></td></tr><tr><th scope="row">C3</th><td class="num">1,453.01</td><td class="num">1,461.73</td><td class="num"><strong>962.28</strong><br><span class="table-note">-33.8%</span></td><td class="num">972.69<br><span class="table-note">-33.1%</span></td><td class="num"><strong>974.54</strong><br><span class="table-note">-33.3%</span></td></tr><tr><th scope="row">C4</th><td class="num">1,513.20</td><td class="num">1,499.71</td><td class="num"><strong>788.95</strong><br><span class="table-note">-47.9%</span></td><td class="num">791.93<br><span class="table-note">-47.7%</span></td><td class="num"><strong>790.42</strong><br><span class="table-note">-47.3%</span></td></tr><tr><th scope="row">C5</th><td class="num">957.15</td><td class="num">958.25</td><td class="num"><strong>770.82</strong><br><span class="table-note">-19.5%</span></td><td class="num">771.25<br><span class="table-note">-19.4%</span></td><td class="num"><strong>774.78</strong><br><span class="table-note">-19.1%</span></td></tr></tbody></table></div><p class="table-note">음수는 비용 절감률이다. 공개 최저 기준 답안을 고정해 1–500시드에서도 다시 채점했다. 굵은 값은 공개 비교의 최저 비용과 팀 robust 최저 비용이다. C1 공개 칸은 참고값이다. 12/02 확인한 팀 저장소 기록이며, 13팀 수치는 기존 보고서에 보관된 비교값이다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/README.md">팀 최고 기록</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/team/leaderboard.json">dashboard 기록</a></p>
+
+<h2 id="s-문제">1. 문제</h2>
+<h3 id="s-정하는-것과-재는-것">1.1 결정 변수와 제약</h3>
+<ul>
+<li><strong>통로 방향</strong><ul><li>일방통행 방향을 정한다. 모든 지점 쌍이 서로 도달할 수 있어야 한다.</li><li>C1 방향은 고정. C5 평행 차선 한 쌍은 함께 뒤집는다.</li></ul></li>
+<li><strong>차량 대수</strong><ul><li>정수 1~30대. C4는 1~25대.</li></ul></li>
+<li><strong>배차 트리</strong><ul><li>1~9노드. 루트를 포함해 최대 5층.</li><li>한 경로에서 같은 변수를 두 번 쓸 수 없다.</li><li>노드마다 변수, 임계값, 먼저 볼 그룹(min/max), 자식 분기를 정한다.</li></ul></li>
+</ul>
+<figure class="diagram case3-figure" id="case3-connectivity"><figcaption>Case 3 실제 통로망에서 보는 강연결</figcaption><div class="graph-pair"><figure><figcaption>강연결</figcaption><svg class="case3-map" viewBox="0 0 362 129" role="img" aria-labelledby="map-title-strong"><title id="map-title-strong">강연결. 어느 지점에서 출발해도 나머지 27개 지점에 도달한다.</title><defs><marker id="case3-arrow-strong" markerWidth="7" markerHeight="7" refX="6.1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z"/></marker></defs><line class="map-edge" x1="19" y1="105" x2="39" y2="105"/><line class="map-edge" x1="59" y1="105" x2="79" y2="105"/><line class="map-edge" x1="119" y1="105" x2="99" y2="105"/><line class="map-edge" x1="159" y1="105" x2="139" y2="105"/><line class="map-edge" x1="219" y1="105" x2="179" y2="105"/><line class="map-edge" x1="219" y1="105" x2="239" y2="105"/><line class="map-edge" x1="259" y1="105" x2="279" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="339" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="322.6" y2="105" marker-end="url(#case3-arrow-strong)"/><line class="map-edge" x1="39" y1="25" x2="19" y2="25"/><line class="map-edge" x1="79" y1="25" x2="59" y2="25"/><line class="map-edge" x1="99" y1="25" x2="119" y2="25"/><line class="map-edge" x1="139" y1="25" x2="179" y2="25"/><line class="map-edge" x1="179" y1="25" x2="219" y2="25"/><line class="map-edge" x1="259" y1="25" x2="219" y2="25"/><line class="map-edge" x1="299" y1="25" x2="259" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="299" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="307.2" y2="25" marker-end="url(#case3-arrow-strong)"/><line class="map-edge" x1="19" y1="25" x2="19" y2="105"/><line class="cycle-edge" x1="339" y1="105" x2="339" y2="25"/><line class="cycle-edge" x1="339" y1="105" x2="339" y2="57.8" marker-end="url(#case3-arrow-strong)"/><line class="map-edge" x1="99" y1="105" x2="99" y2="25"/><line class="map-edge" x1="219" y1="25" x2="219" y2="105"/><line class="cycle-edge" x1="299" y1="25" x2="299" y2="105"/><line class="cycle-edge" x1="299" y1="25" x2="299" y2="72.2" marker-end="url(#case3-arrow-strong)"/><line class="map-edge" x1="39" y1="105" x2="59" y2="105"/><line class="map-edge" x1="99" y1="25" x2="79" y2="25"/><line class="map-edge" x1="139" y1="105" x2="119" y2="105"/><line class="map-edge" x1="279" y1="105" x2="299" y2="105"/><line class="map-edge" x1="59" y1="25" x2="39" y2="25"/><line class="map-edge" x1="119" y1="25" x2="139" y2="25"/><line class="map-edge" x1="179" y1="105" x2="159" y2="105"/><line class="map-edge" x1="79" y1="105" x2="99" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="319" y2="25"/><line class="cycle-edge" x1="339" y1="25" x2="327.2" y2="25" marker-end="url(#case3-arrow-strong)"/><line class="map-edge" x1="239" y1="105" x2="259" y2="105"/><circle class="map-node" cx="19" cy="105" r="2.05"/><circle class="map-node" cx="59" cy="105" r="2.05"/><circle class="map-node" cx="99" cy="105" r="2.05"/><circle class="map-node" cx="139" cy="105" r="2.05"/><circle class="map-node" cx="179" cy="105" r="2.05"/><circle class="map-node" cx="219" cy="105" r="2.05"/><circle class="map-node" cx="259" cy="105" r="2.05"/><circle class="cycle-node" cx="299" cy="105" r="3.3"/><text x="299" y="96">B7</text><circle class="cycle-node" cx="339" cy="105" r="3.3"/><text x="339" y="122">B8</text><circle class="map-node" cx="19" cy="25" r="2.05"/><circle class="map-node" cx="59" cy="25" r="2.05"/><circle class="map-node" cx="99" cy="25" r="2.05"/><circle class="map-node" cx="139" cy="25" r="2.05"/><circle class="map-node" cx="179" cy="25" r="2.05"/><circle class="map-node" cx="219" cy="25" r="2.05"/><circle class="map-node" cx="259" cy="25" r="2.05"/><circle class="cycle-node" cx="299" cy="25" r="3.3"/><text x="296" y="14">T7</text><circle class="cycle-node" cx="339" cy="25" r="3.3"/><text x="339" y="14">T8</text><circle class="map-node" cx="39" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="105" r="2.05"/><circle class="map-node" cx="279" cy="105" r="2.05"/><circle class="map-node" cx="39" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="25" r="2.05"/><circle class="map-node" cx="159" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="105" r="2.05"/><circle class="cycle-node" cx="319" cy="25" r="3.3"/><text x="319" y="14">S9</text><circle class="map-node" cx="239" cy="105" r="2.05"/></svg><div class="table-note">어느 지점에서 출발해도 나머지 27개 지점에 도달한다.</div></figure><figure><figcaption>강연결 아님</figcaption><svg class="case3-map" viewBox="0 0 362 129" role="img" aria-labelledby="map-title-broken"><title id="map-title-broken">강연결 아님. B8→T8만 뒤집었다. B8에 들어올 수 있지만 B8에서 나갈 통로가 없다.</title><defs><marker id="case3-arrow-broken" markerWidth="7" markerHeight="7" refX="6.1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z"/></marker></defs><line class="map-edge" x1="19" y1="105" x2="39" y2="105"/><line class="map-edge" x1="59" y1="105" x2="79" y2="105"/><line class="map-edge" x1="119" y1="105" x2="99" y2="105"/><line class="map-edge" x1="159" y1="105" x2="139" y2="105"/><line class="map-edge" x1="219" y1="105" x2="179" y2="105"/><line class="map-edge" x1="219" y1="105" x2="239" y2="105"/><line class="map-edge" x1="259" y1="105" x2="279" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="339" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="322.6" y2="105" marker-end="url(#case3-arrow-broken)"/><line class="map-edge" x1="39" y1="25" x2="19" y2="25"/><line class="map-edge" x1="79" y1="25" x2="59" y2="25"/><line class="map-edge" x1="99" y1="25" x2="119" y2="25"/><line class="map-edge" x1="139" y1="25" x2="179" y2="25"/><line class="map-edge" x1="179" y1="25" x2="219" y2="25"/><line class="map-edge" x1="259" y1="25" x2="219" y2="25"/><line class="map-edge" x1="299" y1="25" x2="259" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="299" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="307.2" y2="25" marker-end="url(#case3-arrow-broken)"/><line class="map-edge" x1="19" y1="25" x2="19" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="339" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="339" y2="72.2" marker-end="url(#case3-arrow-broken)"/><line class="map-edge" x1="99" y1="105" x2="99" y2="25"/><line class="map-edge" x1="219" y1="25" x2="219" y2="105"/><line class="cycle-edge" x1="299" y1="25" x2="299" y2="105"/><line class="cycle-edge" x1="299" y1="25" x2="299" y2="72.2" marker-end="url(#case3-arrow-broken)"/><line class="map-edge" x1="39" y1="105" x2="59" y2="105"/><line class="map-edge" x1="99" y1="25" x2="79" y2="25"/><line class="map-edge" x1="139" y1="105" x2="119" y2="105"/><line class="map-edge" x1="279" y1="105" x2="299" y2="105"/><line class="map-edge" x1="59" y1="25" x2="39" y2="25"/><line class="map-edge" x1="119" y1="25" x2="139" y2="25"/><line class="map-edge" x1="179" y1="105" x2="159" y2="105"/><line class="map-edge" x1="79" y1="105" x2="99" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="319" y2="25"/><line class="cycle-edge" x1="339" y1="25" x2="327.2" y2="25" marker-end="url(#case3-arrow-broken)"/><line class="map-edge" x1="239" y1="105" x2="259" y2="105"/><circle class="map-node" cx="19" cy="105" r="2.05"/><circle class="map-node" cx="59" cy="105" r="2.05"/><circle class="map-node" cx="99" cy="105" r="2.05"/><circle class="map-node" cx="139" cy="105" r="2.05"/><circle class="map-node" cx="179" cy="105" r="2.05"/><circle class="map-node" cx="219" cy="105" r="2.05"/><circle class="map-node" cx="259" cy="105" r="2.05"/><circle class="cycle-node" cx="299" cy="105" r="3.3"/><text x="299" y="96">B7</text><circle class="map-ring" cx="339" cy="105" r="7.2"/><circle class="cycle-node" cx="339" cy="105" r="3.3"/><text x="339" y="122">B8</text><circle class="map-node" cx="19" cy="25" r="2.05"/><circle class="map-node" cx="59" cy="25" r="2.05"/><circle class="map-node" cx="99" cy="25" r="2.05"/><circle class="map-node" cx="139" cy="25" r="2.05"/><circle class="map-node" cx="179" cy="25" r="2.05"/><circle class="map-node" cx="219" cy="25" r="2.05"/><circle class="map-node" cx="259" cy="25" r="2.05"/><circle class="cycle-node" cx="299" cy="25" r="3.3"/><text x="296" y="14">T7</text><circle class="cycle-node" cx="339" cy="25" r="3.3"/><text x="339" y="14">T8</text><circle class="map-node" cx="39" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="105" r="2.05"/><circle class="map-node" cx="279" cy="105" r="2.05"/><circle class="map-node" cx="39" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="25" r="2.05"/><circle class="map-node" cx="159" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="105" r="2.05"/><circle class="cycle-node" cx="319" cy="25" r="3.3"/><text x="319" y="14">S9</text><circle class="map-node" cx="239" cy="105" r="2.05"/></svg><div class="table-note">B8→T8만 뒤집었다. B8에 들어올 수 있지만 B8에서 나갈 통로가 없다.</div></figure></div><p class="note">Case 3의 실제 지점·통로다. 오른쪽 예시 순환만 빨간 화살표로 그렸다. 회색 통로의 방향도 도달 가능성 판단에 포함했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/c3.json">Case 3 입력</a></p></figure>
+<p id="branch-direction"><code>lo</code>·<code>hi</code>는 <strong>어느 가지로 가는지</strong> 정한다. 임계값 이하면 <code>lo</code>, 초과면 <code>hi</code>다. <code>min</code>·<code>max</code>는 <strong>어느 쪽이 우선인지</strong> 정한다. <code>min</code>은 <code>lo</code>, <code>max</code>는 <code>hi</code>를 우선한다. 예를 들어 <code>qo(max,2)</code>는 2건 이하면 <code>lo</code>, 3건 이상이면 <code>hi</code>이고, 3건 이상을 우선한다.</p>
+<h4 id="dispatch-pair">배차 트리가 비교하는 단위 · 빈 차량 × 미배정 주문</h4>
+<p>배차할 때마다 <strong>빈 차량과 미배정 주문을 한 쌍씩</strong> 만든다. 예를 들어 빈 차량 2대와 주문 3건이면 후보는 6쌍이다. 각 쌍이 트리를 타고 내려가며, 가장 우선인 한 쌍을 배정한 뒤 남은 후보를 다시 비교한다.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="배차 후보 쌍의 변수"><table><thead><tr><th scope="col">변수</th><th scope="col">무엇을 재나</th><th scope="col">값을 정하는 대상</th></tr></thead><tbody>
+<tr><th scope="row"><code>de</code></th><td>차량의 현재 위치 → 주문 출발지 최단거리(m)</td><td>차량 위치와 주문 출발지</td></tr>
+<tr><th scope="row"><code>dl</code></th><td>주문 출발지 → 하차지 최단거리(m)</td><td>주문의 두 지점. 같은 주문이면 차량이 달라도 같다.</td></tr>
+<tr><th scope="row"><code>w</code></th><td>주문 도착부터 현재 배차 판단 시점까지의 시간(분)</td><td>주문과 현재 시각</td></tr>
+<tr><th scope="row"><code>qo</code></th><td>그 출발지의 미배정 주문 수(건). 이 주문도 포함한다.</td><td>현재 대기열과 주문 출발지</td></tr>
+<tr><th scope="row"><code>urg</code></th><td>긴급 여부(0 또는 1). 분기 임계값은 0.5.</td><td>주문의 하차지가 지정 긴급 목적지인지</td></tr>
+</tbody></table></div>
+<p class="table-note">거리 임계값을 튜닝할 때는 분기가 바뀌는 경계만 비교할 수 있다. 예를 들어 가능한 거리가 45·115·165m라면 95.9m와 100m는 같은 분기를 만든다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/simulator/internal/jsim.cjs">배차 평가 코드</a></p>
+<h3 id="s-비용-정의">1.2 비용 함수</h3>
+<p class="formula">시간당 비용 = 15n + 0.6λW̄ + 100P₉₅</p>
+<ul><li><code>n</code>은 차량 대수다.</li><li><code>λ = α × Σ수요 가중치</code>는 Case 입력이 정하는 시간당 기대 주문 수다. C1~C5는 각각 170.4, 96.6, 96.6, 70.2, 103.2건이다. 시드마다 실제 발생 건수와 시각은 달라진다.</li><li><code>W̄</code>는 전체 주문의 평균 픽업 대기시간, <code>P₉₅</code>는 긴급 주문 픽업 대기시간의 95백분위수다. 둘 다 주문 도착부터 픽업까지를 분으로 잰다. <code>λ</code>는 기본 수요에서 고정이지만 <code>W̄</code>가 답안과 시드에 따라 바뀌므로 <code>λW̄</code>는 상수가 아니다.</li></ul>
+<p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/simulator/score.cjs">공통 채점 코드</a></p>
+<h3 id="s-채점-규칙-11-23-수업-녹음">1.3 채점·시뮬레이션 규칙</h3>
+<ul>
+<li>공개 시드 11~15는 같은 답안을 서로 다른 주문 흐름에서 5회 운행한다는 뜻이다. 운행은 시드당 3,000분이다.</li>
+<li>처음 300분은 워밍업이다. 차량과 주문은 그대로 움직이며, 300분 전에 들어온 주문의 대기시간은 비용 집계에서 제외한다.</li>
+<li>운행 중 미배정 주문이 300건을 넘거나 종료 시 30건을 넘으면 해당 시드는 반려다. 묶음에 반려가 있으면 점수를 비운다.</li>
+<li>시드 묶음의 채점 대상 픽업을 합쳐 평균과 긴급 P95를 한 번 계산한다.</li>
+<li>C1은 비공개 시드로 채점한다. C2~C5는 공개 dashboard 점수가 과제 성적이다.</li>
+<li>제출 설정은 60회, 20초 간격이다. 개인 잔여 횟수는 대시보드에 표시된다. 팀 점수는 팀원 최저값이다.</li>
+<li>교수님 답과의 차이도 보며, 여러 Case에 같은 답을 쓰는지에 대한 근거를 설명한다.</li>
+</ul><p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">공통 평가와 제출 요구사항</a></p>
+<h3 id="s-다섯-지도">Case마다 무엇이 달라지나</h3><div class="atlas"><div class="map-grid"><figure class="map-card"><svg viewBox="0 0 272 112" role="img" aria-label="Case 1 고정 통로의 통로와 작업 지점"><line x1="21" y1="56" x2="49.75" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="49.75" y1="56" x2="78.5" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="78.5" y1="56" x2="107.25" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="107.25" y1="56" x2="136" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="56" x2="164.75" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="164.75" y1="56" x2="193.5" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="193.5" y1="56" x2="222.25" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="222.25" y1="56" x2="251" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="21" y1="102" x2="49.75" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="49.75" y1="102" x2="78.5" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="78.5" y1="102" x2="107.25" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="107.25" y1="102" x2="136" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="102" x2="164.75" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="164.75" y1="102" x2="193.5" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="193.5" y1="102" x2="251" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="21" y1="10" x2="49.75" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="49.75" y1="10" x2="78.5" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="78.5" y1="10" x2="107.25" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="107.25" y1="10" x2="136" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="10" x2="164.75" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="164.75" y1="10" x2="193.5" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="193.5" y1="10" x2="222.25" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="222.25" y1="10" x2="251" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="21" y1="10" x2="21" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="21" y1="56" x2="21" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="78.5" y1="10" x2="78.5" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="78.5" y1="56" x2="78.5" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="10" x2="136" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="56" x2="136" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="193.5" y1="10" x2="193.5" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="193.5" y1="56" x2="193.5" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="251" y1="10" x2="251" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="251" y1="56" x2="251" y2="102" stroke="var(--soft)" stroke-width="1.2"/><circle cx="49.75" cy="102" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="107.25" cy="102" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="164.75" cy="102" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="49.75" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="107.25" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="164.75" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="222.25" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/></svg><figcaption><strong><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/c1.json">Case 1 · 고정 통로</a></strong><ul><li>방향 고정</li></ul></figcaption></figure><figure class="map-card"><svg viewBox="0 0 272 112" role="img" aria-label="Case 2 격자의 통로와 작업 지점"><line x1="59.33" y1="10" x2="78.5" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="97.67" y1="10" x2="136" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="10" x2="155.17" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="174.33" y1="10" x2="193.5" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="102" x2="97.67" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="97.67" y1="102" x2="136" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="102" x2="155.17" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="174.33" y1="102" x2="212.67" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="10" x2="59.33" y2="25.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="40.67" x2="59.33" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="71.33" x2="59.33" y2="86.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="212.67" y1="10" x2="212.67" y2="25.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="212.67" y1="40.67" x2="212.67" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="212.67" y1="71.33" x2="212.67" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="40.67" x2="97.67" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="97.67" y1="40.67" x2="136" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="40.67" x2="174.33" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="71.33" x2="97.67" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="97.67" y1="71.33" x2="136" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="71.33" x2="174.33" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="174.33" y1="71.33" x2="212.67" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="97.67" y1="71.33" x2="97.67" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="10" x2="136" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="40.67" x2="136" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="71.33" x2="136" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="174.33" y1="10" x2="174.33" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="174.33" y1="40.67" x2="174.33" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="174.33" y1="71.33" x2="174.33" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="193.5" y1="10" x2="212.67" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="155.17" y1="10" x2="174.33" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="25.33" x2="59.33" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="56" x2="59.33" y2="71.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="212.67" y1="25.33" x2="212.67" y2="40.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="155.17" y1="102" x2="174.33" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="78.5" y1="10" x2="97.67" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.33" y1="86.67" x2="59.33" y2="102" stroke="var(--soft)" stroke-width="1.2"/><circle cx="193.5" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="155.17" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="59.33" cy="25.33" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="59.33" cy="56" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="212.67" cy="25.33" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="155.17" cy="102" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="78.5" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="59.33" cy="86.67" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/></svg><figcaption><strong><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/c2.json">Case 2 · 격자</a></strong><ul><li>통로 36개</li><li>긴급 주문 8.1%</li></ul></figcaption></figure><figure class="map-card"><svg viewBox="0 0 272 112" role="img" aria-label="Case 3 루프의 통로와 작업 지점"><line x1="14" y1="25.5" x2="29.25" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="44.5" y1="25.5" x2="59.75" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="75" y1="25.5" x2="90.25" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="105.5" y1="25.5" x2="120.75" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="25.5" x2="166.5" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="166.5" y1="25.5" x2="181.75" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="197" y1="25.5" x2="212.25" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="227.5" y1="25.5" x2="258" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="14" y1="86.5" x2="29.25" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="44.5" y1="86.5" x2="59.75" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="75" y1="86.5" x2="90.25" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="105.5" y1="86.5" x2="136" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="86.5" x2="166.5" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="166.5" y1="86.5" x2="197" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="197" y1="86.5" x2="227.5" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="227.5" y1="86.5" x2="242.75" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="14" y1="25.5" x2="14" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="258" y1="25.5" x2="258" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="75" y1="25.5" x2="75" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="166.5" y1="25.5" x2="166.5" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="227.5" y1="25.5" x2="227.5" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="29.25" y1="25.5" x2="44.5" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.75" y1="86.5" x2="75" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="90.25" y1="25.5" x2="105.5" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="212.25" y1="25.5" x2="227.5" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="29.25" y1="86.5" x2="44.5" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="90.25" y1="86.5" x2="105.5" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="120.75" y1="25.5" x2="136" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="59.75" y1="25.5" x2="75" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="242.75" y1="86.5" x2="258" y2="86.5" stroke="var(--soft)" stroke-width="1.2"/><line x1="181.75" y1="25.5" x2="197" y2="25.5" stroke="var(--soft)" stroke-width="1.2"/><circle cx="29.25" cy="25.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="59.75" cy="86.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="90.25" cy="25.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="212.25" cy="25.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="29.25" cy="86.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="90.25" cy="86.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="120.75" cy="25.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="59.75" cy="25.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="242.75" cy="86.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="181.75" cy="25.5" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/></svg><figcaption><strong><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/c3.json">Case 3 · 루프</a></strong><ul><li>루프와 연결 통로</li><li>강연결 방향 54개</li></ul></figcaption></figure><figure class="map-card"><svg viewBox="0 0 272 112" role="img" aria-label="Case 4 고밀도 교차로의 통로와 작업 지점"><line x1="90" y1="10" x2="99.2" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="10" x2="126.8" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="10" x2="145.2" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="10" x2="154.4" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="10" x2="182" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="102" x2="99.2" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="102" x2="126.8" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="102" x2="136" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="102" x2="163.6" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="102" x2="182" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="10" x2="90" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="28.4" x2="90" y2="37.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="46.8" x2="90" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="65.2" x2="90" y2="74.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="83.6" x2="90" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="10" x2="182" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="28.4" x2="182" y2="37.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="46.8" x2="182" y2="56" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="65.2" x2="182" y2="74.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="83.6" x2="182" y2="92.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="28.4" x2="108.4" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="28.4" x2="126.8" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="28.4" x2="145.2" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="28.4" x2="163.6" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="28.4" x2="182" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="46.8" x2="108.4" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="46.8" x2="126.8" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="46.8" x2="145.2" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="46.8" x2="163.6" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="46.8" x2="182" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="65.2" x2="108.4" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="65.2" x2="126.8" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="65.2" x2="145.2" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="65.2" x2="163.6" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="65.2" x2="182" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="83.6" x2="108.4" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="83.6" x2="126.8" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="83.6" x2="145.2" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="83.6" x2="163.6" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="83.6" x2="182" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="10" x2="108.4" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="28.4" x2="108.4" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="46.8" x2="108.4" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="65.2" x2="108.4" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="83.6" x2="108.4" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="10" x2="126.8" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="28.4" x2="126.8" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="46.8" x2="126.8" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="65.2" x2="126.8" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="83.6" x2="126.8" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="10" x2="145.2" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="28.4" x2="145.2" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="46.8" x2="145.2" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="65.2" x2="145.2" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="83.6" x2="145.2" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="10" x2="163.6" y2="28.4" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="28.4" x2="163.6" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="46.8" x2="163.6" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="65.2" x2="163.6" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="163.6" y1="83.6" x2="163.6" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="28.4" x2="108.4" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="83.6" x2="108.4" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="126.8" y1="28.4" x2="145.2" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="65.2" x2="90" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="145.2" y1="83.6" x2="126.8" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="108.4" y1="46.8" x2="126.8" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><line x1="136" y1="102" x2="145.2" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="74.4" x2="90" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="74.4" x2="182" y2="83.6" stroke="var(--soft)" stroke-width="1.2"/><line x1="154.4" y1="10" x2="163.6" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="99.2" y1="102" x2="108.4" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="92.8" x2="182" y2="102" stroke="var(--soft)" stroke-width="1.2"/><line x1="99.2" y1="10" x2="108.4" y2="10" stroke="var(--soft)" stroke-width="1.2"/><line x1="90" y1="37.6" x2="90" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="37.6" x2="182" y2="46.8" stroke="var(--soft)" stroke-width="1.2"/><line x1="182" y1="56" x2="182" y2="65.2" stroke="var(--soft)" stroke-width="1.2"/><circle cx="136" cy="102" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="90" cy="74.4" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="182" cy="74.4" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="154.4" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="99.2" cy="102" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="182" cy="92.8" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="99.2" cy="10" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="90" cy="37.6" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="182" cy="37.6" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="182" cy="56" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/></svg><figcaption><strong><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/c4.json">Case 4 · 고밀도 교차로</a></strong><ul><li>통로 76개</li><li>교차로 32개</li><li>차량 상한 25대</li></ul></figcaption></figure><figure class="map-card"><svg viewBox="0 0 272 112" role="img" aria-label="Case 5 두 구역 병목의 통로와 작업 지점"><line x1="14" y1="35.67" x2="30.27" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="46.53" y1="35.67" x2="62.8" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="79.07" y1="35.67" x2="111.6" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="14" y1="76.33" x2="30.27" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="46.53" y1="76.33" x2="79.07" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="79.07" y1="76.33" x2="95.33" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="14" y1="35.67" x2="14" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="111.6" y1="35.67" x2="111.6" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="46.53" y1="35.67" x2="46.53" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="79.07" y1="35.67" x2="79.07" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="160.4" y1="35.67" x2="176.67" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="192.93" y1="35.67" x2="209.2" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="225.47" y1="35.67" x2="258" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="160.4" y1="76.33" x2="192.93" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="192.93" y1="76.33" x2="209.2" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="225.47" y1="76.33" x2="241.73" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="160.4" y1="35.67" x2="160.4" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="258" y1="35.67" x2="258" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="192.93" y1="35.67" x2="192.93" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="225.47" y1="35.67" x2="225.47" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="111.6" y1="33.67" x2="160.4" y2="33.67" stroke="var(--mark)" stroke-width="2.3"/><line x1="160.4" y1="37.67" x2="111.6" y2="37.67" stroke="var(--mark)" stroke-width="2.3"/><line x1="95.33" y1="76.33" x2="111.6" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="30.27" y1="35.67" x2="46.53" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="62.8" y1="35.67" x2="79.07" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="30.27" y1="76.33" x2="46.53" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="209.2" y1="76.33" x2="225.47" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="241.73" y1="76.33" x2="258" y2="76.33" stroke="var(--soft)" stroke-width="1.2"/><line x1="176.67" y1="35.67" x2="192.93" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><line x1="209.2" y1="35.67" x2="225.47" y2="35.67" stroke="var(--soft)" stroke-width="1.2"/><circle cx="95.33" cy="76.33" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="30.27" cy="35.67" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="62.8" cy="35.67" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="30.27" cy="76.33" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="209.2" cy="76.33" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="241.73" cy="76.33" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="176.67" cy="35.67" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/><circle cx="209.2" cy="35.67" r="3.2" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.1"/></svg><figcaption><strong><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/c5.json">Case 5 · 두 구역 병목</a></strong><ul><li>두 구역을 잇는 평행 차선 한 쌍</li><li>두 차선의 방향을 함께 뒤집음</li></ul></figcaption></figure></div><p class="table-note">팀 케이스 입력의 좌표와 연결을 단순화했다. 청록 점은 픽업·하역 지점, 주황 선은 Case 5의 평행 차선이다. 통로의 최종 방향은 배차 트리 뷰어에서 확인한다.</p></div>
+
+<h2 id="s-실험-체계">2. 실험 방법</h2>
+<h3 id="s-전체-구조">2.1 전체 구조와 평가기 대조</h3>
+<p><strong>로컬 평가기는 과제 웹 평가기와 180건에서 같은 결과를 냈다.</strong> 무작위 설계 60개를 각각 시드 묶음 3개로 평가했다. 각 조합을 웹 원본 JavaScript와 로컬 C++에서 실행해 비용과 반려 여부를 대조했다. 이 검증은 두 평가기를 컴퓨터에서 실행하는 방식이라 과제 제출 횟수를 쓰지 않았다.</p>
+<ul><li>두 평가기가 모두 반려하거나, 모두 유효하고 비용 차이가 10⁻⁷ 이하면 일치로 셌다. <strong>180건 모두 일치했다.</strong></li><li>최종 답안은 과제 화면의 <b>평가 실행</b>에서 dashboard 점수를 확인했다. 점수를 실제로 반영할 때 <b>제출</b>을 눌렀다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/gx_verify.js">평가기 대조 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/PIPELINE.md">웹 평가 절차</a></li></ul>
+
+<h3 id="s-case-2-5-공통-탐색">2.2 초기 공통 탐색 · C2~C5</h3>
+<p>박진홍의 공통 파이프라인을 C2에서 만들고 C3~C5에 재사용했다. C3~C5의 실행 로그에서 공통 단계가 확인된다. 같은 여섯 골격을 써서 한 트리에서만 유리한 방향을 골라낼 가능성을 줄였다. 전수조사 여부와 탐색 시간은 Case마다 달랐다. C1은 방향이 고정돼 별도로 탐색했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/PIPELINE.md">공통 파이프라인</a></p>
+<ol>
+<li><strong>팀 기준선 계산.</strong> 과제에서 제공한 초기 방향과 예시 배차 방식 세 가지(가까운 차 우선, 긴급 우선 뒤 가까운 차, 먼저 온 주문 우선)를 사용했다. 팀이 허용 대수를 모두 시험해 공개 11–15시드에서 가장 낮은 무반려 값을 기준선으로 삼았다.</li>
+<li><strong>통로 방향 후보 만들기.</strong><ul>
+<li>Gurobi에 통로마다 방향을 고르는 이진 변수를 두고, 주문의 적재 흐름과 빈 차가 돌아가는 흐름을 통로에 배정했다. 기준점과 모든 지점 사이에 왕복 경로를 강제해 강연결 방향만 남겼다.</li>
+<li>1차 목적함수는 수요를 반영해 <code>dl</code>만 최소화하는 안, <code>de</code>에 0.5배 또는 1배 가중치를 주는 안, 차량 소요시간을 최소화하는 안으로 나눴다. 2차는 교차로 고정 통과와 긴급 출발지 접근에 주는 가중치를 바꿨다. 목적별 상위 해와 초기 방향을 모았다.</li>
+<li>통로를 차수 2 지점을 기준으로 사슬로 묶고, 사슬이 12개 이하이면 가능한 방향을 열거해 강연결인지 확인했다. C3은 이 절차로 54개를 확보했다.</li>
+</ul></li>
+<li><strong>시뮬레이터로 방향 재순위화.</strong> 아래 여섯 골격 각각을 대수 3대 간격으로 공개 시드에 먼저 채점했다. 낮은 비용을 낸 대수의 ±2대를 공개 묶음과 별도 5시드 묶음 두 개(<code>500001–500010</code>)에서 다시 평가했다. 세 묶음 비용 평균이 가장 낮은 조합을 그 방향의 대표로 삼았다.</li>
+<li><strong>공개 비용으로 후속 탐색.</strong> 상위 방향부터 트리와 대수를 조정했다. 발견한 트리를 다른 방향 후보에 이식한 뒤, 상위 답에서 다시 탐색했다. 실행 기록의 시간 예산과 출발안은 Case마다 다르다.</li>
+</ol>
+<figure class="diagram portfolio"><figcaption>방향 재순위화에 쓰인 초기 트리 골격 6종</figcaption><div class="skeleton-grid"><figure><figcaption><code>STTF</code></figcaption><svg viewBox="0 0 256 108" role="img" aria-label="가까운 쪽 차량 그룹 우선"><rect x="95" y="4" width="66" height="20" rx="4"/><text x="128" y="17">de min m</text></svg><div class="table-note">가까운 쪽 차량 그룹 우선</div></figure><figure><figcaption><code>URG</code></figcaption><svg viewBox="0 0 256 108" role="img" aria-label="긴급 우선, 두 그룹 안에서는 가까운 쪽 차량 우선"><path d="M128 24V31H85V43"/><text x="106.5" y="40">lo</text><path d="M128 24V31H171V43"/><text x="149.5" y="40">hi</text><rect x="85" y="4" width="86" height="20" rx="4"/><text x="128" y="17">urg max 0.5</text><rect x="52" y="43" width="66" height="20" rx="4"/><text x="85" y="56">de min m</text><rect x="138" y="43" width="66" height="20" rx="4"/><text x="171" y="56">de min m</text></svg><div class="table-note">긴급 우선, 두 그룹 안에서는 가까운 쪽 차량 우선</div></figure><figure><figcaption><code>W0</code></figcaption><svg viewBox="0 0 256 108" role="img" aria-label="0.001분 초과 주문 우선"><rect x="85" y="4" width="86" height="20" rx="4"/><text x="128" y="17">w max 0.001</text></svg><div class="table-note">0.001분 초과 주문 우선</div></figure><figure><figcaption><code>W0_URG</code></figcaption><svg viewBox="0 0 256 108" role="img" aria-label="0.001분 초과 그룹에서 긴급 우선"><path d="M128 24V31H85V43"/><text x="106.5" y="40">lo</text><path d="M128 24V31H171V43"/><text x="149.5" y="40">hi</text><rect x="85" y="4" width="86" height="20" rx="4"/><text x="128" y="17">w max 0.001</text><text class="tree-end" x="85" y="56">끝</text><rect x="128" y="43" width="86" height="20" rx="4"/><text x="171" y="56">urg max 0.5</text></svg><div class="table-note">0.001분 초과 그룹에서 긴급 우선</div></figure><figure><figcaption><code>W0_FAR</code></figcaption><svg viewBox="0 0 256 108" role="img" aria-label="두 가지에 각각 먼 쪽 차량과 긴급 주문 우선"><path d="M128 24V31H85V43"/><text x="106.5" y="40">lo</text><path d="M128 24V31H171V43"/><text x="149.5" y="40">hi</text><rect x="85" y="4" width="86" height="20" rx="4"/><text x="128" y="17">w max 0.001</text><rect x="45.5" y="43" width="79" height="20" rx="4"/><text x="85" y="56">de max far</text><rect x="128" y="43" width="86" height="20" rx="4"/><text x="171" y="56">urg max 0.5</text></svg><div class="table-note">두 가지에 각각 먼 쪽 차량과 긴급 주문 우선</div></figure><figure><figcaption><code>W0_DEQ</code></figcaption><svg viewBox="0 0 256 108" role="img" aria-label="가까운 그룹은 qo, 먼 그룹은 긴급 여부를 비교"><path d="M128 24V31H85V43"/><text x="106.5" y="40">lo</text><path d="M128 24V31H171V43"/><text x="149.5" y="40">hi</text><path d="M171 63V70H131V82"/><text x="151" y="79">lo</text><path d="M171 63V70H211V82"/><text x="191" y="79">hi</text><rect x="85" y="4" width="86" height="20" rx="4"/><text x="128" y="17">w max 0.001</text><text class="tree-end" x="85" y="56">끝</text><rect x="131.5" y="43" width="79" height="20" rx="4"/><text x="171" y="56">de min mid</text><rect x="98" y="82" width="66" height="20" rx="4"/><text x="131" y="95">qo max 1</text><rect x="168" y="82" width="86" height="20" rx="4"/><text x="211" y="95">urg max 0.5</text></svg><div class="table-note">가까운 그룹은 qo, 먼 그룹은 긴급 여부를 비교</div></figure></div>
+<p class="note"><code>lo</code>는 임계값 이하, <code>hi</code>는 초과다. <code>min</code>은 <code>lo</code>를, <code>max</code>는 <code>hi</code>를 우선한다. 자식이 없는 가지는 여기서 트리 비교를 끝낸다. 트리 우선순위가 모두 같으면 기본 타이브레이커의 첫 기준인 <code>de</code> 오름차순으로 비교한다.</p>
+<p class="note"><code>m</code>은 서로 다른 작업 지점 쌍의 방향별 거리 중앙값을 5m 단위로 반올림한 값이다(최소 5m). <code>mid</code>·<code>far</code>는 해당 방향에서 중복을 뺀 거리 목록의 약 50%·75% 위치에 있는 값이다. <code>w</code>의 단위는 분이다.</p></figure>
+<p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/gurobi/dir_mip.py">방향 MIP 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/pipe.js#L157">6종과 재순위 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case3/run.log">C3 로그</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case4/run.log">C4 로그</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/run.log">C5 로그</a></p>
+<h4 id="s-기준선에서-최종까지">공통 탐색을 쓴 이유와 첫 결과</h4><p>C2~C5에서 쓸 만한 출발점을 찾았는지 보려고, 기준선과 첫 탐색 답안을 각각 공개·robust에서 다시 채점했다.</p><div class="tablewrap" tabindex="0" role="region" aria-label="공통 탐색의 초기 효과와 후속 개선"><table class="compare"><caption>공통 탐색의 초기 효과와 후속 개선</caption><thead><tr><th scope="col">Case</th><th scope="col">기준선<br>공개</th><th scope="col">기준선<br>robust</th><th scope="col">첫 탐색<br>공개</th><th scope="col">첫 탐색<br>robust</th><th scope="col">현재 최저<br>공개</th><th scope="col">현재 최저<br>robust</th><th scope="col">공개 절감분 중<br>첫 탐색 비중</th></tr></thead><tbody><tr><th scope="row">C2</th><td class="num">1,251.90</td><td class="num">1,283.77</td><td class="num">617.16</td><td class="num">614.12</td><td class="num"><strong>613.16</strong></td><td class="num"><strong>603.48</strong></td><td class="num">99.4%</td></tr><tr><th scope="row">C3</th><td class="num">1,453.01</td><td class="num">1,461.73</td><td class="num">976.45</td><td class="num">993.21</td><td class="num"><strong>962.28</strong></td><td class="num"><strong>974.54</strong></td><td class="num">97.1%</td></tr><tr><th scope="row">C4</th><td class="num">1,513.20</td><td class="num">1,499.71</td><td class="num">805.89</td><td class="num">806.42</td><td class="num"><strong>788.95</strong></td><td class="num"><strong>790.42</strong></td><td class="num">97.7%</td></tr><tr><th scope="row">C5</th><td class="num">957.15</td><td class="num">958.25</td><td class="num">779.71</td><td class="num">788.25</td><td class="num"><strong>770.82</strong></td><td class="num"><strong>774.78</strong></td><td class="num">95.2%</td></tr></tbody></table></div><p>첫 탐색에서 공개 기준 최종 절감분의 <strong>95.2~99.4%</strong>를 확보했다. 같은 절차로 네 Case 모두에서 큰 폭의 초기 개선을 얻었다. 남은 차이는 각 Case의 방향·대수·트리를 더 탐색해 줄였다. 공개 최저와 robust 최저는 별도 답안이며, 절감분 비중은 공개 수치로만 계산했다.</p><p class="table-note">공개 11–15, robust 1–500. 첫 답안은 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case2/answer_case2_61716.csv">C2</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case3/answer_case3_97645.csv">C3</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case4/answer_case4_805.csv">C4</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/answer_case5_779.csv">C5</a>에서 확인할 수 있다.</p>
+
+<figure class="diagram case3-figure" id="case3-cycle-reversal"><figcaption>Case 3에서 순환로 전체의 방향을 뒤집기</figcaption><div class="graph-pair"><figure><figcaption>반전 전 · 강연결</figcaption><svg class="case3-map" viewBox="0 0 362 129" role="img" aria-labelledby="map-title-before"><title id="map-title-before">반전 전 · 강연결. B7 → B8 → T8 → S9 → T7 → B7</title><defs><marker id="case3-arrow-before" markerWidth="7" markerHeight="7" refX="6.1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z"/></marker></defs><line class="map-edge" x1="19" y1="105" x2="39" y2="105"/><line class="map-edge" x1="59" y1="105" x2="79" y2="105"/><line class="map-edge" x1="119" y1="105" x2="99" y2="105"/><line class="map-edge" x1="159" y1="105" x2="139" y2="105"/><line class="map-edge" x1="219" y1="105" x2="179" y2="105"/><line class="map-edge" x1="219" y1="105" x2="239" y2="105"/><line class="map-edge" x1="259" y1="105" x2="279" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="339" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="322.6" y2="105" marker-end="url(#case3-arrow-before)"/><line class="map-edge" x1="39" y1="25" x2="19" y2="25"/><line class="map-edge" x1="79" y1="25" x2="59" y2="25"/><line class="map-edge" x1="99" y1="25" x2="119" y2="25"/><line class="map-edge" x1="139" y1="25" x2="179" y2="25"/><line class="map-edge" x1="179" y1="25" x2="219" y2="25"/><line class="map-edge" x1="259" y1="25" x2="219" y2="25"/><line class="map-edge" x1="299" y1="25" x2="259" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="299" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="307.2" y2="25" marker-end="url(#case3-arrow-before)"/><line class="map-edge" x1="19" y1="25" x2="19" y2="105"/><line class="cycle-edge" x1="339" y1="105" x2="339" y2="25"/><line class="cycle-edge" x1="339" y1="105" x2="339" y2="57.8" marker-end="url(#case3-arrow-before)"/><line class="map-edge" x1="99" y1="105" x2="99" y2="25"/><line class="map-edge" x1="219" y1="25" x2="219" y2="105"/><line class="cycle-edge" x1="299" y1="25" x2="299" y2="105"/><line class="cycle-edge" x1="299" y1="25" x2="299" y2="72.2" marker-end="url(#case3-arrow-before)"/><line class="map-edge" x1="39" y1="105" x2="59" y2="105"/><line class="map-edge" x1="99" y1="25" x2="79" y2="25"/><line class="map-edge" x1="139" y1="105" x2="119" y2="105"/><line class="map-edge" x1="279" y1="105" x2="299" y2="105"/><line class="map-edge" x1="59" y1="25" x2="39" y2="25"/><line class="map-edge" x1="119" y1="25" x2="139" y2="25"/><line class="map-edge" x1="179" y1="105" x2="159" y2="105"/><line class="map-edge" x1="79" y1="105" x2="99" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="319" y2="25"/><line class="cycle-edge" x1="339" y1="25" x2="327.2" y2="25" marker-end="url(#case3-arrow-before)"/><line class="map-edge" x1="239" y1="105" x2="259" y2="105"/><circle class="map-node" cx="19" cy="105" r="2.05"/><circle class="map-node" cx="59" cy="105" r="2.05"/><circle class="map-node" cx="99" cy="105" r="2.05"/><circle class="map-node" cx="139" cy="105" r="2.05"/><circle class="map-node" cx="179" cy="105" r="2.05"/><circle class="map-node" cx="219" cy="105" r="2.05"/><circle class="map-node" cx="259" cy="105" r="2.05"/><circle class="cycle-node" cx="299" cy="105" r="3.3"/><text x="299" y="96">B7</text><circle class="cycle-node" cx="339" cy="105" r="3.3"/><text x="339" y="122">B8</text><circle class="map-node" cx="19" cy="25" r="2.05"/><circle class="map-node" cx="59" cy="25" r="2.05"/><circle class="map-node" cx="99" cy="25" r="2.05"/><circle class="map-node" cx="139" cy="25" r="2.05"/><circle class="map-node" cx="179" cy="25" r="2.05"/><circle class="map-node" cx="219" cy="25" r="2.05"/><circle class="map-node" cx="259" cy="25" r="2.05"/><circle class="cycle-node" cx="299" cy="25" r="3.3"/><text x="296" y="14">T7</text><circle class="cycle-node" cx="339" cy="25" r="3.3"/><text x="339" y="14">T8</text><circle class="map-node" cx="39" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="105" r="2.05"/><circle class="map-node" cx="279" cy="105" r="2.05"/><circle class="map-node" cx="39" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="25" r="2.05"/><circle class="map-node" cx="159" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="105" r="2.05"/><circle class="cycle-node" cx="319" cy="25" r="3.3"/><text x="319" y="14">S9</text><circle class="map-node" cx="239" cy="105" r="2.05"/></svg><div class="table-note">B7 → B8 → T8 → S9 → T7 → B7</div></figure><figure><figcaption>전체 반전 후 · 강연결</figcaption><svg class="case3-map" viewBox="0 0 362 129" role="img" aria-labelledby="map-title-after"><title id="map-title-after">전체 반전 후 · 강연결. B7 → T7 → S9 → T8 → B8 → B7</title><defs><marker id="case3-arrow-after" markerWidth="7" markerHeight="7" refX="6.1" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L7 3.5 L0 7Z"/></marker></defs><line class="map-edge" x1="19" y1="105" x2="39" y2="105"/><line class="map-edge" x1="59" y1="105" x2="79" y2="105"/><line class="map-edge" x1="119" y1="105" x2="99" y2="105"/><line class="map-edge" x1="159" y1="105" x2="139" y2="105"/><line class="map-edge" x1="219" y1="105" x2="179" y2="105"/><line class="map-edge" x1="219" y1="105" x2="239" y2="105"/><line class="map-edge" x1="259" y1="105" x2="279" y2="105"/><line class="cycle-edge" x1="339" y1="105" x2="299" y2="105"/><line class="cycle-edge" x1="339" y1="105" x2="315.4" y2="105" marker-end="url(#case3-arrow-after)"/><line class="map-edge" x1="39" y1="25" x2="19" y2="25"/><line class="map-edge" x1="79" y1="25" x2="59" y2="25"/><line class="map-edge" x1="99" y1="25" x2="119" y2="25"/><line class="map-edge" x1="139" y1="25" x2="179" y2="25"/><line class="map-edge" x1="179" y1="25" x2="219" y2="25"/><line class="map-edge" x1="259" y1="25" x2="219" y2="25"/><line class="map-edge" x1="299" y1="25" x2="259" y2="25"/><line class="cycle-edge" x1="299" y1="25" x2="319" y2="25"/><line class="cycle-edge" x1="299" y1="25" x2="310.8" y2="25" marker-end="url(#case3-arrow-after)"/><line class="map-edge" x1="19" y1="25" x2="19" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="339" y2="105"/><line class="cycle-edge" x1="339" y1="25" x2="339" y2="72.2" marker-end="url(#case3-arrow-after)"/><line class="map-edge" x1="99" y1="105" x2="99" y2="25"/><line class="map-edge" x1="219" y1="25" x2="219" y2="105"/><line class="cycle-edge" x1="299" y1="105" x2="299" y2="25"/><line class="cycle-edge" x1="299" y1="105" x2="299" y2="57.8" marker-end="url(#case3-arrow-after)"/><line class="map-edge" x1="39" y1="105" x2="59" y2="105"/><line class="map-edge" x1="99" y1="25" x2="79" y2="25"/><line class="map-edge" x1="139" y1="105" x2="119" y2="105"/><line class="map-edge" x1="279" y1="105" x2="299" y2="105"/><line class="map-edge" x1="59" y1="25" x2="39" y2="25"/><line class="map-edge" x1="119" y1="25" x2="139" y2="25"/><line class="map-edge" x1="179" y1="105" x2="159" y2="105"/><line class="map-edge" x1="79" y1="105" x2="99" y2="105"/><line class="cycle-edge" x1="319" y1="25" x2="339" y2="25"/><line class="cycle-edge" x1="319" y1="25" x2="330.8" y2="25" marker-end="url(#case3-arrow-after)"/><line class="map-edge" x1="239" y1="105" x2="259" y2="105"/><circle class="map-node" cx="19" cy="105" r="2.05"/><circle class="map-node" cx="59" cy="105" r="2.05"/><circle class="map-node" cx="99" cy="105" r="2.05"/><circle class="map-node" cx="139" cy="105" r="2.05"/><circle class="map-node" cx="179" cy="105" r="2.05"/><circle class="map-node" cx="219" cy="105" r="2.05"/><circle class="map-node" cx="259" cy="105" r="2.05"/><circle class="cycle-node" cx="299" cy="105" r="3.3"/><text x="299" y="96">B7</text><circle class="cycle-node" cx="339" cy="105" r="3.3"/><text x="339" y="122">B8</text><circle class="map-node" cx="19" cy="25" r="2.05"/><circle class="map-node" cx="59" cy="25" r="2.05"/><circle class="map-node" cx="99" cy="25" r="2.05"/><circle class="map-node" cx="139" cy="25" r="2.05"/><circle class="map-node" cx="179" cy="25" r="2.05"/><circle class="map-node" cx="219" cy="25" r="2.05"/><circle class="map-node" cx="259" cy="25" r="2.05"/><circle class="cycle-node" cx="299" cy="25" r="3.3"/><text x="296" y="14">T7</text><circle class="cycle-node" cx="339" cy="25" r="3.3"/><text x="339" y="14">T8</text><circle class="map-node" cx="39" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="105" r="2.05"/><circle class="map-node" cx="279" cy="105" r="2.05"/><circle class="map-node" cx="39" cy="25" r="2.05"/><circle class="map-node" cx="119" cy="25" r="2.05"/><circle class="map-node" cx="159" cy="105" r="2.05"/><circle class="map-node" cx="79" cy="105" r="2.05"/><circle class="cycle-node" cx="319" cy="25" r="3.3"/><text x="319" y="14">S9</text><circle class="map-node" cx="239" cy="105" r="2.05"/></svg><div class="table-note">B7 → T7 → S9 → T8 → B8 → B7</div></figure></div><p class="note">같은 다섯 통로만 반전했다. 두 방향 모두 전체 28개 지점에서 서로 도달할 수 있다.</p></figure>
+<h3 id="s-배차-진단">2.3 배차 로그에서 후속 가설 만들기</h3>
+<ul>
+<li><strong>교차로 병목.</strong> 긴급 주문이 오래 기다린 기록에서 고정 통과 횟수와 차량 간 진입 대기를 구분한다. 병목을 지나는 횟수가 적을 법한 방향이나 순환 반전 후보를 만든 뒤, 같은 시드 묶음에서 최종 비용을 비교한다. 방향 가중치는 후보 생성용이며 대기열을 직접 푸는 식은 아니다.</li>
+<li><strong>유휴차의 위치.</strong> 긴급 출발지 가까이에 차가 없으면, 일부 일반 주문에 먼 차를 배정해 근처 차를 남기는 편승 회송을 후보로 본다. C2의 배차 기록과 6.3절 가지 제거가 그 예다. 출발지, 대수, 다른 분기도 같이 영향을 줄 수 있다.</li>
+<li><strong>죽은 노드.</strong> 구조나 변수 범위상 양쪽 분기 중 하나가 불가능하면 채점 전에 판별할 수 있다. 예를 들어 대기 주문 자신도 <code>qo</code>에 포함돼 <code>qo&lt;1</code>은 불가능하다. 로그에서 한쪽만 관측된 노드는 판별 범위를 시드에 한정한다. 정확한 <code>w=0</code>과 <code>w≤0.005</code>의 차이는 <a href="#s-qo-분기-재검증">6.2절 재현</a>에서 확인했다.</li>
+</ul>
+<p>로그는 시드 묶음에서 반복되는 현상을 찾는 데 쓴다. 배차 트리는 Case별 답안 한 벌로 고정하고 같은 시드에서 대조한다. 공개 시드 편향은 별도의 검증 문제이며 <a href="#s-시드-강건성">4절</a>에서 다룬다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case2/NOTES.md">C2 배차 진단</a></p>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · 일부 트리는 앞쪽 분기만 남겼을 때 점수 차이가 작았고, 아래쪽 <code>de max</code>를 복원하자 비용이 크게 달라졌다. 상위의 주문 조건과 결합한 결과다. 공차 우선 외에도 C1의 <code>urg min</code> 가지 제거는 +18.66점, 같은 트리의 <code>w</code> 루트 경계를 0.05분에서 0.001분으로 옮긴 대조는 −5.50점이었다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md#L393">부분 트리 대조</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">C1 가지 제거 원본</a></p>
+<h3 id="s-자동-실험-순환">2.4 자동 실험과 ILS</h3>
+<figure class="diagram"><figcaption>다음 실험은 AI가 제안하고, 후보 탐색·채점은 실행 코드가 맡는다</figcaption>
+<div class="workflow-outer" aria-label="자동 실험 단계"><div><b>1. 실험 실행</b>탐색·채점</div><div><b>2. 코드로 요약</b>점수·반려·상위 트리</div><div><b>3. AI 심화분석</b>결과 해석·다음 작업 제안</div><div><b>4. 계획 검사</b>입력·예산 확인 후 다음 실험에 전달</div></div>
+<div class="workflow-inner"><strong>1단계에서 ILS를 선택하면</strong><div>이웃 탐색 → 0.01점 넘게 개선한 첫 후보로 이동 → 더 나은 이웃이 없으면 큰 변형 → 남은 예산에서 다시 탐색</div></div>
+<div><strong>분석 내 반복</strong> · AI가 누적 인사이트를 갱신하고, 다음 회차 AI가 다시 읽는다.</div><div class="loop-return"><strong aria-hidden="true">↺</strong> 실험 반복 · 계획 검사에서 승인된 작업이 1단계로 돌아간다.</div>
+</figure>
+<ul>
+<li id="ils-neighbors"><strong>가까운 후보(이웃)</strong><ul><li>트리의 임계값·변수·우선 그룹 변경, 말단 추가·삭제, 새 루트 삽입</li><li>차량 대수 ±1</li><li>통로 사슬 한 개 반전 또는 방향이 이어지는 고리 한 개 반전. 고리는 통로를 무작위로 최대 12번 뽑아 찾아 본다.</li></ul></li>
+<li><strong>언제 크게 바꾸나.</strong> 도달한 답에서 이웃 목록을 섞어 검사하고, 0.01점 초과로 개선한 첫 후보로 이동한다. 현재 이웃 목록을 다 확인해도 그런 후보가 없고 예산이 남으면 크게 바꾼다. 기본 설정은 순환 반전 최대 3회와 트리 변경 1회이며, 30% 확률로 대수도 ±1 바꾼다.</li>
+<li><strong>100시드를 쓴 위치.</strong> 기존 자동화에서 robust 목표의 탐색 점수가 <code>501–600</code> 100시드였다. 최초 한 번에만 쓰는 단계가 아니다. 다음 회차는 상위 답안 등을 시작점으로 삼되, 목표에 맞는 시드에서 다시 탐색한다. 강건성 순위는 1–500시드에서 별도로 확인한다.</li>
+<li><strong>AI 입력</strong><ul><li>코드 요약과 점수·반려·실험 기록(<code>digest.json</code>)</li><li>상위 답안과 트리</li><li>이전 회차에서 갱신한 <code>known-insights.md</code></li></ul></li>
+</ul>
+<p id="s-사람과-에이전트의-역할">이 순환은 기존 <code>jsm</code> 자동 실험을 설명한다. 실험 D에서는 고정된 비교 설계를 코드로 실행하고 채점했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/ils.cjs#L50">ILS 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/next-plan.cjs">다음 작업 검사</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/README.md">자동화 입력·출력</a></p>
+
+<h2 id="s-무엇이-점수를-움직였나">3. 실험 A · 공개 리더보드 탐색 (11~15)</h2>
+<p>대시보드가 쓰는 공개 주문 시나리오 5개에서 비용을 낮췄다. 이후 같은 답안을 <a href="#s-시드-강건성">같은 Case의 다른 주문 시나리오</a>에서도 채점했다. 또 다른 Case의 통로 방향과 차량 대수에 <a href="#s-나무는-옮겨지지-않았다-실험-c">배차 트리만 바꿔 끼워</a> 비용을 비교했다.</p>
+<h3 id="s-레버의-크기">3.1 공개 점수를 바꾼 요인</h3>
+<ul id="s-바닥을-깬-세-가지">
+<li><strong>방향 선택 · C2·C3.</strong> 같은 Case에서도 방향에 따라 점수가 달랐다. C3에서 트리·대수·시드를 그대로 두고 방향 계열을 바꾼 비교의 차이는 <strong>350~430점</strong>이었다. C2의 초기 공통 탐색에서도 기본 방향은 1,268.26점, 새 방향에서 얻은 최저안은 842.45점이었다. C2 두 값은 방향별로 트리와 대수를 함께 선별한 결과다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case2/NOTES.md#L47">C2 초기 탐색</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case3/NOTES.md">C3 방향 탐색</a></li>
+<li><strong>순환로 전체 반전 · C4.</strong> 한 통로씩 뒤집어서 가기 어려웠던 방향을 찾아 다시 튜닝했다. 공개 점수는 801.44 → 793.82 → 788.95로 내려갔다. <a href="#case3-cycle-reversal">Case 3에서 본 순환 반전 방법</a></li>
+<li><strong><code>w</code> 임계값 후보 추가 · C3.</strong> 격자가 0.02분에서 0.05분으로 건너뛰던 구간에 0.0215~0.03분 후보를 넣었다. 대기 가지도 추가로 튜닝해 공개 점수가 962.70 → 962.45 → 962.28로 내려갔다.</li>
+<li><strong>방향을 평가하는 배차 규칙 교체 · C2.</strong>
+  <ol>
+  <li>처음에는 단순한 배차 규칙으로 방향 후보를 빨리 채점해 상위 방향을 골랐다.</li>
+  <li>그 뒤 당시 공개 1위 답안에서 <strong>배차 트리</strong>를 가져와 강연결 방향 61,536개에 각각 적용해 다시 순위를 매겼다.</li>
+  <li>새 순위의 2위는 당시 1위 답안과 비교해 통로 하나만 방향이 다른 후보였다. 그 방향을 출발점으로 더 튜닝해 공개 기록을 613.61 → <strong>613.16점</strong>으로 낮췄다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/insights/INSIGHTS.md">팀 결과 요약</a></li>
+  </ol>
+</li>
+</ul>
+<h3 id="s-효과가-없었던-것">3.2 추가 검증이 필요한 공개 탐색</h3>
+<p>아래 결과는 당시 답안과 탐색 조건에서 관측한 것이다. 다른 답안·Case에 적용할 결론은 추가 비교가 필요하다.</p>
+<ul>
+<li><strong>비슷한 후보를 대량으로 다시 탐색 · C1·C2 (추가 시도 필요).</strong> <a href="#ils-neighbors">2.4절의 가까운 후보(이웃)</a>처럼 현 답안을 조금씩 바꿔 평가하는 방식이다. 이 GitHub Actions 실행들은 각각의 변이·재시작 방식도 섞었다. C1 약 4,379만 회와 C2 약 2,689만 회에서 당시 공개 기록을 낮추지 못했다. C2 실행은 옛 617.16점 답안에서 시작했고, 당시 최신 613.62점에도 못 미쳤다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/EXPERIMENTS.md#L455">C1 실행</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case2/NOTES.md#L191">C2 실행</a></li>
+<li><strong><code>urg</code> 루트 비교 (추가 실험 필요).</strong> C2에서 <code>urg</code> 루트가 1–500시드 상위권에 있었고, 팀 최저안(603.48점)은 <code>qo</code> 루트였다. 루트 선택의 효과를 보려면 같은 조건과 예산으로 <code>urg</code>·<code>w</code> 계열을 비교한다.</li>
+<li><strong>C4 추가 시도 (추가 시도 필요).</strong> <code>w</code> 임계값 미세 조정, 손으로 만든 방향(815~822점), 17대 계열(798~801점)은 당시 최저안을 넘지 못했다.</li>
+<li><strong>남는 노드 자리를 채운 비교 · C2 (추가 실험 필요).</strong> 확인한 C2 공개 답안에서는 613.619 → 613.615점으로 0.004점 낮아졌다. C3에도 쓰지 않던 자리를 재활용한 별도 실험이 있었지만, 이 수치는 C2에만 해당한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/insights/INSIGHTS.md">C2 팀 요약의 G11</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case3/NOTES.md#L101">C3 별도 실험</a></li>
+</ul>
+<p id="s-절차는-통했다" class="table-note">공통 탐색의 초기 개선은 <a href="#s-기준선에서-최종까지">2.2절 표</a>에 있다.</p>
+
+<h2 id="s-시드-강건성">4. 실험 B · 같은 Case의 시드 강건성 (1~500)</h2>
+<h3 id="s-500시드-비교">4.1 공개 답안과 500시드 답안 비교</h3>
+<p>같은 Case의 공식 주문 입력을 유지한 채, 공개 시드에서 찾은 답안을 팀 공통 시드 <code>1–500</code>에서도 채점했다. 이를 팀의 robust 점수로 썼다.</p><div class="tablewrap" tabindex="0" role="region" aria-label="저장소에 있는 답안의 교차 채점"><table class="compare case-pairs"><caption>저장소에 있는 답안의 교차 채점</caption><thead><tr><th scope="col">Case</th><th scope="col">답안</th><th scope="col">대수</th><th scope="col">dashboard (11–15)</th><th scope="col">robust (1–500)</th></tr></thead><tbody><tr><th scope="row">C1</th><td>dashboard 상위 CSV</td><td class="num">21</td><td class="num"><strong>1,170.20</strong></td><td class="num">1,184.05</td></tr><tr><th scope="row">C1</th><td>robust 상위 CSV</td><td class="num">21</td><td class="num">1,185.94</td><td class="num"><strong>1,180.56</strong></td></tr></tbody><tbody><tr><th scope="row">C2</th><td>dashboard 상위 CSV</td><td class="num">24</td><td class="num"><strong>613.62</strong></td><td class="num">616.05</td></tr><tr><th scope="row">C2</th><td>robust 상위 CSV</td><td class="num">24</td><td class="num">663.01</td><td class="num"><strong>603.48</strong></td></tr></tbody><tbody><tr><th scope="row">C3</th><td>dashboard 상위 CSV</td><td class="num">22</td><td class="num"><strong>962.28</strong></td><td class="num">977.14</td></tr><tr><th scope="row">C3</th><td>robust 상위 CSV</td><td class="num">22</td><td class="num">974.43</td><td class="num"><strong>974.54</strong></td></tr></tbody><tbody><tr><th scope="row">C4</th><td>dashboard 상위 CSV</td><td class="num">18</td><td class="num"><strong>789.20</strong></td><td class="num">793.39</td></tr><tr><th scope="row">C4</th><td>robust 상위 CSV</td><td class="num">18</td><td class="num">793.96</td><td class="num"><strong>790.42</strong></td></tr></tbody><tbody><tr><th scope="row">C5</th><td>dashboard 상위 CSV</td><td class="num">23</td><td class="num"><strong>770.88</strong></td><td class="num">786.79</td></tr><tr><th scope="row">C5</th><td>robust 상위 CSV</td><td class="num">22</td><td class="num">777.94</td><td class="num"><strong>774.78</strong></td></tr></tbody></table></div><p class="table-note">공식 기록과 줄이 다른 경우에는 짝 비교를 할 수 있도록 실제 CSV가 있는 상위안을 썼다. 공식 dashboard 기록은 0절에 있다.</p>
+
+<h3 id="s-강건한-답은-새-시드에서도-버텼다">4.2 두 500시드 묶음의 순위 비교</h3>
+<ul>
+<li><strong><code>1–500</code> · 후보 선발용.</strong> 같은 Case에서 여러 답안을 채점해 robust 1위와 비교안을 정했다.</li>
+<li><strong><code>5001–5500</code> · 보류 검증용.</strong> 확정한 두 답안을 별도의 500개 주문 시나리오에서 다시 채점했다. Case별 기대 도착률과 출발지·하차지 분포는 같다. 시드에 따라 실제 도착 시각, 주문 수, 주문 조합과 순간적으로 몰리는 위치가 달라진다.</li>
+</ul>
+<div class="tablewrap" tabindex="0" role="region" aria-label="선발용과 검증용 500시드 비용"><table class="compare seed-compare"><caption>1–500의 1위와 비교안을 그대로 다시 채점</caption><thead>
+<tr><th scope="col" rowspan="2">Case</th><th scope="colgroup" colspan="2">선발 1–500</th><th scope="colgroup" colspan="2">검증 5001–5500</th><th scope="col" rowspan="2">기존 1위의<br>시드 간 변화</th><th scope="col" rowspan="2">검증 순위</th></tr>
+<tr><th scope="col">기존 1위</th><th scope="col">비교안</th><th scope="col">기존 1위</th><th scope="col">비교안</th></tr>
+</thead><tbody><tr><th scope="row">C1</th><td class="num"><strong>1,180.56</strong></td><td class="num">1,180.70<br><span class="table-note">+0.012%</span></td><td class="num">1,181.43</td><td class="num"><strong>1,180.37</strong><br><span class="table-note">−0.090%</span></td><td class="num">+0.074%</td><td>비교안 역전</td></tr>
+<tr><th scope="row">C2</th><td class="num"><strong>603.48</strong></td><td class="num">614.11<br><span class="table-note">+1.761%</span></td><td class="num"><strong>602.03</strong></td><td class="num">613.85<br><span class="table-note">+1.963%</span></td><td class="num">−0.240%</td><td>기존 1위 유지</td></tr>
+<tr><th scope="row">C3</th><td class="num"><strong>974.54</strong></td><td class="num">974.69<br><span class="table-note">+0.015%</span></td><td class="num">976.37</td><td class="num"><strong>976.18</strong><br><span class="table-note">−0.019%</span></td><td class="num">+0.188%</td><td>비교안 0.19점 낮음</td></tr>
+<tr><th scope="row">C4</th><td class="num"><strong>790.42</strong></td><td class="num">791.55<br><span class="table-note">+0.143%</span></td><td class="num"><strong>789.91</strong></td><td class="num">791.48<br><span class="table-note">+0.199%</span></td><td class="num">−0.065%</td><td>기존 1위 유지</td></tr>
+<tr><th scope="row">C5</th><td class="num"><strong>774.78</strong></td><td class="num">775.54<br><span class="table-note">+0.098%</span></td><td class="num"><strong>773.78</strong></td><td class="num">774.36<br><span class="table-note">+0.075%</span></td><td class="num">−0.129%</td><td>기존 1위 유지</td></tr></tbody></table></div>
+<p class="table-note">비교안 아래의 비율 = (비교안 비용 − 같은 묶음의 기존 1위 비용) ÷ 기존 1위 비용 × 100. 시드 간 변화는 기존 1위 답안의 검증 비용을 선발 비용과 비교한 값이다.</p>
+<p>C2·C4·C5는 기존 1위가 유지됐다. C1은 비교안이 0.14점 뒤지다가 검증에서 <strong>1.06점(0.090%) 낮았다</strong>. C3는 비교안이 0.19점(0.019%) 낮았다. 두 묶음의 순위를 비교한 결과이며, Case별 주문 집중도의 영향을 따로 측정한 실험은 아니다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/insights/INSIGHTS.md">팀 재검증 기록 G13</a></p>
+
+<h2 id="s-범용성-검증">5. 실험 C·D · Case 간 트리 범용성</h2>
+<p><strong>C</strong>는 기존 트리를 임계값까지 옮긴 결과다. <strong>D</strong>는 연결·변수·우선순위를 유지하고 임계값·통로·대수를 다시 맞춘다.</p>
+
+<h3 id="s-나무는-옮겨지지-않았다-실험-c">5.1 실험 C · 트리 그대로 이식</h3>
+<p>실험 시점의 케이스별 우수 트리를 경계값까지 그대로 다른 케이스에 옮겼다. 적용 대상의 통로와 대수는 고정했다. 진한 초록색 대각선은 각 Case의 당시 dashboard 기준 점수다. 그 밖의 칸은 해당 열 기준 대비 비용 증가율이며, 증가율이 작을수록 흰색에 가깝다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/reports/expC-transfer/README.md">실험 C 원본</a></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="트리 이식 결과"><table class="compare transfer-matrix"><thead><tr>
+<th scope="col">나무 ＼ 적용</th>
+<th scope="col">C1</th>
+<th scope="col">C2</th>
+<th scope="col">C3</th>
+<th scope="col">C4</th>
+<th scope="col">C5</th>
+</tr>
+</thead><tbody>
+<tr><th scope="row">C1 트리</th><td class="num heat-baseline"><strong>1,170.20</strong></td><td class="num heat-value" style="--heat:38%">+25.4%</td><td class="num heat-value" style="--heat:14%">+9.4%</td><td class="num heat-value" style="--heat:5%">+3.7%</td><td class="num heat-value" style="--heat:46%">+30.3%</td></tr>
+<tr><th scope="row">C2 트리</th><td class="num heat-value" style="--heat:33%">+21.9%<br><span class="table-note">1–500에서 1시드 반려</span></td><td class="num heat-baseline"><strong>613.62</strong></td><td class="num heat-value" style="--heat:16%">+10.6%</td><td class="num heat-value" style="--heat:5%">+3.7%</td><td class="num heat-value" style="--heat:26%">+17.5%</td></tr>
+<tr><th scope="row">C3 트리</th><td class="num heat-value" style="--heat:9%">+6.6%</td><td class="num heat-value" style="--heat:39%">+26.2%</td><td class="num heat-baseline"><strong>962.70</strong></td><td class="num heat-value" style="--heat:5%">+3.7%</td><td class="num heat-value" style="--heat:32%">+21.3%</td></tr>
+<tr><th scope="row">C4 트리</th><td class="num heat-value" style="--heat:10%">+7.2%</td><td class="num heat-value" style="--heat:5%">+3.9%</td><td class="num heat-value" style="--heat:18%">+12.2%</td><td class="num heat-baseline"><strong>792.02</strong></td><td class="num heat-value" style="--heat:26%">+17.5%</td></tr>
+<tr><th scope="row">C5 트리</th><td class="num heat-value" style="--heat:17%">+11.4%</td><td class="num heat-value" style="--heat:57%">+37.7%</td><td class="num heat-value" style="--heat:22%">+14.7%</td><td class="num heat-value" style="--heat:6%">+4.2%</td><td class="num heat-baseline"><strong>770.88</strong></td></tr>
+</tbody></table></div>
+<p>옮긴 트리는 dashboard 비용이 3.7~37.7% 높았다. 이식한 답 중 다수는 초기 예시 규칙보다 비용이 낮았다. 이 수치는 대상 Case에서 방향·대수를 고정한 상태의 이식 손실이다. 즉시·대기 주문을 가르는 구조는 여러 상위안에서 관찰됐고, 노드 수(6~9)와 <code>urg</code>·<code>w</code>의 하위 분기는 Case마다 달랐다.</p>
+
+<h3 id="s-스케일링-초기값">5.2 실험 D · 트리 구조 고정 후 튜닝</h3>
+<ul>
+<li><strong>후보 선정.</strong> Case마다 1–500시드 무반려 답안을 점수순으로 보고, 중복을 건너뛰어 구조 10개씩(총 50개)을 뽑았다.
+  <ul><li><strong>같은 구조의 기준.</strong> 루트부터 노드 번호를 다시 붙인 뒤 각 위치의 변수, <code>min/max</code>, <code>lo/hi</code> 연결이 모두 같으면 하나로 셌다. 임계값·방향·대수는 비교에서 뺐다. <code>lo</code>와 <code>hi</code>를 바꿔 연결이 달라지면 별도 구조다.</li></ul>
+</li>
+<li><strong>완료된 비교.</strong> 다섯 Case가 절대 임계값을 공유했을 때 <strong>J 5.26%</strong>, Case별 값을 공통 정규화 계수에서 환산했을 때 <strong>J 6.60%</strong>였다. 두 방식 모두 방향과 대수는 Case별로 선택했고, 결과는 별도 500시드로 평가했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">기존 500시드 실행</a></li>
+<li><strong>후속 비교.</strong> 원래 임계값과 환산한 임계값에서 각각 출발해, 각 Case에서 같은 예산으로 다시 탐색한다. <a href="#d-scaling">변수별 시작값과 파일럿 결과</a></li>
+</ul>
+
+<p class="formula">Case i 손실률 = (이식안 비용ᵢ − Case별 강건 기준안 비용ᵢ) ÷ 기준안 비용ᵢ × 100%</p>
+<p class="formula">J = (5개 Case 손실률의 평균 + 5개 Case 중 가장 큰 손실률) ÷ 2</p>
+<p class="table-note">이식안과 기준안은 같은 Case에서 같은 시드로 채점한다. 예를 들어 600점 기준안에 이식안이 630점이면 손실률은 +5%다. 어느 Case라도 반려되면 J를 비운다.</p>
+
+<h4>공통 계수 실험은 어떤 순서로 진행했나</h4>
+<p>네 비교군 모두 트리 구조는 유지했다. 선별과 정밀 탐색의 두 방식은 아래 표의 <strong>공통 절대값·공통 정규화</strong>다.</p>
+<div class="tablewrap"><table><thead><tr><th scope="col">비교군</th><th scope="col">임계값</th><th scope="col">방향·대수</th></tr></thead><tbody>
+<tr><th scope="row">그대로 이식</th><td>원본 그대로</td><td>대상 Case 기준안 그대로</td></tr>
+<tr><th scope="row">공통 절대값</th><td>노드별 숫자 하나를 모든 Case에서 공유</td><td>Case마다 따로 탐색</td></tr>
+<tr><th scope="row">공통 정규화</th><td>노드별 환산 기준과 계수를 공유하고, Case별 대표값으로 실제 임계값을 계산</td><td>Case마다 따로 탐색</td></tr>
+<tr><th scope="row">Case별 튜닝</th><td>대상 Case마다 따로 탐색</td><td>Case마다 따로 탐색</td></tr>
+</tbody></table></div>
+<ol>
+<li><strong>1차 선별.</strong> 50개 구조 × 2개 방식 × 구조·방식당 모델 12개 = <strong>1,200개</strong>. 여기서 모델 1개는 한 구조에 임계값 기준 한 벌과 Case별 방향·대수를 붙여 다섯 Case에 적용한 것이다.</li>
+<li><strong>정밀 탐색과 답안 확정.</strong> 선별을 통과한 15개 구조 × 2개 방식 × 모델 28개 = <strong>840개</strong>를 더 평가했다. 공동 모델 평가 합계는 2,040개다. 별도의 선택 시드에서 최종 채점에 넘길 답안을 고정했다.</li>
+<li><strong>500시드 최종 채점.</strong> 15개 구조 × 비교군 4개(그대로 이식, 공통 절대값, 공통 정규화, Case별 튜닝) × 5개 Case와 Case별 기준안 5개를 합쳐 305개 설정을 기록했다. 305 × 500 = <strong>152,500행</strong>이며, 후보끼리 같은 Case의 동일 CSV는 한 번만 실행하고 기준안은 별도로 실행해, 실제 시드 실행은 <strong>142,000회</strong>였다.</li>
+</ol>
+<p class="table-note">공통 계수와 같은 거리 분기의 중복 평가가 각각 결과에 준 영향은 이 실험에서 따로 측정하지 않았다.</p>
+
+<details id="fixed-tree-threshold-test"><summary>C1의 9노드 트리를 옮겨 임계값만 바꾼 예비 실험</summary>
+<ol><li>각 Case의 강건 상위안에서 통로 방향과 대수를 가져왔다. 배차 트리는 C1의 9노드 구조로 바꿨다.</li><li>공개 시드 11–15에서 노드를 하나씩 보면서 임계값 후보를 비교했다. 이 과정을 전체 트리에 최대 두 번 반복했다.</li><li>정한 답안을 새 시드 25개(<code>2696001–2696025</code>)에서 다시 채점했다. 그 25시드에서 Case별 강건 상위안의 비용도 함께 쟀다.</li></ol>
+<div class="tablewrap" tabindex="0" role="region" aria-label="고정 트리 임계값 조정 비교"><table><thead><tr><th scope="col">Case</th><th scope="col">고정 대수</th><th scope="col">원래 경계</th><th scope="col">경계만 조정</th><th scope="col">Case별 robust</th><th scope="col">robust 대비 차이</th></tr></thead><tbody><tr><th scope="row">1</th><td>21</td><td>1,179.06</td><td>1,182.44</td><td>1,179.06</td><td>3.38</td></tr><tr><th scope="row">2</th><td>24</td><td>946.28</td><td>853.94</td><td>603.91</td><td>250.03</td></tr><tr><th scope="row">3</th><td>22</td><td>1,054.38</td><td>1,003.62</td><td>980.74</td><td>22.89</td></tr><tr><th scope="row">4</th><td>18</td><td>811.89</td><td>812.29</td><td>790.31</td><td>21.98</td></tr><tr><th scope="row">5</th><td>22</td><td>1,149.44</td><td>833.65</td><td>771.59</td><td>62.06</td></tr></tbody></table></div>
+<p>경계를 맞추니 C2·C3·C5는 원래 임계값을 쓸 때보다 개선됐지만, 다섯 Case 모두 Case별 강건 상위안보다 비쌌다. C2에선 250.03점이 남았다. C1 트리 한 개와 제한된 탐색을 비교한 예비 실험이므로 다른 공유 구조의 결과까지 말해 주지는 않는다.</p></details>
+
+<details><summary><strong class="kmj-insight">곽민재의 이식 실험</strong> · 두 트리를 다른 Case에서 40번씩 보정</summary>
+<ul>
+<li><strong>무엇을 옮겼나.</strong> 민재가 각 Case 안에서 따로 최적화한 답안 중 C2의 <code>urg</code> 루트 5노드 트리와 C3의 <code>w</code> 루트 9노드 트리를 골랐다. 원 자료에서 이 출발 답안을 ‘V3’, 이를 다른 Case로 옮긴 실험을 ‘V4’라고 부른다. ‘V2’는 이전 탐색 엔진 버전이며 이 이식 비교의 기준에는 쓰이지 않았다.</li>
+<li><strong>어떻게 비교했나.</strong> 대상 Case의 통로 방향과 옮겨 온 트리 구조는 유지했다. 거리·시간 등의 특성에 맞춰 시작값을 환산한 뒤, 대상 Case에서 임계값과 대수 조합을 최대 40개 채점했다(시드 1–30). 이후 대상 Case 안에서 따로 최적화한 민재 답안과 시드 1–500에서 비교했다.</li>
+<li><strong>결과.</strong> C3 트리는 C4에서 <strong>+1.92%</strong>, C5에서 <strong>+2.42%</strong>였다. 두 답은 검증 시드 5001–5500에서도 무반려였다. C3→C2는 +33.46%, C2→C5는 +25.39%였다.</li>
+<li><strong>해석.</strong> 원래 임계값으로 시작해 같은 40회 예산을 쓴 대조군은 없었다. 이 수치에는 시작값 환산과 현지 보정 효과가 함께 들어 있다.</li>
+</ul><p class="table-note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/https://github.com/AMR-team-14/AMR_Team_14RT.md">민재의 이식 결과표</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/run_experiment.cjs">실행 코드</a></p></details>
+
+<h3 id="d-scaling">5.3 실험 D 후속 · 변수별 스케일링과 시작값</h3>
+<p><strong>스케일링은 출발점을 정한다.</strong> 원본과 환산 방식 모두에서 같은 트리 구조를 유지하고, 그 뒤 각 Case의 실제 단위로 임계값·방향·대수를 정한다. 두 방식은 같은 후보 평가 예산을 쓴다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm-robust-expd/experiments/common/five-case/reports/expD-structure-transfer/WIDE.md">후속 실험 설계</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm-robust-expd/experiments/common/five-case/reports/expD-structure-transfer/warm-start.cjs">시작값과 후보 탐색 코드</a></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="실험 D 변수별 스케일링 계산"><table class="compare"><caption>환산 시작값 계산</caption><thead><tr><th scope="col">변수</th><th scope="col">Case별 대표값</th><th scope="col">실제로 쓴 시작값</th></tr></thead><tbody>
+<tr><th scope="row"><code>de</code></th><td>하차지 → 다음 주문 출발지의 평균 최단거리. 하차 빈도 × 주문 출발 빈도로 가중.</td><td>원본 임계값 × (대상 평균 ÷ 원본 평균). 대상 방향에서 분기가 같은 거리들의 대표 경계로 내린다.</td></tr>
+<tr><th scope="row"><code>dl</code></th><td>주문 출발지 → 하차지의 평균 최단거리. 주문 흐름별 수요로 가중.</td><td>원본 임계값 × (대상 평균 ÷ 원본 평균). 같은 방법으로 거리 경계를 맞춘다.</td></tr>
+<tr><th scope="row"><code>w</code></th><td>평균 서비스 시간 <code>T_service</code> 또는 평균 주문 도착 간격 <code>1/λ</code>. <code>T_service</code>는 <code>de</code>·<code>dl</code> 이동시간과 상하차 시간의 합이다.</td><td>원본 임계값 × (대상 대표값 ÷ 원본 대표값). 두 기준으로 시작 후보를 만든다.</td></tr>
+<tr><th scope="row"><code>qo</code></th><td>출발지당 예상 부하 <code>L = max(1, λ × T_service ÷ 주문이 있는 출발지 수)</code>.</td><td><code>round(원본 임계값 × L대상 ÷ L원본)</code>.</td></tr>
+<tr><th scope="row"><code>urg</code></th><td>긴급 여부 0/1.</td><td>임계값 0.5 고정.</td></tr>
+<tr><th scope="row">대수</th><td>대상 Case의 분당 주문 수 <code>λ</code>와 예상 회전시간 <code>T_cycle</code>. <code>T_cycle</code>는 <code>T_service</code>에 경로상의 평균 교차로 고정 점유시간을 더한 값이다.</td><td><code>round(λ대상 × T_cycle대상)</code>를 허용 범위에 맞춘 대수와, 대상의 기존 우수 대수 양쪽에서 시작한다.</td></tr>
+</tbody></table></div>
+<p class="table-note">원본 대수에 비율을 곱하는 방식은 사용하지 않았다. 두 임계값 시작 방식에 같은 대수 후보 생성 규칙을 썼다. <code>T_service</code>와 <code>qo</code> 부하에는 교차로 항을 넣지 않는다. 진입 대기는 시뮬레이터에서 평가한다. 상세 운행 로그에 배차 시각과 하차 완료 시각이 있으면 두 시각의 차이로 실제 평균 회전시간도 계산할 수 있다. 이 파일럿은 아직 운행하지 않은 방향에도 같은 방식으로 시작값을 주기 위해 경로 기반 추정치를 썼다.</p>
+
+<ul>
+<li><strong>시작 이후의 탐색.</strong> 후보는 코드가 정해진 범위에서 시드 기반 난수로 뽑는다. 시뮬레이터 점수와 반려로 다음 출발 후보를 고른다. AI는 이 탐색 루프에 관여하지 않는다. 방향 후보를 바꿔 보고, 대수는 ±1·±2, <code>qo</code>는 ±1·±2 정수를 제안한다. <code>w</code>는 사전 시간 목록의 가까운 값 또는 현재값에서 5~60% 바꾼 값을 제안한다. 여러 시작점과 반복 이동을 쓰지만 넓은 구간을 전수한 방식은 아니다.</li>
+<li><strong>거리 후보.</strong> <code>de</code>·<code>dl</code>은 후보를 실제로 나누는 경계만 비교한다. 방향이 달라지면 가능한 경계를 다시 계산한다.</li>
+</ul>
+<div class="tablewrap" tabindex="0" role="region" aria-label="de 스케일링과 실제 분기"><table class="compare"><caption>같은 C1 구조를 C2의 같은 방향·24대 시작점에 적용한 예</caption><thead><tr><th scope="col">노드</th><th scope="col">원본 임계값</th><th scope="col">비율 환산</th><th scope="col">C2 대표 경계와 분기</th></tr></thead><tbody>
+<tr><th scope="row"><code>de min</code></th><td>65m</td><td>70.49m</td><td>둘 다 62.5m. 다음 가능 거리는 72.5m라 차량 그룹이 같다.</td></tr>
+<tr><th scope="row"><code>de max</code></th><td>180m</td><td>195.21m</td><td>180m → 185m. 182.5m·185m 차량은 초과 그룹에서 이하 그룹으로 이동한다.</td></tr>
+</tbody></table></div>
+<p><code>de</code>의 C1→C2 환산 비율은 117.55 ÷ 108.39다. 첫 행은 임계값 숫자만 바뀌고 차량 분기는 같았다. 두 번째 행은 일부 차량의 분기도 바뀌었다. <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">파일럿 후보의 시작값과 확정 파일</a></p>
+
+<h4 id="warm-pilot-result">시작값 파일럿 결과</h4>
+<p>같은 트리 구조에서 <strong>원래 임계값</strong>과 <strong>대상 Case에 맞춰 환산한 임계값</strong>으로 각각 출발했다. 두 출발점에 같은 탐색 예산을 주고, 각 Case에서 임계값·방향·대수를 다시 맞췄다.</p>
+<ol>
+<li><strong>어느 출발점이 더 자주 유리했나.</strong> 후보를 고를 때 쓴 시드 <code>211–215</code>에서 구조 9개를 C1~C5에 각각 적용했다. 총 45번의 짝 비교에서 원본 출발이 18번, 환산 출발이 16번 이겼고 11번은 같았다. 이겼다는 것은 반려가 적거나, 반려 수가 같을 때 조정 후 비용이 낮았다는 뜻이다.</li>
+<li><strong>각 방식의 대표 결과는 어땠나.</strong> 두 방식 모두 같은 C2 출신 구조(<code>c2-2</code>)가 대표로 선정됐다. 각 방식에서 튜닝한 다섯 Case의 답안을 고정하고 시드 <code>401–405</code>로 다시 채점했다. 다섯 Case의 손실을 합친 <code>J</code>는 <strong>원본 출발 6.32%, 환산 출발 4.17%</strong>였다. 이 대표 구조의 C3에서는 비용이 1,048.65점에서 997.55점으로 낮아졌다.</li>
+</ol>
+<p><strong>판정.</strong> 45번 비교는 환산이 얼마나 자주 이겼는지 보여주고, <code>J</code>는 대표 구조의 비용이 얼마나 달랐는지 보여준다. 환산은 파일럿 대표안에서 유리했지만 전체 짝 비교에서 더 자주 이기지는 않았다. 최종 5시드는 이번 튜닝·선택에 쓰지 않았으나 기존 답안 아카이브의 평가 범위에 들어 있다. 별도 500시드 본실험(<code>warm-full</code>)은 아직 실행 기록이 없다.</p>
+<p class="table-note">이 실험의 본평가는 공식 주문 분포와 독립 시드를 쓰도록 설계했다. 주문량·긴급 비중을 바꾼 20시드 민감도 대조는 <a href="#s-트리-실험-기록">8.1절 실험 기록</a>에 있다. 발표 초안에서는 주문 도착률 +25% 조건의 다섯 Case가 무반려였다고 보고했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">수요 변경 대조</a></p>
+
+<h2 id="s-답의-구조와-작동-원리">6. 배차 인사이트</h2>
+<h3 id="s-나무는-어떻게-차를-고르나">6.1 배차 트리 읽는 법</h3>
+<figure class="diagram"><figcaption>후보 짝 하나의 우선순위를 읽는 과정</figcaption><ol class="stages"><li><b>후보 만들기</b><span><a href="#dispatch-pair">빈 차량 × 미배정 주문</a>을 한 쌍씩 만든다.</span></li><li><b>트리 안에서 분기</b><span>예를 들어 de≤65면 lo, 초과면 hi다. min은 이하 그룹을, max는 초과 그룹을 앞에 둔다.</span></li><li><b>앞에서부터 비교</b><span>루트의 우선순위부터 읽고 같을 때 다음 분기를 비교한다. 트리 우선순위가 같으면 <code>de</code>, 주문이 들어온 순서, 차량 번호로 가른다.</span></li><li><b>한 짝 배정</b><span>선택한 차와 주문을 후보에서 뺀다. 빈 차와 대기 주문이 남으면 다시 실행한다.</span></li></ol></figure><figure class="diagram"><figcaption>예시 · <code>de≤65m</code> 우선</figcaption><div class="tree-root"><code>de(min, 65)</code></div><div class="tree-fork"><div><b>65m 이하 · 우선</b><section>다음 비교로 이동</section></div><div><b>65m 초과</b><section>해당 가지의 다음 비교로 이동</section></div></div></figure><p class="table-note">고정 구조에서 임계값만 바꾼 비용 비교는 <a href="#fixed-tree-threshold-test">5.2절의 예비 실험</a>에 있다.</p>
+
+<h3 id="s-두-상황을-가르는-루트">6.2 즉시 배차와 대기 후 배차</h3>
+<figure class="diagram"><figcaption>주문이 방금 들어왔는지 확인하는 분기</figcaption><div class="tree-root"><code>w ≤ ε</code> · 배차 전 대기시간</div><div class="tree-fork"><div><b>방금 들어온 주문</b><section><strong>방금 들어온 주문을 맡길 차량은?</strong><br><code>w=0</code>이면 대기 없이 바로 배정한 경우다.</section></div><div><b>이미 기다리던 주문</b><section><strong>여러 주문이 기다리면 어느 건을 먼저 보낼까?</strong><br><code>w&gt;ε</code>이면 주문 간 우선순위도 바뀐다.</section></div></div><p class="note">ε는 즉시 도착으로 간주하는 짧은 시간이다.</p></figure><ul>
+<li><code>w</code>는 주문이 배차를 기다린 시간(분)이다. <strong>임계값을 키우면 이미 잠깐 기다린 주문도 즉시 배차 가지로 들어간다.</strong>
+  <ul>
+  <li>예를 들어 0.001분은 0.06초, 0.05분은 3초다.</li>
+  <li>C1의 같은 21대 트리에서 <code>w</code> 루트 임계값을 3초에서 0.06초로 줄이자 500시드에서 5.50점 내려갔다. 이 답안에서 임계값을 0~0.18초 안에서 바꿨을 때는 뚜렷한 차이가 없었다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/EXPERIMENTS.md#L227">C1 임계값 대조</a></li>
+  </ul>
+</li>
+<li>정확히 <code>w=0</code>인 주문이 배정될 때 같은 출발지에 다른 미배정 주문이 있었는지는 <a href="#s-qo-분기-재검증">아래의 팀 재실행 표</a>에서 비교했다.</li>
+</ul><figure class="diagram"><figcaption>Case 2 robust에서 가장 먼저 보는 변수는 <code>qo</code></figcaption><div class="tree-root"><code>qo(max,2)</code></div><div class="tree-fork"><div><b>같은 출발지에 3건 이상 · 우선</b><section>이 출발지의 주문을 먼저 배정한다. 이 가지에서는 먼 차에 가점을 주지 않아 <code>de</code>가 짧은 차가 앞선다.</section></div><div><b>같은 출발지에 2건 이하</b><section>방금 들어온 일반 장거리 주문에는 먼 차를 불러오는 회송 가지가 적용될 수 있다.</section></div></div></figure><p><strong>같은 출발지에 주문이 몰리면 회송용 먼 차 우대를 끄고, 가까운 차부터 보낸다.</strong> 24대·방향·나머지 트리를 고정하고 이 예외만 빼니 dashboard는 663.01점 그대로였고 새 25시드는 603.91→603.90점이었다. 모든 주문에 대해 먼 차 우대를 끄면 새 25시드 비용은 858.89점이었다. 회송 가지의 효과는 컸지만, <code>qo</code> 예외 분기의 단독 효과는 이번 대조에서 확인되지 않았다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/best/case2-robust.csv">구현된 5노드 트리</a></p>
+
+<p>시뮬레이터는 대기 주문과 빈 차의 조합마다 트리를 끝까지 따라가 우선순위를 비교한다. 주문이 한 건이어도 빈 차가 여러 대라면, 아래쪽의 <code>de</code> 분기가 어떤 차를 보낼지 바꿀 수 있다. <code>dl</code>은 한 주문에서 모든 차에 같은 값이지만, 주문마다 다른 차량 선택 규칙을 적용하게 해 준다. 같은 <code>qo</code> 값만 나오는 배차에서는 <code>qo</code> 노드가 그 후보들을 더 나누지 못한다. <code>w≤ε</code>에는 짧게 기다린 주문도 들어가므로 그 가지 전체의 <code>qo</code> 분기는 로그로 확인한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a></span></p>
+<h4 id="s-qo-분기-재검증">팀 재실행 · 즉시 배차에서 <code>qo</code> 분기는 얼마나 쓰이나</h4>
+<p class="callout"><strong>정확히 <code>w=0</code>인 567,922건에서 <code>qo&gt;1</code>은 0건이었다. <code>w≤0.005분</code>으로 넓히면 C5에서 1건이 나왔다.</strong></p>
+<p><code>qo</code>는 이 주문을 포함한 같은 출발지의 미배정 주문 수다. 따라서 배차 후보에서 <code>qo=0</code>은 코드상 불가능하다. <code>w=0</code>은 이 주문이 방금 도착했다는 뜻이다. 빈 차가 이미 있고 주문이 한 건씩 들어오는 경우에는, 앞선 이벤트에서 배정 가능한 주문을 처리했으므로 새 주문만 남아 <code>qo=1</code>이다. <code>w</code> 값 자체로 같은 출발지의 다른 주문 수가 결정되지는 않는다. 팀 재실행은 이 패턴의 관측 범위와 짧은 대기를 포함했을 때의 예외를 확인했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/simulator/internal/jsim.cjs">배차 평가 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md#L187">곽민재의 선행 관찰</a></p>
+<p><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/team/scores.json">팀 답안 아카이브</a>에서 Case마다 500시드 비용이 가장 낮은 무반려 답안과, 그 답안과 대수가 다른 최저 비용 답안을 골랐다. 기본 수요에서 답안당 시드 <code>5001–5012</code>로 재실행해 실제로 배정된 주문을 셌다. 열의 <code>qo&gt;1</code>은 같은 출발지에 대기 중인 주문이 두 건 이상이었다는 뜻이다. 표는 실제 배정된 주문을 센다. 트리가 검토한 주문·차량 후보 쌍은 아래 노드 계측에서 따로 센다.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="케이스별 즉시 배차와 qo 재현 결과"><table><caption>케이스별 즉시 배차와 qo 재현 결과</caption><thead><tr><th scope="col">케이스</th><th scope="col">AGV 대수</th><th scope="col">전체 배차</th><th scope="col"><code>w=0</code></th><th scope="col"><code>w=0</code>에서 <code>qo&gt;1</code></th><th scope="col"><code>w≤0.005분</code>에서 <code>qo&gt;1</code></th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>21·20</td><td>204,144</td><td>133,705</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">2</th><td>24·25</td><td>116,484</td><td>116,316</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">3</th><td>22·23</td><td>116,484</td><td>112,362</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">4</th><td>18·16</td><td>84,476</td><td>82,187</td><td>0</td><td>0</td></tr>
+<tr><th scope="row">5</th><td>22·21</td><td>124,338</td><td>123,352</td><td>0</td><td>1</td></tr>
+<tr><th scope="row">합계</th><td>—</td><td>645,926</td><td>567,922</td><td>0</td><td>1</td></tr>
+</tbody></table></div>
+<p>또한 팀 아카이브의 케이스별 500시드 상위 답안 10개씩을 조사했다. <code>w≤0.005분</code> 가지 아래에 <code>qo</code> 노드를 둔 답안은 C2에서 2개, C4에서 10개, C1·C3·C5에서 0개였다. 민재의 V3 코드는 <code>w≤0.006분</code> 가지에서 새 <code>qo</code> 노드 생성을 제한하고, 방문 기록을 바탕으로 한쪽 분기만 쓰는 노드를 제거한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v3_engine/src/alternating_flow_beam_sa.cpp#L1088">곽민재 V3 탐색 코드</a> 노드가 없는 답안이 이 원리를 의도적으로 적용했는지는 구조만으로 알 수 없다.</p>
+<p><strong>써도 점수가 달라지지 않은 분기.</strong> 상위 답안 두 개의 <code>qo</code> 노드를 시드 <code>5001–5025</code>에서 따로 확인했다. C4 강건성 1위(<code>76de42acbc69</code>)에서는 주문·차량 후보 쌍의 노드 방문 250,516회가 모두 <code>qo=1</code>이었고, C2 상위안(<code>06d4591f7129</code>)에서도 126,246회 모두 같았다. 해당 노드를 제거한 뒤 두 답안 모두 배차 기록의 해시, 비용(C4 794.2486, C2 610.8396), 반려 0건이 그대로였다. 방문 횟수는 실제 배차 건수와 단위가 다르다.</p>
+<p><strong>설계에 적용할 범위.</strong> <code>qo=0</code>을 요구하는 가지는 코드로 사전에 거를 수 있다. 정확히 <code>w=0</code>인 가지에서 <code>qo</code>가 일정했는지는 위 재실행의 관측 결과다. 짧게 기다린 주문까지 넣으면 C5에서 실제 예외가 나왔으므로, <code>w≤ε</code> 가지는 일괄 금지보다 노드별 제거 대조가 적합하다. 재현 범위는 기본 수요와 상위 답안 10개다. 다음 실험에서는 원본, <code>qo</code>만 뺀 안, 비운 자리에 다른 분기를 넣은 안을 같은 독립 시드에서 비교한다. 세 안의 배차·비용·반려를 기록해 빈 자리를 재사용한 효과를 확인한다.</p>
+<h3 id="s-먼-빈-차를-일부러-보내는-이유">6.3 회송 가지가 빈 차를 움직이는 방식</h3>
+<p class="callout"><strong>같은 주문에서 <code>dl</code>은 모든 차량에 같다.</strong> <code>dl</code>은 차량 후보를 나누지 않고 이 주문에 어느 차량 선택 규칙을 쓸지 정한다. 실제로 차량을 가르는 것은 차량마다 다른 <code>de</code>다.</p><figure class="diagram"><figcaption>Case 4 dashboard 789.20 후보에서 회송을 고르는 실제 가지</figcaption><div class="tree-root"><code>w ≤ 0.001</code> · 거의 즉시 배차</div><div class="tree-fork"><div><b>일반 주문</b><section><code>dl &gt; 149.7m</code>이면 <code>de &gt; 95.9m</code> 차량 그룹 우선</section></div><div><b>긴급 주문</b><section>이 회송 가지 대신 해당 트리의 긴급 가지를 따른다.</section></div></div><p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/best/case4-dashboard.csv">원본 CSV</a></p></figure><figure class="diagram"><figcaption>Case 5 예시 · 일반 주문 덕분에 B의 빈 차가 A를 거친다</figcaption><svg class="flow-art" viewBox="0 0 620 245" role="img" aria-label="Case 5 예시 · 일반 주문 덕분에 B의 빈 차가 A를 거친다"><defs><marker id="case5-drive-tip" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path class="svg-arrow" d="M0 0 L8 4 L0 8 Z"/></marker></defs>
+<rect class="svg-highlight" x="30" y="73" width="151" height="80" rx="12"/><rect class="svg-box" x="441" y="73" width="151" height="80" rx="12"/>
+<text x="105" y="105">A 구역</text><text class="svg-sub" x="105" y="131">일반 주문 출발지</text>
+<text x="517" y="105">B 구역</text><text class="svg-sub" x="517" y="131">빈 차 · 하역지</text>
+<path class="svg-wire" d="M432 97 H190" marker-end="url(#case5-drive-tip)"/><text class="svg-sub" x="309" y="82">① B에 있던 빈 차가 A로 이동</text>
+<path class="svg-wire" d="M190 128 H432" marker-end="url(#case5-drive-tip)"/><text class="svg-sub" x="309" y="153">② A에서 적재하고 B로 운반</text>
+<text x="310" y="201">A에 있던 가까운 차는 다음 주문에 쓸 수 있다</text></svg></figure><ul><li>바꾸는 것은 <strong>어느 위치에 있던 빈 차를 이 주문에 배정할지</strong>다. 다음에 그 차가 더 먼 거리를 공차로 이동하는 것은 그 결과다. 주문의 출발지·목적지는 그대로다.</li><li><code>de&gt;95.9m</code>는 115m와 165m를 같은 우선 그룹으로 둔다. 말단에서 그룹 내부는 평가기의 기본 <code>de</code> 오름차순이라 <strong>115m가 먼저</strong>다. 둘 중 어느 것도 최대 거리일 필요가 없다. 우선 그룹에 빈 차가 없으면 45m도 배정될 수 있다.</li><li>일반 주문에 회송 가지를 걸어 긴급 출발지 근처의 차를 남기는 것이 주된 예다. Case 3처럼 일부 긴급 주문의 가까운 차를 양보시키는 별도 가지도 있다.</li></ul><div class="tablewrap" tabindex="0" role="region" aria-label="회송 규칙의 두 거리"><table><thead><tr><th scope="col">Case</th><th scope="col">어떤 주문을 고르나 · <code>dl</code></th><th scope="col">어느 차를 우선하나 · <code>de</code></th></tr></thead><tbody><tr><th scope="row">1</th><td>막 들어온 <code>dl≤50m</code> 주문<ul class="cell-list"><li>예: STOR-B→PICK</li></ul></td><td>180m 초과. SHIP에서 빈 차를 불러옴</td></tr><tr><th scope="row">2</th><td>robust의 막 들어온 일반 주문 중 205m 초과</td><td>87.5m 초과 그룹. <code>qo≤2</code> 분기 안에서 적용</td></tr><tr><th scope="row">3</th><td>일반 260m 초과 / 긴급 220m 초과</td><td>일반 140m 초과 / 긴급 20m 초과</td></tr><tr><th scope="row">4</th><td>789.20 후보의 즉시 배차 일반 주문 중 149.7m 초과</td><td>95.9m 초과</td></tr><tr><th scope="row">5</th><td>23대 계열의 막 들어온 일반 주문 중 135m 초과</td><td>150m 초과. B에 있던 차로 A의 주문을 픽업</td></tr></tbody></table></div><p>표의 두 열은 <strong>주문을 고르는 경계</strong>와 <strong>그 주문에 보낼 차량 그룹의 경계</strong>다. 각 방향에서 실제 가능한 거리 구간으로 후보를 만들고 비용으로 선택했다. 예의 45·115·165m는 그룹 비교를 설명하기 위한 숫자다.</p>
+
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · 민재는 빈 차를 주문 없이 미리 옮기는 방법도 시험했다. 그 대조에서는 공차 이동과 교차로 통과가 늘어 비용이 올랐다. 위 회송 규칙은 실제 일반 주문이 있을 때 그 주문에 먼 쪽의 빈 차를 배정한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 2</span></p>
+<p><strong>회송은 적용 조건과 함께 평가한다.</strong> C1의 고정 21대 트리에서 <code>dl≤50</code> 아래 <code>de max 180</code>만 남긴 간소화는 기준 대비 −0.01점이었다. 도착 가지의 <code>dl</code> 조건을 없애면 +18.33점이었다. 이 결과는 거리 분기와 상위 주문 조건의 결합 효과다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">C1 가지 제거 대조</a></p>
+<h3 id="s-긴급-꼬리를-줄이는-다른-장치">6.4 긴급 꼬리를 줄이는 다른 장치</h3>
+<figure class="diagram"><figcaption>Case 1의 19대 기준 트리 · 가까운 차와 먼 차에서 긴급 우선이 달라지는 부분</figcaption><div class="tree-root"><code>de(min,65)</code> · <code>de</code>가 짧은 쪽 우선</div><div class="tree-fork"><div><b>65m 이하 · 우선</b><section><code>qo&gt;1</code>이면 <strong>긴급 우선</strong></section></div><div><b>65m 초과</b><section><code>dl≤65</code> 및 <code>qo≤1</code>이면 <strong>일반 우선</strong></section></div></div><p class="note"><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/experiments/case1/best-answer.csv">19대 기준 트리 CSV</a></p></figure>
+
+<ul>
+<li>덜 기다린 긴급을 먼저: 긴급 주문끼리는 오래 기다린 주문이 아니라 덜 기다린 주문을 먼저 잡는 나무가 이겼다(Case 1 <code>w min 2.45</code>, Case 4 <code>w min 0.75</code>). 이미 P95보다 늦은 주문을 더 미뤄도 그 주문 때문에 P95가 더 오르지 않을 수 있다. 다만 해당 주문의 대기는 전체 평균 대기에도 들어간다. 그 대신 아직 살릴 수 있는 주문을 구하면 경계선 자체가 내려간다. Case 1에서 두 경계값(2.45, 0.75)은 목표 95백분위(약 5.1분)에서 빈 차 이동시간을 뺀 값과 맞았다.</li>
+<li>먼 빈 차에는 긴급을 미룬다(<code>urg min</code>): C1의 21대 트리에서 원거리 대기 가지의 <code>urg min</code>만 제거하면 500시드 평균 비용이 18.66점 높았다. 가까운 차가 뒤이어 배차될 수 있는 조건에서의 대조다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">원거리 보류 대조</a></li>
+</ul>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · 발표에서는 두 규칙을 함께 설명하면 된다. 먼 차는 가까운 일반 주문을 맡아 긴급 주문을 가까운 차량에 남겨 두고, 가까운 차는 아직 늦지 않은 긴급 주문을 골라 95백분위가 더 밀리는 것을 줄인다. 효과는 평균 대기와 긴급 P95를 함께 확인한다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 2 · 인사이트 3</span></p>
+<h3 id="s-지도-쪽-병목">6.5 Case별 통로 병목</h3>
+<figure class="diagram"><figcaption>Case 4의 18대 탐색안 · 같은 주문 분류도 통로가 바뀌면 달라진다</figcaption><div class="tree-root"><code>urg</code> · 일반 주문 가지 발췌</div><div class="tree-fork"><div><b><code>dl≤111.2m</code></b><section>기본 배차 비교로 진행</section></div><div><b><code>dl&gt;111.2m</code></b><section>통로 변경 뒤 S8→S1·S8→S10이 이쪽에 들어오고, <strong><code>de&gt;90m</code> 우선</strong>한다.</section></div></div><p class="note">뒤집은 통로에서 두 흐름의 <code>dl</code>은 각각 141.2m와 171.2m였다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case4/NOTES.md#L123">방향 변경과 실제 거리</a></p></figure>
+
+<ul>
+<li>교차로: 통과 차량은 빈 교차로에서도 0.36분(21.6초)을 쓴다. 다른 차가 점유 중이면 진입 대기가 추가된다. 가상 대조에서 가장 붐비는 교차로 하나의 점유 시간을 없애면 Case 1은 72점, Case 3은 70점이 줄었다. Case 4 가상 대조에서 교차로 때문에 늘어난 비용은 297.03점이었다. 그중 <strong>86.3%</strong>가 고정 통과 시간, 13.7%가 차량 간 대기에서 나왔다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md">교차로 반사실 비교</a></li>
+<li>주차 진공: 빈 차가 거의 머물지 않는 스테이션이다. 해당 진단에서 Case 5 A-S1의 유휴 주차 비율은 0.0%였고, 긴급 꼬리 사건의 52.1%가 이곳에서 출발했다. 주차 부족의 단독 효과를 알려면 다른 조건을 고정한 대조가 필요하다.</li>
+<li>꼬리의 원인이 케이스마다 다르다. Case 1은 꼬리 순간의 86%가 놀고 있는 차가 0대(용량 부족)였고, Case 2·3은 80~98%가 놀고 있는 차가 있는데 멀리 고여 있는 경우(공간 편중)였다. 이 표본에서 C1에서는 대수를, C2·C3에서는 빈 차의 위치와 회송 방향을 우선 점검할 근거다.</li>
+</ul>
+<p><strong class="kmj-insight">곽민재의 인사이트</strong> · <strong><code>dl</code>이 짧아도 비용이 오를 수 있다.</strong> <code>sum_fd</code>는 주문 흐름마다 유량 × <code>dl</code>을 더한 값이다. 같은 방향에서 빈 차가 긴급 출발지로 돌아가는 시간과 교차로 점유까지 좋아지는지는 시뮬레이션에서 따로 봐야 한다. 민재는 일반 유량의 이동 효율이 크게 나빠지지 않는 후보 중에서 긴급 접근이 좋은 방향을 찾고, 강연결을 유지한 순환 반전도 시험했다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a> · PART 1·2 · 교차로와 통로 방향</span></p>
+<h3 id="s-대수">6.6 대수</h3>
+<figure class="diagram"><figcaption>Case 5의 두 대표 트리 · 차량 대수와 함께 회송 대상도 달라졌다</figcaption><div class="tree-root">막 들어온 주문에 적용하는 가지 발췌</div><div class="tree-fork"><div><b>22대 · robust와 같은 방향 계열</b><section><code>w≤0.1</code> → <code>dl&gt;155m</code> → <strong><code>de&gt;150m</code> 우선</strong></section></div><div><b>23대 · dashboard와 같은 방향 계열</b><section><code>w≤0.01</code> → 일반 주문의 <code>dl&gt;135m</code> → <strong><code>de&gt;150m</code> 우선</strong></section></div></div><p class="note">두 계열에서 확보한 776.10·770.94 답안의 가지다. 정확한 최종 제출 CSV와 구분한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/answer_case5_776.csv">22대 트리</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/cand_77094.csv">23대 트리</a></p></figure>
+
+<p>차 한 대는 15점이다. 전체 평균 대기비가 같을 때 한 대를 줄여 긴급 P95가 0.15분(9초) 늘면, 차량비 절감 15점이 상쇄된다. 강의 공식으로 계산하면 Case 1은 9~16대지만 비용 최적은 21대였다. 그 차이는 대기 비용을 줄이려고 사는 여유 차다. robust 기준에서는 팀의 강건한 답들의 대수를 ±1~2 바꿔 봐도 지금 대수가 모두 최저였다.</p>
+
+<p>실험 D는 대상 Case의 <strong>분당 주문 수 × 예상 회전시간</strong>을 허용 대수 범위의 정수로 옮긴 추정값과 대상의 기존 우수 대수를 둘 다 출발점으로 쓴다. <a href="#d-scaling">변수별 시작값 계산</a> 예상 회전시간은 <code>de</code>와 <code>dl</code>에 해당하는 이동시간, 상하차 시간, 교차로 고정 통과시간을 포함한다. 교차로 진입 대기는 채점에서 계산한다. 기존 우수 대수의 주변 후보도 같은 점수로 비교한다.</p>
+<h2 id="s-결과">7. 결과표</h2>
+<h3 id="s-케이스별-두-벌의-답">7.1 공개 상위안과 강건 상위안</h3><p>두 답안의 전체 점수는 <a href="#s-500시드-비교">4.1절 교차 채점표</a>에 있다.</p><ul><li><strong>Case 5만 dashboard와 robust의 차량 대수가 다르다.</strong><ul>
+<li>공개 쪽은 23대, robust 쪽은 22대다. 공개 쪽 방향에서는 A에서 B로 가는 일반 주문 흐름 세 개에 같은 회송 기준을 적용할 수 있고, robust 계열에서는 주로 두 흐름에 쓴다. 회송은 그 일반 주문에 B쪽 빈 차를 배정해 A쪽 차를 남기는 방식이다.</li>
+<li>Case 5의 두 계열을 대표하는 23대안(공개 770.94)과 22대안(공개 776.10)을 새 25시드에서 비교했다. 23대안은 긴급 비용 4.14점을 절약했지만, 차량비 15점과 평균 대기비 4.56점이 늘어 총 15.42점 비쌌다.</li>
+<li>방향과 트리도 다른 두 답안의 비교다. 차량 한 대만의 영향은 이 결과에서 분리할 수 없다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/case5/NOTES.md#L106">Case 5 두 계열의 기록</a></li>
+</ul></li></ul>
+
+<h3 id="s-비용이-어디서-나오나-11-23-공통-절차-답-기준">7.2 C2의 낮은 긴급 대기비</h3><p>현재 각 Case의 robust 상위안을 같은 1–500시드에서 평가하면 C2의 긴급 픽업 P95는 <strong>1.64분</strong>으로 가장 짧다. 다른 Case는 3.49~5.23분이었다. C2의 긴급 비용은 164.42점으로 총비용의 약 27%다. 긴급 주문 비율 8.1%는 입력 특성이고, 비용에 직접 들어가는 값은 긴급 P95다. 공식 채점기로 재계산했다.</p>
+
+<h2 id="s-실험-기록">8. 실험 기록과 남은 질문</h2>
+<h3 id="s-트리-실험-기록">8.1 실험 기록을 누적하는 방법</h3>
+<p>회차별로 날짜·실행 링크·비교 조건·시드·결과·판정을 한 행씩 남긴다. 실패와 반려도 포함하고, 파일럿과 본실험을 표시한다. 새 결과가 결론이나 적용 범위를 바꾸면 <a href="#s-범용성-검증">5절</a>에 반영한다.</p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="트리 이식과 분기 검증 기록"><table class="compare"><caption>트리 이식과 분기 검증 기록</caption><thead><tr><th scope="col">실험·상태</th><th scope="col">무엇을 비교했나</th><th scope="col">평가 조건</th><th scope="col">결과와 판정</th><th scope="col">원자료</th></tr></thead><tbody>
+<tr><th scope="row">실험 C · 완료</th><td>다른 Case에 구조와 임계값 그대로 이식</td><td>대상 방향·대수 고정, 공개 11~15 기준</td><td>이식 비교 비용 +3.7~37.7%</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/reports/expC-transfer/README.md">실험 C</a></td></tr>
+<tr><th scope="row">실험 D · 공동 계수 본실험 완료</th><td>공통 절대값 vs 공통 정규화</td><td>50개 구조 선별, 15개 정밀 탐색, 별도 최종 500시드</td><td>J 5.26% vs 6.60%. 공통 정규화가 이 비교에서 밀림</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">실행 46455124769</a></td></tr>
+<tr><th scope="row">실험 D · 시작값 파일럿 완료</th><td>원본·정규화 시작점에서 케이스별 보정</td><td>9개 정밀 탐색 구조, 최종 5시드</td><td>45번 비교에서 원본 18승·환산 16승·동점 11건. 대표 구조의 최종 5시드 <code>J</code>는 6.32%와 4.17%. <a href="#warm-pilot-result">집계 기준</a></td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">실행 46628391664</a></td></tr>
+<tr><th scope="row">곽민재 V4 · 완료</th><td>고정 트리의 케이스별 40회 보정</td><td>1~500 및 5001~5500 평가</td><td>C3→C4 +1.92%, C3→C5 +2.42%, C3→C2 +33.46%. Case에 따라 차이</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v4_transfer/REPORT.md">V4 보고서</a></td></tr>
+<tr><th scope="row">즉시 배차 <code>qo</code> 재검증 · 완료</th><td><code>w=0</code>과 <code>w≤0.005분</code>, C2·C4 노드 제거 전후 비교</td><td>5개 Case에서 각 2개 답안·12시드, 제거 대조는 2개 답안·25시드</td><td>정확히 <code>w=0</code> 예외 0건. 짧은 대기까지 포함하면 C5 1건. 제거한 두 답안은 관측 시드에서 배차·비용·반려가 같음</td><td><a href="#s-qo-분기-재검증">6.2절 재현 표</a></td></tr>
+<tr><th scope="row">실험 D · 시작값 본실험 미실행</th><td>원본·환산 시작점에 같은 예산, 케이스별 임계값·방향·대수 탐색</td><td>공식 수요, 선택과 분리한 최종 500시드</td><td>실행 후 평균·최악 손실, J, 반려와 케이스별 승패 기록</td><td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm-robust-expd/experiments/common/five-case/reports/expD-structure-transfer/WIDE.md">warm-full 설정</a></td></tr>
+</tbody></table></div>
+
+
+<h3 id="s-틀렸던-판단과-교훈">8.2 실패한 설계와 다시 확인할 교훈</h3>
+<ul>
+<li>&quot;수학적 전역 최적, 개선 불가.&quot; 초기 기술 보고서(TR-2026-AGV-05)는 Case 3·5를 방향 전수 조사를 근거로 전역 최적이라 했고, Case 1·4도 개선 여지가 1~2점이라 했다. 이후 새 시드 평균으로 Case 3은 1,006에서 976으로, Case 5는 837에서 774로, Case 4는 838에서 790으로 내려갔다. 이전과 이후의 시드 묶음이 달라 개선 폭을 그대로 비교하기 어렵다. 방향을 전수 조사해도 각 방향의 트리·대수까지 최적으로 찾았다는 근거는 따로 필요하다.</li>
+<li><strong>작은 순위 차이는 새 시드에서 재확인.</strong> C1의 0.14점 차이는 검증용 500시드에서 뒤집혔다. <a href="#s-강건한-답은-새-시드에서도-버텼다">4.2 검증표</a></li>
+<li>탐색 후보 목록과 중복. 거리 그리드는 다른 분기를 한 번씩 비교하고, 시간 그리드는 후보가 빠진 구간을 확인한다. 962.45를 16만 개 탐색이 놓친 원인은 탐색량이 아니라 후보 간격이었다. 더 깊이 보기 전에 후보에서 빠진 구간이 없는지부터 확인해야 한다.</li>
+<li>순위를 매기는 기준과 최종 기준의 불일치. 방향을 규칙 한 줄로 줄 세우면 다듬은 나무 기준의 좋은 방향이 상위에서 빠진다.</li>
+</ul>
+
+<h3 id="s-한계와-남은-질문">8.3 적용 범위와 남은 질문</h3>
+<ul>
+<li>제출 형식의 한계. 나무가 볼 수 있는 특성은 다섯 개뿐이고, 주문의 출발 구역, 차가 있는 구역, 전체 대기열 길이, 시각은 볼 수 없다. 제출 형식 밖 대조에서 &quot;입고장 주문에는 SHIP의 빈 차를&quot; 규칙 하나만 넣어도 Case 1이 84점(7~10%) 내려갔다. Case 1의 이 대조는 입력 특성을 추가했을 때 더 탐색할 여지가 있음을 보여준다.</li>
+<li>Case 1의 공유 자식 실험은 웹 검사를 통과했다는 팀 기록이 있다. 팀 제출 명세는 부모가 하나인 트리를 요구하므로, 발표와 제출에는 그 명세를 충족한 답을 사용한다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">답안 형식</a></li>
+<li>dashboard 기록과 저장소에서 내려받을 수 있는 답안은 공개 범위가 다르다. 확인한 저장소 표에서는 Case 2·4·5 팀 기록의 정확한 제출 파일이 공개 답안에 없고, Case 3은 dashboard 962.28과 같은 정밀도(962.2805)의 별도 저장소 후보가 있다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/README.md">저장소 순위와 답안</a></li>
+<li>robust 재검증. 1~500은 팀이 후보를 반복 비교한 시드이므로, 여기서 선발한 답은 5001~5500의 결과도 함께 본다.</li>
+</ul>
+
+<h2 id="s-발표-구성-제안">9. 발표 구성 제안</h2>
+<p>교수님과 조교님이 과제를 알고 있다는 전제로 시작한다. 첫 30초에는 실험 결과를 읽는 데 필요한 <strong>공개 11–15시드, 강건성 1–500시드, 답안 선택과 재검증의 구분</strong>만 짚는다. 발표 15분, 질의응답 3분. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">팀 발표 요구사항</a></p>
+<div class="tablewrap" tabindex="0" role="region" aria-label="두 파트로 나눈 15분 발표"><table><caption>15분 발표 구성</caption><thead><tr><th scope="col">파트</th><th scope="col">발표자·시간안</th><th scope="col">설명할 내용</th></tr></thead><tbody>
+<tr><th scope="row">1. 실험 설계·진행·결과</th><td>장승민 · 8분</td><td><ol class="cell-list">
+<li><strong>설계.</strong> 무엇을 고정하고 무엇을 바꿨는지, 기준안과 시드를 어떻게 맞췄는지 설명한다.</li>
+<li><strong>진행.</strong> 공개 후보 탐색(A) → 같은 Case 재검증(B) → 트리 이식(C) → 구조 고정 후 보정(D) 순으로, 각 결과가 다음 실험으로 이어진 이유를 설명한다.</li>
+<li><strong>결과.</strong> 공개·강건 답안이 달라진 사례와 트리 이식 손실을 표로 보여준다. D의 공통 계수 500시드 결과와 시작값 파일럿은 평가 범위를 구분해 전달한다.</li>
+</ol><a href="#s-실험-체계">실험 설계</a> · <a href="#s-500시드-비교">강건성 교차 채점표</a> · <a href="#s-범용성-검증">이식 실험</a></td></tr>
+<tr><th scope="row">2. 배차 인사이트·현업</th><td>곽민재 · 7분</td><td><ol class="cell-list">
+<li><strong>인사이트.</strong> 교차로 점유와 편승 회송을 대표 사례로 설명한다. 어떤 조건에서 효과가 관찰됐는지 함께 짚는다.</li>
+<li><strong>현업 조사·현업자 인터뷰.</strong> 조사에서 확인한 운영 조건과 인터뷰에서 들은 실무 제약을 설명한다. 실험에서 관찰한 배차 방식이 현장에서 성립하려면 어떤 정보와 조건이 필요한지 연결한다.</li>
+</ol><a href="#s-답의-구조와-작동-원리">배차 인사이트</a> · <a href="#s-한계와-남은-질문">현장 적용 범위</a></td></tr>
+</tbody></table></div>
+<h3 id="s-질의응답">발표 전 스스로 답해 볼 질문</h3>
+<div class="qa">
+<details><summary>Case 1의 dashboard 최저 1,170.20을 곧바로 채택하면 왜 안 되나?</summary><p>Case 1은 수업 기록상 별도 시드가 채점 기준이다. dashboard 최저안은 robust에서 1,184.05였고, 다른 후보는 1,180.70이었다. 5001~5500에서는 그 후보가 1,180.37로, robust 최저안보다 1.06점 낮았다. <a href="#s-케이스별-두-벌의-답">결과표</a></p></details>
+<details><summary>멀리 있는 차를 고르면 어떤 주문이 이득을 보나?</summary><p>Case 5에서는 A에서 출발하는 일부 일반 주문이 B의 빈 차를 불러온다. 가까운 A 차량이 먼저 소진되는 것을 막으면서, 다음 긴급 주문의 공차 이동과 픽업 대기를 줄이는 방식이다. <a href="#s-먼-빈-차를-일부러-보내는-이유">회송 규칙</a></p></details>
+<details><summary>Case 4 교차로의 86.3%라는 숫자의 분모는 무엇인가?</summary><p>교차로를 없앤 가상 대조와 기존 모형 사이의 297.03점 차이다. 그중 약 86.3%가 고정 통과 시간이다. 전체 운영비의 비율과 구분한다. <a href="#s-지도-쪽-병목">반사실 비교</a></p></details>
+<details><summary>왜 방향·대수·트리를 함께 봤나?</summary><p>방향이 바뀌면 같은 주문의 <code>de</code>·<code>dl</code>과 교차로 통과 횟수가 달라진다. 대수가 달라지면 어느 위치에서 차가 비어 있는지도 바뀐다. 그래서 각 방향에서 대수와 배차 규칙을 함께 맞춰 같은 시드로 비용과 반려를 비교했다. <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a></span></p></details>
+<details><summary>다른 Case에도 같은 트리를 쓸 수 있나?</summary><p>곽민재가 C3 트리를 옮겨 임계값·대수를 40회까지 보정했을 때, C4·C5에서 각 Case의 민재 기준안보다 각각 +1.92%, +2.42%였다. 결과는 대상 Case에 따라 달랐다. 원본·환산 시작값을 같은 예산으로 비교하는 실험은 파일럿까지 마쳤다. <a href="#s-스케일링-초기값">이식 실험</a> <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a></span></p></details>
+<details><summary>실제 현장에서는 어떤 정보를 더 쓸 수 있나?</summary><p>출발·도착 구역과 구역별 유휴차 정보가 후속 검토 대상이다. Case 1의 비용 차이는 시뮬레이션에서 확인한 값이다. <a href="#s-한계와-남은-질문">제출 형식의 정보 한계</a> <span class="note">출처 <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/kmj_ppt_prepare.md">곽민재의 ppt-prepare</a></span></p></details>
+</div>
+<h2 id="s-부록-a-자료-지도">부록 A. 자료 지도</h2><ul class="source-list"><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/README.md">케이스별 최고 기록과 공개 답안</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/insights/INSIGHTS.md">팀 인사이트와 발표 근거</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/insights/TOP.md">상위 답안과 배차 트리</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/reports/expC-transfer/README.md">실험 C · 트리 이식</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jsm/experiments/common/five-case/README.md">자동 실험과 회차별 결과</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md">교차로·긴급 대기 분석</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v3_robust_report.md">방향·대수·트리의 공동 최적화</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/PIPELINE.md">케이스 공통 탐색</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/younbean/experiments/younbean/Q03-backlog-demand-profiles/README.md">수요 집중 실험</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kyudam-experiment/docs/AGV_EXPERIMENT_CONCLUSIONS_2026-11-22.md">입고장 웹 로그 비교</a></li><li><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/main/simulator/spec/REQUIREMENTS.md">공통 평가와 발표 요구사항</a></li></ul>
+<div class="tablewrap" tabindex="0" role="region" aria-label="상세 자료 경로"><table><thead><tr>
+<th scope="col">자료</th>
+<th scope="col">위치</th>
+</tr>
+</thead><tbody><tr>
+<td>케이스별 최고 기록과 답안</td>
+<td><code>README.md</code> 표, <code>best/</code></td>
+</tr>
+<tr>
+<td>상위권 답 3개씩, 트리 그림, 상위권 전략</td>
+<td><code>insights/TOP.md</code></td>
+</tr>
+<tr>
+<td>인사이트 (자동 누적 / 팀 총정리)</td>
+<td><code>insights/known-insights.md</code>, <code>insights/INSIGHTS.md</code></td>
+</tr>
+<tr>
+<td>실험 C (나무 옮겨 심기)</td>
+<td><code>experiments/common/five-case/reports/expC-transfer/</code></td>
+</tr>
+<tr>
+<td>자동 실험과 회차별 결과</td>
+<td><code>experiments/common/five-case/README.md</code>, <code>reports/</code></td>
+</tr>
+<tr>
+<td>팀 전체 답안 점수</td>
+<td><code>experiments/common/five-case/team/scores.json</code></td>
+</tr>
+<tr>
+<td>팀 실험 설계</td>
+<td><code>docs/notes/experiment-design.md</code></td>
+</tr>
+<tr>
+<td>Case 1 초기 평가와 최적화</td>
+<td>main <code>legacy/final_agv_report.md</code>, <code>algorithm_methodology_report.md</code>, <code>method_a_local_optimality_report.md</code>, <code>REPORT_METHODOLOGY_AND_OPTIMALITY.md</code></td>
+</tr>
+<tr>
+<td>공통 탐색 절차와 케이스 기록</td>
+<td><code>jinhong/PIPELINE.md</code>, <code>EXPERIMENTS.md</code>, <code>ROADMAP.md</code>, <code>PLAN_cases.md</code>, <code>case2\~5/NOTES.md</code></td>
+</tr>
+<tr>
+<td>공통 탐색과 답안 선발 발표 자료</td>
+<td>「Case 1~5를 하나의 탐색 틀로 푼 방법」(11/26), 「팀의 강건한 답에 탐색 도구를 얹어 본 결과와 케이스별 두 벌의 답」(11/28)</td>
+</tr>
+<tr>
+<td>배차 분석과 공동 최적화</td>
+<td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_domain_insights.md">배차 로그 분석</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kmj/experiments/kmj_v3_robust_report.md">공동 최적화 기록</a></td>
+</tr>
+<tr>
+<td>수요 집중 실험</td>
+<td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/younbean/experiments/younbean/Q03-backlog-demand-profiles/README.md">수요 집중 실험 원문</a></td>
+</tr>
+<tr>
+<td>웹 로그 분석</td>
+<td><a href="https://github.com/AMR-team-14/AMR_Team_14/blob/kyudam-experiment/docs/AGV_EXPERIMENT_CONCLUSIONS_2026-11-22.md">웹 로그 분석 원문</a></td>
+</tr>
+<tr>
+<td>공통 평가기와 요구사항</td>
+<td><code>simulator/score.cjs</code>, <code>simulator/spec/REQUIREMENTS.md</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>추가 대조 자료</strong> · <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46455124769">실험 D 공통 계수 500시드 본실험</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/actions/runs/46628391664">시작값 파일럿과 후보 목록</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/pjh/experiments/case1/original/jinhong/runs/exp10_ablation.txt">회송·긴급 보류 가지 대조</a></p>
+<p>결과를 시간순으로 추가할 때는 <a href="#s-트리-실험-기록">8.1절 실험 기록</a>에 연결한다. 이 부록은 평가 코드, 후보 파일, 실행 링크를 찾는 색인이다.</p>
+<h2 id="s-부록-b-용어">부록 B. 용어</h2>
+<div class="tablewrap" tabindex="0" role="region" aria-label="용어와 평가 기준"><table><thead><tr>
+<th scope="col">용어</th>
+<th scope="col">뜻</th>
+</tr>
+</thead><tbody><tr>
+<td>dashboard (시드 11~15)</td>
+<td>과제 웹의 평가와 순위에 쓰는 시드. Case 2~5 채점 기준.</td>
+</tr>
+<tr>
+<td>robust (시드 1~500)</td>
+<td>시드 1~500의 평가 대상 픽업을 합쳐 잰 비용. 팀 공통 선발·비교 기준.</td>
+</tr>
+<tr>
+<td>새 시드, 독립 시드</td>
+<td>탐색과 선발에 쓰지 않은 시드(3001~3500, 5001~5500 등)</td>
+</tr>
+<tr>
+<td>강연결</td>
+<td>모든 지점에서 모든 지점으로 갈 수 있는 일방통행망. 방향 답의 유효 조건</td>
+</tr>
+<tr>
+<td>반려</td>
+<td>대기열이 넘쳐 그 시드가 무효가 되는 것. 하나라도 있으면 비용을 매기지 않음</td>
+</tr>
+<tr>
+<td>공통 난수 짝 비교</td>
+<td>두 답을 같은 시드에서 돌려 차이만 보는 비교. 잡음을 줄인다</td>
+</tr>
+<tr>
+<td>승자의 저주</td>
+<td>여러 후보 중 한 시드 묶음에서 가장 좋은 것을 고르면 그 묶음에 우연히 맞은 답이 뽑히는 현상</td>
+</tr>
+<tr>
+<td>ILS</td>
+<td>반복 국소 탐색. 가까운 후보를 탐색하고, 개선이 멈추면 답안을 크게 바꿔 다시 탐색한다</td>
+</tr>
+<tr>
+<td>죽은 노드</td>
+<td>관측에서 방문되지 않거나 한쪽 분기만 탄 노드. 실제 제거 가능 여부는 같은 시드에서 배차·비용·반려의 변화로 확인한다.</td>
+</tr>
+<tr>
+<td>주차 진공</td>
+<td>빈 차가 거의 머물지 않는 스테이션. 그곳 주문은 늘 먼 데서 차가 와야 함</td>
+</tr>
+<tr><td>트리 이식</td><td>한 Case에서 찾은 노드·연결·우선순위를 다른 Case에 적용해 케이스별 우수 답안과 비교하는 것.</td></tr>
+<tr><td>거리 대표 경계</td><td>서로 다른 숫자가 같은 거리 후보를 두 그룹으로 나눌 때 그 구간을 나타내는 임계값.</td></tr>
+<tr><td>J</td><td>케이스별 기준안 대비 비용 손실률의 평균과 최악 손실률을 반반 합친 실험 D의 비교 지표.</td></tr>
+</tbody></table></div>
+
+</main>
+<footer>12/02 보고서 기준 · <a href="#s-부록-a-자료-지도">실험 기록과 근거</a> · <a href="https://amr-team-14.github.io/AMR_Team_14/tree-viewer/">Case 1~5 배차 트리 뷰어</a></footer>
+</div>
+<script>
+  const contents = document.querySelector('.toc details');
+  const compact = matchMedia('(max-width: 850px)');
+  const toggle = document.querySelector('.toc-toggle');
+  const layout = document.querySelector('.wrap');
+  let desktopCollapsed = false;
+  const syncContents = () => {
+    const collapsed = !compact.matches && desktopCollapsed;
+    layout.classList.toggle('toc-collapsed', collapsed);
+    toggle.hidden = compact.matches;
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+    toggle.querySelector('.toc-toggle-label').textContent = collapsed ? '목차 열기' : '목차 접기';
+    toggle.firstElementChild.textContent = collapsed ? '›' : '‹';
+    contents.hidden = collapsed;
+    contents.open = !compact.matches;
+  };
+  syncContents();
+  compact.addEventListener('change', () => {
+    syncContents();
+    schedule();
+  });
+  toggle.addEventListener('click', () => {
+    desktopCollapsed = !desktopCollapsed;
+    syncContents();
+    schedule();
+  });
+  contents.addEventListener('click', event => {
+    if (compact.matches && event.target.closest('a')) contents.open = false;
+  });
+  const toc = contents.closest('nav');
+  const branches = [...contents.querySelectorAll('a[href^="#"]')]
+    .map(link => ({link, section: document.getElementById(link.getAttribute('href').slice(1))}))
+    .filter(entry => entry.section);
+  let scheduled = false;
+  let previous = null;
+  const markCurrent = () => {
+    scheduled = false;
+    const line = Math.min(64, innerHeight * 0.18);
+    const visible = branches.filter(entry => !entry.link.classList.contains('sub') || getComputedStyle(entry.link).display !== 'none');
+    if (!visible.length) return;
+    let active = visible[0];
+    for (const entry of visible) {
+      if (entry.section.getBoundingClientRect().top <= line) active = entry;
+      else break;
+    }
+    if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 3) active = visible.at(-1);
+    if (previous !== active) {
+      previous?.link.removeAttribute('aria-current');
+      active.link.setAttribute('aria-current', 'location');
+      previous = active;
+    }
+    if (!compact.matches && !desktopCollapsed) {
+      const bounds = toc.getBoundingClientRect();
+      const row = active.link.getBoundingClientRect();
+      if (row.top < bounds.top + 8) toc.scrollTop += row.top - bounds.top - 8;
+      else if (row.bottom > bounds.bottom - 8) toc.scrollTop += row.bottom - bounds.bottom + 8;
+    }
+  };
+  const schedule = () => {
+    if (!scheduled) {
+      scheduled = true;
+      requestAnimationFrame(markCurrent);
+    }
+  };
+  addEventListener('scroll', schedule, {passive: true});
+  addEventListener('resize', schedule);
+  addEventListener('hashchange', schedule);
+  addEventListener('load', schedule);
+  schedule();
+</script>
+</body>
+</html>

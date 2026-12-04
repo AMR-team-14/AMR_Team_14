@@ -1,0 +1,28 @@
+{
+ "decision": "run",
+ "reason": "1위·1위 분지 출발과 1-500 1위의 public 오르기는 기존 공개 천장으로 모였다(C3 0f61→5787 동점, C4 76de→1e358). 아직 출발로 안 쓴 대수·통로(C2 D3 public, C3 23대·23/D2, C4 D6, C5 24/D1·dd48)와 kick 1~2로만 쓴 robust 출발을 kick 6으로 넓힌다",
+ "experiments": [
+  {"case": 2, "type": "ils", "start": "sha12:e6c5ff027e95", "fleet": 24, "budget": 3000, "repeats": 8, "objective": "public", "kick": 6,
+   "why": "1-500 1위(24/D3, qo max 2 루트)를 public으로 오르게 한 적이 없다. D3→D1 통로 사슬과 qo 루트로 D1 공개 천장 613.6186을 다른 분지에서 노린다"},
+  {"case": 2, "type": "ils", "start": "sha12:83f02e1b9f9c", "fleet": 25, "budget": 500, "repeats": 4, "objective": "robust", "kick": 6,
+   "why": "25/D3, 별도 시드 상위. robust kick 2로만 써 봤다. e6c5(24/D3) 출발은 제자리라 25대 D3에서 kick 6으로 1-500 603.4758을 노린다"},
+  {"case": 3, "type": "ils", "start": "sha12:cb2d3987db76", "fleet": 23, "budget": 3000, "repeats": 4, "objective": "public", "kick": 6,
+   "why": "0f61 나무의 23대. public kick 2로만 써 봤다. 22/D1 출발 3종은 모두 962.2805로 모였으니 23대 쪽에서 들어간다"},
+  {"case": 3, "type": "ils", "start": "sha12:e89491c9b1e6", "fleet": 23, "budget": 3000, "repeats": 4, "objective": "public", "kick": 6,
+   "why": "23/D2. D2는 D1과 대응 비교가 없는 유일한 상위 통로다. public kick 2로만 써 봤다"},
+  {"case": 3, "type": "ils", "start": "sha12:2fcf90e69eb4", "fleet": 23, "budget": 500, "repeats": 4, "objective": "robust", "kick": 6,
+   "why": "23/D1, 별도 시드 2위. robust kick 1로만 써 봤다. 22/D1 robust 출발(0f61·fb69·4a84)은 모두 막혔다"},
+  {"case": 4, "type": "ils", "start": "sha12:e922c918dd1f", "fleet": 18, "budget": 3000, "repeats": 6, "objective": "public", "kick": 6,
+   "why": "18/D6(반경 81.2m, 1-500 3위). 출발로 쓴 적이 없다. 76de(D9)는 1e358로 돌아갔으니 1e358 분지 밖의 D6 계열에서 공개 789.2041을 노린다"},
+  {"case": 4, "type": "ils", "start": "sha12:00782bfe9003", "fleet": 18, "budget": 500, "repeats": 4, "objective": "robust", "kick": 6,
+   "why": "18/D6, 1-500 2위. 출발로 쓴 적이 없다. 76de·c7dc·00b1 robust 출발은 막혔다"},
+  {"case": 5, "type": "ils", "start": "sha12:a528e43bafdd", "fleet": 24, "budget": 3000, "repeats": 4, "objective": "public", "kick": 6,
+   "why": "24/D1. 24대 출발 public은 처음이다. 23/D1 출발 5종은 모두 닫혔으니 대수 24→23으로 내려오며 다른 나무로 들어가는지 본다"},
+  {"case": 5, "type": "ils", "start": "sha12:dd48afb957ba", "fleet": 23, "budget": 3000, "repeats": 4, "objective": "public", "kick": 6,
+   "why": "23/D1 공개 7위(박진홍·장승민). 출발로 쓴 적이 없다"},
+  {"case": 5, "type": "ils", "start": "sha12:86e4ee619984", "fleet": 23, "budget": 500, "repeats": 4, "objective": "robust", "kick": 6,
+   "why": "23/D2. robust kick 1로만 써 봤다. 22/D2 출발(b9a1·db4e·c26f)은 모두 막혔으니 대수 23에서 22로 내려오는 경로를 본다"},
+  {"case": 1, "type": "ils", "start": "sha12:0409d7cd460e", "fleet": 22, "budget": 500, "repeats": 4, "objective": "robust", "kick": 6,
+   "why": "22/D1. 22대 출발은 처음이다. 21대 출발 4종(8e74·cad5·eefd·6978)은 포화라 C1은 이번만 하고 줄인다"}
+ ]
+}

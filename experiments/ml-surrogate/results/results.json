@@ -1,0 +1,4553 @@
+{
+  "model": {
+    "selected": "full_legacy",
+    "configs": {
+      "small": {
+        "depth": 12,
+        "leaf": 5,
+        "risk_weight": 0,
+        "train_rows": 5000,
+        "legacy_training_rows": 0,
+        "validation": [
+          {
+            "cost_mae": 56.72485341513687,
+            "cost_mae_coverage": 439,
+            "top10_hits": 0,
+            "gold_feasible": 439,
+            "selected_cost": 1220.630048133282,
+            "selected_rejections": 0,
+            "best_cost": 1182.4662680986976,
+            "regret_pct": 3.2274730420807973,
+            "reject_fraction_mae": 0.034148385503558504
+          },
+          {
+            "cost_mae": 94.36659732415703,
+            "cost_mae_coverage": 500,
+            "top10_hits": 2,
+            "gold_feasible": 500,
+            "selected_cost": 605.089596661827,
+            "selected_rejections": 0,
+            "best_cost": 603.9232053127613,
+            "regret_pct": 0.19313570646151135,
+            "reject_fraction_mae": 1.0875e-05
+          },
+          {
+            "cost_mae": 55.602810675836125,
+            "cost_mae_coverage": 485,
+            "top10_hits": 4,
+            "gold_feasible": 485,
+            "selected_cost": 980.1506679392971,
+            "selected_rejections": 0,
+            "best_cost": 978.1945026638648,
+            "regret_pct": 0.19997712828125902,
+            "reject_fraction_mae": 0.008765765873015873
+          },
+          {
+            "cost_mae": 15.778701119117722,
+            "cost_mae_coverage": 500,
+            "top10_hits": 1,
+            "gold_feasible": 500,
+            "selected_cost": 797.3010006288555,
+            "selected_rejections": 0,
+            "best_cost": 789.5654420789026,
+            "regret_pct": 0.9797235463580245,
+            "reject_fraction_mae": 4.444444444444444e-06
+          },
+          {
+            "cost_mae": 50.67755335003107,
+            "cost_mae_coverage": 500,
+            "top10_hits": 0,
+            "gold_feasible": 500,
+            "selected_cost": 775.6435745017291,
+            "selected_rejections": 0,
+            "best_cost": 775.3861050827636,
+            "regret_pct": 0.03320531761887846,
+            "reject_fraction_mae": 5.850000000000001e-05
+          }
+        ]
+      },
+      "full": {
+        "depth": 12,
+        "leaf": 15,
+        "risk_weight": 0.25,
+        "train_rows": 50000,
+        "legacy_training_rows": 0,
+        "validation": [
+          {
+            "cost_mae": 46.78596045292142,
+            "cost_mae_coverage": 439,
+            "top10_hits": 5,
+            "gold_feasible": 439,
+            "selected_cost": 1182.7824713150244,
+            "selected_rejections": 0,
+            "best_cost": 1182.4662680986976,
+            "regret_pct": 0.026740992521956386,
+            "reject_fraction_mae": 0.037015904442055575
+          },
+          {
+            "cost_mae": 76.41370919782965,
+            "cost_mae_coverage": 500,
+            "top10_hits": 0,
+            "gold_feasible": 500,
+            "selected_cost": 612.670645267361,
+            "selected_rejections": 0,
+            "best_cost": 603.9232053127613,
+            "regret_pct": 1.448435807342352,
+            "reject_fraction_mae": 0.0
+          },
+          {
+            "cost_mae": 43.835222418046996,
+            "cost_mae_coverage": 485,
+            "top10_hits": 3,
+            "gold_feasible": 485,
+            "selected_cost": 988.6809893455038,
+            "selected_rejections": 0,
+            "best_cost": 978.1945026638648,
+            "regret_pct": 1.0720246999018856,
+            "reject_fraction_mae": 0.004939979487251216
+          },
+          {
+            "cost_mae": 10.856222893896518,
+            "cost_mae_coverage": 500,
+            "top10_hits": 0,
+            "gold_feasible": 500,
+            "selected_cost": 792.0908087572108,
+            "selected_rejections": 0,
+            "best_cost": 789.5654420789026,
+            "regret_pct": 0.3198426050232017,
+            "reject_fraction_mae": 2.2321428571428572e-08
+          },
+          {
+            "cost_mae": 32.10956819511529,
+            "cost_mae_coverage": 500,
+            "top10_hits": 0,
+            "gold_feasible": 500,
+            "selected_cost": 777.0743981889763,
+            "selected_rejections": 0,
+            "best_cost": 775.3861050827636,
+            "regret_pct": 0.21773579577266666,
+            "reject_fraction_mae": 2.4220486111111127e-05
+          }
+        ]
+      },
+      "full_legacy": {
+        "depth": 12,
+        "leaf": 15,
+        "risk_weight": 0,
+        "train_rows": 50000,
+        "legacy_training_rows": 966,
+        "validation": [
+          {
+            "cost_mae": 43.684759819740044,
+            "cost_mae_coverage": 439,
+            "top10_hits": 6,
+            "gold_feasible": 439,
+            "selected_cost": 1182.7824713150244,
+            "selected_rejections": 0,
+            "best_cost": 1182.4662680986976,
+            "regret_pct": 0.026740992521956386,
+            "reject_fraction_mae": 0.037459692614707704
+          },
+          {
+            "cost_mae": 76.81645695269498,
+            "cost_mae_coverage": 500,
+            "top10_hits": 0,
+            "gold_feasible": 500,
+            "selected_cost": 612.6560327851922,
+            "selected_rejections": 0,
+            "best_cost": 603.9232053127613,
+            "regret_pct": 1.4460162145795152,
+            "reject_fraction_mae": 0.0
+          },
+          {
+            "cost_mae": 44.33174891317977,
+            "cost_mae_coverage": 485,
+            "top10_hits": 3,
+            "gold_feasible": 485,
+            "selected_cost": 980.8648282734237,
+            "selected_rejections": 0,
+            "best_cost": 978.1945026638648,
+            "regret_pct": 0.2729851376476633,
+            "reject_fraction_mae": 0.004964664001521151
+          },
+          {
+            "cost_mae": 11.367670865464879,
+            "cost_mae_coverage": 500,
+            "top10_hits": 1,
+            "gold_feasible": 500,
+            "selected_cost": 793.9116074237907,
+            "selected_rejections": 0,
+            "best_cost": 789.5654420789026,
+            "regret_pct": 0.550450300034,
+            "reject_fraction_mae": 0.0
+          },
+          {
+            "cost_mae": 32.09177711099543,
+            "cost_mae_coverage": 500,
+            "top10_hits": 0,
+            "gold_feasible": 500,
+            "selected_cost": 777.0743981889763,
+            "selected_rejections": 0,
+            "best_cost": 775.3861050827636,
+            "regret_pct": 0.21773579577266666,
+            "reject_fraction_mae": 2.194171626984129e-05
+          }
+        ]
+      }
+    },
+    "cases": {
+      "1": {
+        "small": {
+          "cost_mae": 47.93692855994066,
+          "cost_mae_coverage": 325,
+          "top10_hits": 2,
+          "gold_feasible": 325,
+          "selected_cost": 1214.4917460824431,
+          "selected_rejections": 0,
+          "best_cost": 1182.459482835434,
+          "regret_pct": 2.7089522907117747,
+          "reject_fraction_mae": 0.059275892539404455,
+          "batch_seconds": 0.06910808099996757,
+          "paired_mae_vs_five": 47.93692855994066
+        },
+        "full": {
+          "cost_mae": 49.376987516953356,
+          "cost_mae_coverage": 325,
+          "top10_hits": 4,
+          "gold_feasible": 325,
+          "selected_cost": 1214.4917460824431,
+          "selected_rejections": 0,
+          "best_cost": 1182.459482835434,
+          "regret_pct": 2.7089522907117747,
+          "reject_fraction_mae": 0.05424214625485941,
+          "batch_seconds": 0.07941042900006323,
+          "paired_mae_vs_five": 49.37698751695336
+        },
+        "full_legacy": {
+          "cost_mae": 38.321525912699514,
+          "cost_mae_coverage": 325,
+          "top10_hits": 6,
+          "gold_feasible": 325,
+          "selected_cost": 1192.286660794089,
+          "selected_rejections": 0,
+          "best_cost": 1182.459482835434,
+          "regret_pct": 0.8310794662570675,
+          "reject_fraction_mae": 0.053112028353539696,
+          "batch_seconds": 0.11168312900008459,
+          "paired_mae_vs_five": 38.32152591269952
+        },
+        "five_seed": {
+          "cost_mae": 5.660555105426995,
+          "cost_mae_coverage": 325,
+          "top10_hits": 8,
+          "gold_feasible": 325,
+          "selected_cost": 1185.1562568930947,
+          "selected_rejections": 0,
+          "best_cost": 1182.459482835434,
+          "regret_pct": 0.22806481717192462,
+          "reject_fraction_mae": null,
+          "evaluation_cpu_seconds": 101.84984507200157
+        },
+        "500_seed_reference": {
+          "evaluation_cpu_seconds": 9976.811908774001
+        }
+      },
+      "2": {
+        "small": {
+          "cost_mae": 79.58760867985653,
+          "cost_mae_coverage": 500,
+          "top10_hits": 1,
+          "gold_feasible": 500,
+          "selected_cost": 601.2686692889096,
+          "selected_rejections": 0,
+          "best_cost": 600.7553278659112,
+          "regret_pct": 0.08544933339533767,
+          "reject_fraction_mae": 8.657738095238095e-06,
+          "batch_seconds": 0.0689015750000408,
+          "paired_mae_vs_five": 79.58760867985653
+        },
+        "full": {
+          "cost_mae": 62.42841297046325,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 613.3786063351191,
+          "selected_rejections": 0,
+          "best_cost": 600.7553278659112,
+          "regret_pct": 2.10123454319584,
+          "reject_fraction_mae": 1.5416666666666672e-06,
+          "batch_seconds": 0.06833780299996306,
+          "paired_mae_vs_five": 62.42841297046325
+        },
+        "full_legacy": {
+          "cost_mae": 62.80458748190265,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 613.3786063351191,
+          "selected_rejections": 0,
+          "best_cost": 600.7553278659112,
+          "regret_pct": 2.10123454319584,
+          "reject_fraction_mae": 1.541666666666667e-06,
+          "batch_seconds": 0.06905524599994806,
+          "paired_mae_vs_five": 62.80458748190265
+        },
+        "five_seed": {
+          "cost_mae": 26.295645123688576,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 620.1895239929671,
+          "selected_rejections": 0,
+          "best_cost": 600.7553278659112,
+          "regret_pct": 3.234960261791242,
+          "reject_fraction_mae": null,
+          "evaluation_cpu_seconds": 62.262576034998055
+        },
+        "500_seed_reference": {
+          "evaluation_cpu_seconds": 5723.141952413
+        }
+      },
+      "3": {
+        "small": {
+          "cost_mae": 47.96355630307585,
+          "cost_mae_coverage": 468,
+          "top10_hits": 4,
+          "gold_feasible": 468,
+          "selected_cost": 977.7389099876129,
+          "selected_rejections": 0,
+          "best_cost": 977.7389099876129,
+          "regret_pct": 0.0,
+          "reject_fraction_mae": 0.01620133333333333,
+          "batch_seconds": 0.06875258100001247,
+          "paired_mae_vs_five": 47.96355630307585
+        },
+        "full": {
+          "cost_mae": 38.42741673922507,
+          "cost_mae_coverage": 468,
+          "top10_hits": 4,
+          "gold_feasible": 468,
+          "selected_cost": 985.081832038487,
+          "selected_rejections": 0,
+          "best_cost": 977.7389099876129,
+          "regret_pct": 0.7510105178249571,
+          "reject_fraction_mae": 0.011189216092481141,
+          "batch_seconds": 0.06841407299998536,
+          "paired_mae_vs_five": 38.42741673922507
+        },
+        "full_legacy": {
+          "cost_mae": 39.360093997197524,
+          "cost_mae_coverage": 468,
+          "top10_hits": 4,
+          "gold_feasible": 468,
+          "selected_cost": 977.7389099876129,
+          "selected_rejections": 0,
+          "best_cost": 977.7389099876129,
+          "regret_pct": 0.0,
+          "reject_fraction_mae": 0.011169550683357872,
+          "batch_seconds": 0.06919425099999899,
+          "paired_mae_vs_five": 39.36009399719753
+        },
+        "five_seed": {
+          "cost_mae": 8.23063349445951,
+          "cost_mae_coverage": 468,
+          "top10_hits": 5,
+          "gold_feasible": 468,
+          "selected_cost": 980.178651479763,
+          "selected_rejections": 0,
+          "best_cost": 977.7389099876129,
+          "regret_pct": 0.24952893530449938,
+          "reject_fraction_mae": null,
+          "evaluation_cpu_seconds": 64.5505864329997
+        },
+        "500_seed_reference": {
+          "evaluation_cpu_seconds": 5676.844567788
+        }
+      },
+      "4": {
+        "small": {
+          "cost_mae": 13.426706425266694,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 794.1134832680784,
+          "selected_rejections": 0,
+          "best_cost": 790.307493848028,
+          "regret_pct": 0.48158336466215257,
+          "reject_fraction_mae": 0.00011999999999999999,
+          "batch_seconds": 0.06887212499998441,
+          "paired_mae_vs_five": 13.426706425266694
+        },
+        "full": {
+          "cost_mae": 10.814992251120962,
+          "cost_mae_coverage": 500,
+          "top10_hits": 2,
+          "gold_feasible": 500,
+          "selected_cost": 790.5196691116089,
+          "selected_rejections": 0,
+          "best_cost": 790.307493848028,
+          "regret_pct": 0.0268471785010993,
+          "reject_fraction_mae": 2.2321428571428572e-08,
+          "batch_seconds": 0.0687192689999847,
+          "paired_mae_vs_five": 10.814992251120964
+        },
+        "full_legacy": {
+          "cost_mae": 10.998077544858141,
+          "cost_mae_coverage": 500,
+          "top10_hits": 2,
+          "gold_feasible": 500,
+          "selected_cost": 797.6769625968207,
+          "selected_rejections": 0,
+          "best_cost": 790.307493848028,
+          "regret_pct": 0.9324811932265087,
+          "reject_fraction_mae": 0.0,
+          "batch_seconds": 0.06909893199997441,
+          "paired_mae_vs_five": 10.998077544858141
+        },
+        "five_seed": {
+          "cost_mae": 4.439461148544838,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 791.3430357233854,
+          "selected_rejections": 0,
+          "best_cost": 790.307493848028,
+          "regret_pct": 0.1310302487852244,
+          "reject_fraction_mae": null,
+          "evaluation_cpu_seconds": 73.82060738699988
+        },
+        "500_seed_reference": {
+          "evaluation_cpu_seconds": 6586.594975665
+        }
+      },
+      "5": {
+        "small": {
+          "cost_mae": 46.15741055042746,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 774.1422866391008,
+          "selected_rejections": 0,
+          "best_cost": 774.0767865663609,
+          "regret_pct": 0.008461702233764079,
+          "reject_fraction_mae": 1.7875e-05,
+          "batch_seconds": 0.06876861099999587,
+          "paired_mae_vs_five": 46.15741055042746
+        },
+        "full": {
+          "cost_mae": 31.13487355388289,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 775.2371778889556,
+          "selected_rejections": 0,
+          "best_cost": 774.0767865663609,
+          "regret_pct": 0.14990648766797232,
+          "reject_fraction_mae": 6.84912854030501e-07,
+          "batch_seconds": 0.07025003399996876,
+          "paired_mae_vs_five": 31.13487355388289
+        },
+        "full_legacy": {
+          "cost_mae": 31.763474609440017,
+          "cost_mae_coverage": 500,
+          "top10_hits": 0,
+          "gold_feasible": 500,
+          "selected_cost": 775.2371778889556,
+          "selected_rejections": 0,
+          "best_cost": 774.0767865663609,
+          "regret_pct": 0.14990648766797232,
+          "reject_fraction_mae": 6.640624999999999e-07,
+          "batch_seconds": 0.06925481400003264,
+          "paired_mae_vs_five": 31.763474609440017
+        },
+        "five_seed": {
+          "cost_mae": 8.001861717087618,
+          "cost_mae_coverage": 500,
+          "top10_hits": 2,
+          "gold_feasible": 500,
+          "selected_cost": 776.07221115423,
+          "selected_rejections": 0,
+          "best_cost": 774.0767865663609,
+          "regret_pct": 0.25778122048076835,
+          "reject_fraction_mae": null,
+          "evaluation_cpu_seconds": 64.69096387599961
+        },
+        "500_seed_reference": {
+          "evaluation_cpu_seconds": 5854.029777483001
+        }
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": 1,
+      "reference": {
+        "id": "8e7431131490e2427cffc3e14d8990ec978acc9268bdd063b3ac240dabf911d1",
+        "c": 1,
+        "block": "final",
+        "cost": 1181.6189746205596,
+        "rejected": 0,
+        "ms": 16747.189031
+      },
+      "methods": {
+        "ml": {
+          "best_of_finalists": {
+            "id": "0672ad71279ab5e7340bc0c8a1b06391531701d7ef49ffef342ca48f131603a4",
+            "c": 1,
+            "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,min,2,0,0\n",
+            "selection_cost": 1241.2128673947193,
+            "final": {
+              "id": "0672ad71279ab5e7340bc0c8a1b06391531701d7ef49ffef342ca48f131603a4",
+              "c": 1,
+              "block": "final",
+              "cost": 1187.6207364137158,
+              "rejected": 0,
+              "ms": 11827.518512999999
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "01139a61e52e73d0a34114aafbcee3a43daa4f13fe94a3162d06f8796dddb8ac",
+              "c": 1,
+              "block": "final",
+              "cost": 1300.454394613614,
+              "rejected": 0,
+              "ms": 16850.797604
+            },
+            {
+              "id": "02feb9b94aeb809803fe2cd10c59680fcb7b48e51138780b25393713f705ff21",
+              "c": 1,
+              "block": "final",
+              "cost": 1243.8804296919611,
+              "rejected": 0,
+              "ms": 10999.466413000002
+            },
+            {
+              "id": "055bc05fdd8a4e6620aee8526448cb0a677be19b867b70e7e752628aefa0d9d7",
+              "c": 1,
+              "block": "final",
+              "cost": 1240.2190855866424,
+              "rejected": 0,
+              "ms": 16676.119491999998
+            }
+          ],
+          "screen_seconds": 4.86034493399999,
+          "screen_simulations": 0
+        },
+        "search5": {
+          "best_of_finalists": {
+            "id": "961bfea3550abdaea13bb1ec03d187a0817dea5e39e55fc080c6b3f8f8e1e165",
+            "c": 1,
+            "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00165,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,4,0,0\n",
+            "selection_cost": 1176.1875999274214,
+            "final": {
+              "id": "961bfea3550abdaea13bb1ec03d187a0817dea5e39e55fc080c6b3f8f8e1e165",
+              "c": 1,
+              "block": "final",
+              "cost": 1181.0162170138326,
+              "rejected": 0,
+              "ms": 10598.146451999997
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "134851883f1338ab1eb614e0db80296680149b86ed34e00db9773f1056314b39",
+              "c": 1,
+              "block": "final",
+              "cost": 1182.6096564015322,
+              "rejected": 0,
+              "ms": 17222.934576999996
+            },
+            {
+              "id": "010b10a7ded681c05dfbd59a3beec063fb910d2048f0ec6e3ca25060219acdd7",
+              "c": 1,
+              "block": "final",
+              "cost": 1183.0832986161395,
+              "rejected": 0,
+              "ms": 10660.993453000003
+            },
+            {
+              "id": "59c057817d1bfc4900c797d36a286991195a093509ee638e3b116aa79e602c9b",
+              "c": 1,
+              "block": "final",
+              "cost": 1190.465453545224,
+              "rejected": 0,
+              "ms": 17009.514769999994
+            }
+          ],
+          "screen_seconds": 44.92291372900001,
+          "screen_simulations": 3000
+        },
+        "search500": {
+          "best_of_finalists": {
+            "id": "852e59922fddd992bc7adbc8dac40160e83f6776fdebf6b2f39c17c661d81908",
+            "c": 1,
+            "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000425,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,3,0,0\n",
+            "selection_cost": 1180.972551167739,
+            "final": {
+              "id": "852e59922fddd992bc7adbc8dac40160e83f6776fdebf6b2f39c17c661d81908",
+              "c": 1,
+              "block": "final",
+              "cost": 1181.1776520934027,
+              "rejected": 0,
+              "ms": 12403.452543000007
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "2d827195bb9f9d87aac580d8689650e5765ac19c1a033769e8d819f666cb984e",
+              "c": 1,
+              "block": "final",
+              "cost": 1181.2552217231114,
+              "rejected": 0,
+              "ms": 10550.115671000007
+            },
+            {
+              "id": "15eae782e3c2d6b0ad4ecc5f8e043371b15b29715e08bf0855715c0973df8257",
+              "c": 1,
+              "block": "final",
+              "cost": 1183.117723829372,
+              "rejected": 0,
+              "ms": 17191.470239000002
+            },
+            {
+              "id": "c2acf0f8dd68d21ddc93caf94b0ad2228c5647f77cb2eb0ebccbed4ce343a865",
+              "c": 1,
+              "block": "final",
+              "cost": 1181.2543610474386,
+              "rejected": 0,
+              "ms": 10203.489870999998
+            }
+          ],
+          "screen_seconds": 4302.7207515009995,
+          "screen_simulations": 300000
+        }
+      },
+      "searches": [
+        {
+          "case": 1,
+          "origin": 0,
+          "method": "ml",
+          "start_id": "8e7431131490e2427cffc3e14d8990ec978acc9268bdd063b3ac240dabf911d1",
+          "candidate_count": 200,
+          "seconds": 1.835731232999997,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "01139a61e52e73d0a34114aafbcee3a43daa4f13fe94a3162d06f8796dddb8ac",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,65,4,0\nkey,3,de,min,180,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,max,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1241.2128673947193,
+              "final": {
+                "id": "01139a61e52e73d0a34114aafbcee3a43daa4f13fe94a3162d06f8796dddb8ac",
+                "c": 1,
+                "block": "final",
+                "cost": 1300.454394613614,
+                "rejected": 0,
+                "ms": 16850.797604
+              }
+            },
+            {
+              "id": "0469d9bba6ff3a7f77770b953c4c29bf5032b4d4e1faf1d1de2537f092220cf3",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,65,4,0\nkey,3,de,min,180,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1241.2128673947193,
+              "final": {
+                "id": "0469d9bba6ff3a7f77770b953c4c29bf5032b4d4e1faf1d1de2537f092220cf3",
+                "c": 1,
+                "block": "final",
+                "cost": 1352.892513581939,
+                "rejected": 0,
+                "ms": 11465.889762
+              }
+            },
+            {
+              "id": "0672ad71279ab5e7340bc0c8a1b06391531701d7ef49ffef342ca48f131603a4",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,min,2,0,0\n",
+              "selection_cost": 1241.2128673947193,
+              "final": {
+                "id": "0672ad71279ab5e7340bc0c8a1b06391531701d7ef49ffef342ca48f131603a4",
+                "c": 1,
+                "block": "final",
+                "cost": 1187.6207364137158,
+                "rejected": 0,
+                "ms": 11827.518512999999
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 0,
+          "method": "search5",
+          "start_id": "8e7431131490e2427cffc3e14d8990ec978acc9268bdd063b3ac240dabf911d1",
+          "candidate_count": 200,
+          "seconds": 12.592583528000006,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "134851883f1338ab1eb614e0db80296680149b86ed34e00db9773f1056314b39",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.01,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1176.1531596636341,
+              "final": {
+                "id": "134851883f1338ab1eb614e0db80296680149b86ed34e00db9773f1056314b39",
+                "c": 1,
+                "block": "final",
+                "cost": 1182.6096564015322,
+                "rejected": 0,
+                "ms": 17222.934576999996
+              }
+            },
+            {
+              "id": "82e83b100c8ef608701cdd74237685a22c2f2be0e62c13ed07c1f1e6be302d42",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00174,2,3\nkey,2,dl,min,65,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1176.1875999274214,
+              "final": {
+                "id": "82e83b100c8ef608701cdd74237685a22c2f2be0e62c13ed07c1f1e6be302d42",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.1559766319065,
+                "rejected": 0,
+                "ms": 17403.477065
+              }
+            },
+            {
+              "id": "961bfea3550abdaea13bb1ec03d187a0817dea5e39e55fc080c6b3f8f8e1e165",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00165,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1176.1875999274214,
+              "final": {
+                "id": "961bfea3550abdaea13bb1ec03d187a0817dea5e39e55fc080c6b3f8f8e1e165",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.0162170138326,
+                "rejected": 0,
+                "ms": 10598.146451999997
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 0,
+          "method": "search500",
+          "start_id": "8e7431131490e2427cffc3e14d8990ec978acc9268bdd063b3ac240dabf911d1",
+          "candidate_count": 200,
+          "seconds": 950.339088716,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "2d827195bb9f9d87aac580d8689650e5765ac19c1a033769e8d819f666cb984e",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.0002,2,3\nkey,2,dl,min,65,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1180.0574446279484,
+              "final": {
+                "id": "2d827195bb9f9d87aac580d8689650e5765ac19c1a033769e8d819f666cb984e",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.2552217231114,
+                "rejected": 0,
+                "ms": 10550.115671000007
+              }
+            },
+            {
+              "id": "658b0bfc30e944c29f14f22ba1e87a3720f9878f9dda0f986d79ec31893e7414",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.0002,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1180.0574446279484,
+              "final": {
+                "id": "658b0bfc30e944c29f14f22ba1e87a3720f9878f9dda0f986d79ec31893e7414",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.2552217231114,
+                "rejected": 0,
+                "ms": 17473.858765000004
+              }
+            },
+            {
+              "id": "27b5c6596316c2f7fc39c08e0c12d05b98e7c55269040d8e3a8ec1dd27dbd4f6",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.0005,2,3\nkey,2,dl,min,65,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1180.2108575303193,
+              "final": {
+                "id": "27b5c6596316c2f7fc39c08e0c12d05b98e7c55269040d8e3a8ec1dd27dbd4f6",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.326909721986,
+                "rejected": 0,
+                "ms": 17562.351419000006
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 1,
+          "method": "ml",
+          "start_id": "2473874cbf6475ad8c45240c44a81b94acdc1cc383e44ec7afd293f563dc36e3",
+          "candidate_count": 200,
+          "seconds": 1.5756950589999974,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "02feb9b94aeb809803fe2cd10c59680fcb7b48e51138780b25393713f705ff21",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,22\nkey,1,w,max,0.003,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,dl,max,90,0,0\nkey,9,dl,min,25,0,0\n",
+              "selection_cost": 1245.9402207280464,
+              "final": {
+                "id": "02feb9b94aeb809803fe2cd10c59680fcb7b48e51138780b25393713f705ff21",
+                "c": 1,
+                "block": "final",
+                "cost": 1243.8804296919611,
+                "rejected": 0,
+                "ms": 10999.466413000002
+              }
+            },
+            {
+              "id": "0695a9b186f446e190ac5e44c0c1ed7dbdb20cbbeed80b3d608dc83073f9cbdf",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,22\nkey,1,w,max,0.00383,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,2,0,0\nkey,9,dl,min,25,0,0\n",
+              "selection_cost": 1245.9402207280464,
+              "final": {
+                "id": "0695a9b186f446e190ac5e44c0c1ed7dbdb20cbbeed80b3d608dc83073f9cbdf",
+                "c": 1,
+                "block": "final",
+                "cost": 1243.8839477620777,
+                "rejected": 0,
+                "ms": 18123.944280999996
+              }
+            },
+            {
+              "id": "0ae1b44314a01c2e63ac5f6910d76bd213fd49e3a76b082e52e85c22f36c9f77",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,22\nkey,1,w,max,0.00426,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,0,0,0\nkey,9,dl,min,25,0,0\n",
+              "selection_cost": 1245.9402207280464,
+              "final": {
+                "id": "0ae1b44314a01c2e63ac5f6910d76bd213fd49e3a76b082e52e85c22f36c9f77",
+                "c": 1,
+                "block": "final",
+                "cost": 1244.0793569965958,
+                "rejected": 0,
+                "ms": 18252.237467000006
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 1,
+          "method": "search5",
+          "start_id": "2473874cbf6475ad8c45240c44a81b94acdc1cc383e44ec7afd293f563dc36e3",
+          "candidate_count": 200,
+          "seconds": 16.557358190000002,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "010b10a7ded681c05dfbd59a3beec063fb910d2048f0ec6e3ca25060219acdd7",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,3,0,0\nkey,9,dl,min,65,0,0\n",
+              "selection_cost": 1173.101289778133,
+              "final": {
+                "id": "010b10a7ded681c05dfbd59a3beec063fb910d2048f0ec6e3ca25060219acdd7",
+                "c": 1,
+                "block": "final",
+                "cost": 1183.0832986161395,
+                "rejected": 0,
+                "ms": 10660.993453000003
+              }
+            },
+            {
+              "id": "1700e8d6b1ce2b6b8633b6e92115051bfa7ade36e2307f7e685d3fe684b89ede",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.0002,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,3,0,0\nkey,9,dl,min,65,0,0\n",
+              "selection_cost": 1173.6388858228042,
+              "final": {
+                "id": "1700e8d6b1ce2b6b8633b6e92115051bfa7ade36e2307f7e685d3fe684b89ede",
+                "c": 1,
+                "block": "final",
+                "cost": 1182.8875576274354,
+                "rejected": 0,
+                "ms": 10429.502045000001
+              }
+            },
+            {
+              "id": "e098e3c41c61f0d854250b408075216f91112b4d06a88e44c2d6e099068ea0b1",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.00022,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,9,0\nkey,8,qo,max,3,0,0\nkey,9,dl,min,65,0,0\n",
+              "selection_cost": 1173.6388858228042,
+              "final": {
+                "id": "e098e3c41c61f0d854250b408075216f91112b4d06a88e44c2d6e099068ea0b1",
+                "c": 1,
+                "block": "final",
+                "cost": 1182.978032496899,
+                "rejected": 0,
+                "ms": 17147.741435999997
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 1,
+          "method": "search500",
+          "start_id": "2473874cbf6475ad8c45240c44a81b94acdc1cc383e44ec7afd293f563dc36e3",
+          "candidate_count": 200,
+          "seconds": 1660.579010797,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "15eae782e3c2d6b0ad4ecc5f8e043371b15b29715e08bf0855715c0973df8257",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,dl,min,50,4,5\nkey,3,de,min,65,6,7\nkey,4,de,max,180,0,0\nkey,5,qo,min,2,0,0\nkey,6,qo,max,1,0,8\nkey,7,urg,min,0.5,0,0\nkey,8,urg,max,0.5,9,0\nkey,9,dl,min,65,0,0\n",
+              "selection_cost": 1182.091646119031,
+              "final": {
+                "id": "15eae782e3c2d6b0ad4ecc5f8e043371b15b29715e08bf0855715c0973df8257",
+                "c": 1,
+                "block": "final",
+                "cost": 1183.117723829372,
+                "rejected": 0,
+                "ms": 17191.470239000002
+              }
+            },
+            {
+              "id": "7eae795c8d29d0ef3df02f9af802ccff8f8410812e9a28c2305f04ed5b20956d",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,dl,min,50,4,5\nkey,3,de,min,65,6,7\nkey,4,de,max,180,0,0\nkey,5,de,min,140,0,0\nkey,6,qo,max,1,0,8\nkey,7,urg,min,0.5,0,0\nkey,8,urg,max,0.5,9,0\nkey,9,dl,min,65,0,0\n",
+              "selection_cost": 1182.091646119031,
+              "final": {
+                "id": "7eae795c8d29d0ef3df02f9af802ccff8f8410812e9a28c2305f04ed5b20956d",
+                "c": 1,
+                "block": "final",
+                "cost": 1183.117723829372,
+                "rejected": 0,
+                "ms": 10178.805424000006
+              }
+            },
+            {
+              "id": "a79c810a4be96d681aa2f89e075f538f864ae9810ed498a3b081fe40401fcca6",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,max,0.001,2,3\nkey,2,dl,min,50,4,5\nkey,3,de,min,65,6,7\nkey,4,de,max,180,0,0\nkey,5,qo,min,0,0,0\nkey,6,qo,max,1,0,8\nkey,7,urg,min,0.5,0,0\nkey,8,urg,max,0.5,9,0\nkey,9,dl,min,65,0,0\n",
+              "selection_cost": 1182.091646119031,
+              "final": {
+                "id": "a79c810a4be96d681aa2f89e075f538f864ae9810ed498a3b081fe40401fcca6",
+                "c": 1,
+                "block": "final",
+                "cost": 1183.117723829372,
+                "rejected": 0,
+                "ms": 10270.852432999993
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 2,
+          "method": "ml",
+          "start_id": "1febd9a9e2d21b82f3b3cbc23b996fdb6564a1d7526a6035329ff284af125bb0",
+          "candidate_count": 200,
+          "seconds": 1.4489186419999953,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "055bc05fdd8a4e6620aee8526448cb0a677be19b867b70e7e752628aefa0d9d7",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.02,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,dl,max,90,0,0\nkey,8,dl,min,50,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1241.2128673947193,
+              "final": {
+                "id": "055bc05fdd8a4e6620aee8526448cb0a677be19b867b70e7e752628aefa0d9d7",
+                "c": 1,
+                "block": "final",
+                "cost": 1240.2190855866424,
+                "rejected": 0,
+                "ms": 16676.119491999998
+              }
+            },
+            {
+              "id": "0a04a81a684cb503029ecead398435ede75bd751ef12331606ab658e28ff5336",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,22\nkey,1,w,max,0.5,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,50,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1241.2128673947193,
+              "final": {
+                "id": "0a04a81a684cb503029ecead398435ede75bd751ef12331606ab658e28ff5336",
+                "c": 1,
+                "block": "final",
+                "cost": 1288.0230971471392,
+                "rejected": 0,
+                "ms": 17843.000466000012
+              }
+            },
+            {
+              "id": "0b79c1574c3b30d2cb57be8f6ba3e61668760ae972059b85d8dd42e89c5d0dbd",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,20\nkey,1,w,max,0.02,2,3\nkey,2,dl,max,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,205,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1241.2128673947193,
+              "final": {
+                "id": "0b79c1574c3b30d2cb57be8f6ba3e61668760ae972059b85d8dd42e89c5d0dbd",
+                "c": 1,
+                "block": "final",
+                "cost": 1220.0086327811482,
+                "rejected": 0,
+                "ms": 10097.640386999992
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 2,
+          "method": "search5",
+          "start_id": "1febd9a9e2d21b82f3b3cbc23b996fdb6564a1d7526a6035329ff284af125bb0",
+          "candidate_count": 200,
+          "seconds": 15.772972011,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "59c057817d1bfc4900c797d36a286991195a093509ee638e3b116aa79e602c9b",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000448,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,dl,min,50,0,0\nkey,8,dl,min,50,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1174.6470392737476,
+              "final": {
+                "id": "59c057817d1bfc4900c797d36a286991195a093509ee638e3b116aa79e602c9b",
+                "c": 1,
+                "block": "final",
+                "cost": 1190.465453545224,
+                "rejected": 0,
+                "ms": 17009.514769999994
+              }
+            },
+            {
+              "id": "616147d0f3b410b5a4b637f08e82578211865d3d9da4982a11d045f1d95675c8",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000472,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,dl,min,50,0,0\nkey,8,dl,min,50,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1174.6470392737476,
+              "final": {
+                "id": "616147d0f3b410b5a4b637f08e82578211865d3d9da4982a11d045f1d95675c8",
+                "c": 1,
+                "block": "final",
+                "cost": 1190.3520471802124,
+                "rejected": 0,
+                "ms": 17098.758625000002
+              }
+            },
+            {
+              "id": "ae20d733ba8e979df82370c65d14fda408423be095f481417c3d5d8c68f26d23",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000426,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,dl,min,50,0,0\nkey,8,dl,min,50,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1174.6470392737476,
+              "final": {
+                "id": "ae20d733ba8e979df82370c65d14fda408423be095f481417c3d5d8c68f26d23",
+                "c": 1,
+                "block": "final",
+                "cost": 1190.5474517324064,
+                "rejected": 0,
+                "ms": 10213.019694999995
+              }
+            }
+          ]
+        },
+        {
+          "case": 1,
+          "origin": 2,
+          "method": "search500",
+          "start_id": "1febd9a9e2d21b82f3b3cbc23b996fdb6564a1d7526a6035329ff284af125bb0",
+          "candidate_count": 200,
+          "seconds": 1691.802651988,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "c2acf0f8dd68d21ddc93caf94b0ad2228c5647f77cb2eb0ebccbed4ce343a865",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000378,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,2,0,0\n",
+              "selection_cost": 1180.8874000522244,
+              "final": {
+                "id": "c2acf0f8dd68d21ddc93caf94b0ad2228c5647f77cb2eb0ebccbed4ce343a865",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.2543610474386,
+                "rejected": 0,
+                "ms": 10203.489870999998
+              }
+            },
+            {
+              "id": "43fe05e90629072407cf0eab86efcbbc245373d941217b745a28d12c0dc1c344",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000378,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,4,0,0\n",
+              "selection_cost": 1180.9226408181278,
+              "final": {
+                "id": "43fe05e90629072407cf0eab86efcbbc245373d941217b745a28d12c0dc1c344",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.5179717130477,
+                "rejected": 0,
+                "ms": 13021.301764999982
+              }
+            },
+            {
+              "id": "852e59922fddd992bc7adbc8dac40160e83f6776fdebf6b2f39c17c661d81908",
+              "c": 1,
+              "text": "dir,000011110000000111100000000110101\nfleet,21\nkey,1,w,min,0.000425,2,3\nkey,2,dl,min,50,4,0\nkey,3,de,min,65,5,6\nkey,4,de,max,180,0,0\nkey,5,qo,max,1,0,7\nkey,6,urg,min,0.5,8,0\nkey,7,urg,max,0.5,0,0\nkey,8,dl,min,65,9,0\nkey,9,qo,max,3,0,0\n",
+              "selection_cost": 1180.972551167739,
+              "final": {
+                "id": "852e59922fddd992bc7adbc8dac40160e83f6776fdebf6b2f39c17c661d81908",
+                "c": 1,
+                "block": "final",
+                "cost": 1181.1776520934027,
+                "rejected": 0,
+                "ms": 12403.452543000007
+              }
+            }
+          ]
+        }
+      ],
+      "evaluated": 28
+    },
+    {
+      "case": 2,
+      "reference": {
+        "id": "e6c5ff027e95180049b8c4dbbe8b06d6c7a520df51eec3939d6d68caa64e98bc",
+        "c": 2,
+        "block": "final",
+        "cost": 603.5833790371232,
+        "rejected": 0,
+        "ms": 19166.323532
+      },
+      "methods": {
+        "ml": {
+          "best_of_finalists": {
+            "id": "233607e1d0089c9e8ec52aebc2da4e072cb9ec2354c244dd6ef41ee6283e33aa",
+            "c": 2,
+            "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,22.5,0,0\nkey,4,dl,min,205,0,5\nkey,5,de,max,72.5,0,6\nkey,6,qo,max,0,0,0\n",
+            "selection_cost": 632.0705127893799,
+            "final": {
+              "id": "233607e1d0089c9e8ec52aebc2da4e072cb9ec2354c244dd6ef41ee6283e33aa",
+              "c": 2,
+              "block": "final",
+              "cost": 603.6566036181351,
+              "rejected": 0,
+              "ms": 18798.256072999997
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "17d88117d3335cd1b3bbe2e0ed1881d04b65c2f826f7a3f03102d7513cc1488a",
+              "c": 2,
+              "block": "final",
+              "cost": 641.5412169915464,
+              "rejected": 0,
+              "ms": 15241.592563
+            },
+            {
+              "id": "1bcdad3bee4d2121309f7afc234099dcb22e4ad2bdca0475f0cd47b181522de2",
+              "c": 2,
+              "block": "final",
+              "cost": 614.8906893824172,
+              "rejected": 0,
+              "ms": 19688.066421999996
+            },
+            {
+              "id": "233607e1d0089c9e8ec52aebc2da4e072cb9ec2354c244dd6ef41ee6283e33aa",
+              "c": 2,
+              "block": "final",
+              "cost": 603.6566036181351,
+              "rejected": 0,
+              "ms": 18798.256072999997
+            }
+          ],
+          "screen_seconds": 3.418970856999991,
+          "screen_simulations": 0
+        },
+        "search5": {
+          "best_of_finalists": {
+            "id": "8587efce4454180ea48943d0fb998444fb60f45e3c7d11190518b74b5758ca85",
+            "c": 2,
+            "text": "dir,000011111110001110011111101100110101\nfleet,25\nkey,1,w,max,0.04,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,92.5,0,0\nkey,4,dl,min,205,0,6\nkey,5,dl,min,257.5,0,7\nkey,6,de,max,72.5,8,0\nkey,7,de,min,257.5,0,0\nkey,8,qo,max,6,0,0\n",
+            "selection_cost": 603.2006213046745,
+            "final": {
+              "id": "8587efce4454180ea48943d0fb998444fb60f45e3c7d11190518b74b5758ca85",
+              "c": 2,
+              "block": "final",
+              "cost": 605.3827922629572,
+              "rejected": 0,
+              "ms": 16416.18465899999
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "10e81919a5892311615cf7a0071ac8838a2cd73f8f645a4b942188951ffed7ef",
+              "c": 2,
+              "block": "final",
+              "cost": 605.3866827547315,
+              "rejected": 0,
+              "ms": 12192.170016
+            },
+            {
+              "id": "3aa685ead7cc0e7c64ef82480050d85426365c12c74f9f3018ae75424a6c51cb",
+              "c": 2,
+              "block": "final",
+              "cost": 615.6075382941143,
+              "rejected": 0,
+              "ms": 12765.43417800001
+            },
+            {
+              "id": "8587efce4454180ea48943d0fb998444fb60f45e3c7d11190518b74b5758ca85",
+              "c": 2,
+              "block": "final",
+              "cost": 605.3827922629572,
+              "rejected": 0,
+              "ms": 16416.18465899999
+            }
+          ],
+          "screen_seconds": 40.074933556999994,
+          "screen_simulations": 3000
+        },
+        "search500": {
+          "best_of_finalists": {
+            "id": "0cd01a7843538a8d90170785f495ff7e1e99e4e41207f87191e2aa83518e1f9d",
+            "c": 2,
+            "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,qo,max,6,2,3\nkey,2,w,max,0,4,0\nkey,3,de,min,157.5,5,0\nkey,4,urg,max,0.5,6,7\nkey,5,dl,min,257.5,0,0\nkey,6,dl,min,205,0,8\nkey,7,dl,max,180,0,0\nkey,8,de,max,75,0,0\n",
+            "selection_cost": 601.3908701338157,
+            "final": {
+              "id": "0cd01a7843538a8d90170785f495ff7e1e99e4e41207f87191e2aa83518e1f9d",
+              "c": 2,
+              "block": "final",
+              "cost": 603.539574477883,
+              "rejected": 0,
+              "ms": 11521.242752999999
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "0cd01a7843538a8d90170785f495ff7e1e99e4e41207f87191e2aa83518e1f9d",
+              "c": 2,
+              "block": "final",
+              "cost": 603.539574477883,
+              "rejected": 0,
+              "ms": 11521.242752999999
+            },
+            {
+              "id": "147234f4fcf09ef88914c567e6d7fbea2a1d8350b4ed849774feea9e65ca2088",
+              "c": 2,
+              "block": "final",
+              "cost": 612.5956367059399,
+              "rejected": 0,
+              "ms": 12724.094933
+            },
+            {
+              "id": "04c3d9814ea0efd301045c4dc9e6f7be857a0d3cf3a5e7f7257f2ef70bd77672",
+              "c": 2,
+              "block": "final",
+              "cost": 603.539574477883,
+              "rejected": 0,
+              "ms": 16060.372862000018
+            }
+          ],
+          "screen_seconds": 2470.44929869,
+          "screen_simulations": 300000
+        }
+      },
+      "searches": [
+        {
+          "case": 2,
+          "origin": 0,
+          "method": "ml",
+          "start_id": "e6c5ff027e95180049b8c4dbbe8b06d6c7a520df51eec3939d6d68caa64e98bc",
+          "candidate_count": 200,
+          "seconds": 1.361467053999995,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "17d88117d3335cd1b3bbe2e0ed1881d04b65c2f826f7a3f03102d7513cc1488a",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,25\nkey,1,qo,max,2,2,3\nkey,2,w,max,0.1,4,0\nkey,3,de,max,137.5,0,0\nkey,4,urg,max,0.5,5,0\nkey,5,dl,max,205,0,6\nkey,6,de,max,22.5,0,0\n",
+              "selection_cost": 644.3834428655723,
+              "final": {
+                "id": "17d88117d3335cd1b3bbe2e0ed1881d04b65c2f826f7a3f03102d7513cc1488a",
+                "c": 2,
+                "block": "final",
+                "cost": 641.5412169915464,
+                "rejected": 0,
+                "ms": 15241.592563
+              }
+            },
+            {
+              "id": "1175c1b9da6e293ea1d7442dc5cd7b1ae9d9dc1e639f175b0dd8f516f53b547e",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,25\nkey,1,qo,max,2,2,3\nkey,2,w,max,0.1,4,0\nkey,3,de,max,137.5,0,0\nkey,4,urg,max,0.5,5,0\nkey,5,dl,max,205,0,6\nkey,6,de,max,87.5,0,0\n",
+              "selection_cost": 644.5474889339083,
+              "final": {
+                "id": "1175c1b9da6e293ea1d7442dc5cd7b1ae9d9dc1e639f175b0dd8f516f53b547e",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3524090114568,
+                "rejected": 0,
+                "ms": 16783.018105
+              }
+            },
+            {
+              "id": "7872e530095f483ab2e87e9be7ce1013051247ed02cd52d9e979901506838b29",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,25\nkey,1,qo,max,2,2,3\nkey,2,w,max,0.08,4,0\nkey,3,de,max,137.5,0,0\nkey,4,urg,max,0.5,5,0\nkey,5,dl,max,205,0,6\nkey,6,de,max,87.5,0,0\n",
+              "selection_cost": 644.5474889339083,
+              "final": {
+                "id": "7872e530095f483ab2e87e9be7ce1013051247ed02cd52d9e979901506838b29",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3649840135153,
+                "rejected": 0,
+                "ms": 17341.018334
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 0,
+          "method": "search5",
+          "start_id": "e6c5ff027e95180049b8c4dbbe8b06d6c7a520df51eec3939d6d68caa64e98bc",
+          "candidate_count": 200,
+          "seconds": 14.685154296999997,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "10e81919a5892311615cf7a0071ac8838a2cd73f8f645a4b942188951ffed7ef",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,25\nkey,1,qo,max,2,2,3\nkey,2,w,max,0,4,5\nkey,3,w,max,0,0,0\nkey,4,urg,max,0.5,6,0\nkey,5,dl,max,25,7,8\nkey,6,dl,min,205,0,9\nkey,7,de,max,85,0,0\nkey,8,de,min,180,0,0\nkey,9,de,max,75,0,0\n",
+              "selection_cost": 604.5823869857627,
+              "final": {
+                "id": "10e81919a5892311615cf7a0071ac8838a2cd73f8f645a4b942188951ffed7ef",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3866827547315,
+                "rejected": 0,
+                "ms": 12192.170016
+              }
+            },
+            {
+              "id": "19313ec8c534ee1b6ee7783f2b78352de600b911355e8648481bba0c6524aaf6",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,25\nkey,1,qo,max,2,2,3\nkey,2,w,max,0.0005,4,5\nkey,3,urg,min,0.5,0,0\nkey,4,urg,max,0.5,6,0\nkey,5,dl,max,25,7,8\nkey,6,dl,min,205,0,9\nkey,7,de,max,110,0,0\nkey,8,de,min,180,0,0\nkey,9,de,max,75,0,0\n",
+              "selection_cost": 604.5823869857627,
+              "final": {
+                "id": "19313ec8c534ee1b6ee7783f2b78352de600b911355e8648481bba0c6524aaf6",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3942207040665,
+                "rejected": 0,
+                "ms": 19405.241632999998
+              }
+            },
+            {
+              "id": "2b91facb2ea1fb7810d0e5cccf70bfcc62a726b9c4ee7cd0dcfe5d137e2ca9eb",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,25\nkey,1,qo,max,2,2,3\nkey,2,w,max,0.015,4,5\nkey,3,w,max,0.001,0,0\nkey,4,urg,max,0.5,6,0\nkey,5,dl,max,25,7,8\nkey,6,dl,min,205,0,9\nkey,7,de,max,22.5,0,0\nkey,8,de,min,180,0,0\nkey,9,de,max,75,0,0\n",
+              "selection_cost": 604.5823869857627,
+              "final": {
+                "id": "2b91facb2ea1fb7810d0e5cccf70bfcc62a726b9c4ee7cd0dcfe5d137e2ca9eb",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3935576089647,
+                "rejected": 0,
+                "ms": 19740.411076
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 0,
+          "method": "search500",
+          "start_id": "e6c5ff027e95180049b8c4dbbe8b06d6c7a520df51eec3939d6d68caa64e98bc",
+          "candidate_count": 200,
+          "seconds": 707.803711249,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "0cd01a7843538a8d90170785f495ff7e1e99e4e41207f87191e2aa83518e1f9d",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,qo,max,6,2,3\nkey,2,w,max,0,4,0\nkey,3,de,min,157.5,5,0\nkey,4,urg,max,0.5,6,7\nkey,5,dl,min,257.5,0,0\nkey,6,dl,min,205,0,8\nkey,7,dl,max,180,0,0\nkey,8,de,max,75,0,0\n",
+              "selection_cost": 601.3908701338157,
+              "final": {
+                "id": "0cd01a7843538a8d90170785f495ff7e1e99e4e41207f87191e2aa83518e1f9d",
+                "c": 2,
+                "block": "final",
+                "cost": 603.539574477883,
+                "rejected": 0,
+                "ms": 11521.242752999999
+              }
+            },
+            {
+              "id": "0e6d8729c4254deacf617c486fec39551c626c56fdeacc327bfe520ee051ba7a",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,qo,max,6,2,3\nkey,2,w,max,0,4,5\nkey,3,de,min,247.5,6,0\nkey,4,urg,max,0.5,7,0\nkey,5,de,min,132.5,0,0\nkey,6,dl,max,85,0,0\nkey,7,dl,min,205,8,9\nkey,8,de,min,25,0,0\nkey,9,de,max,75,0,0\n",
+              "selection_cost": 601.3908701338157,
+              "final": {
+                "id": "0e6d8729c4254deacf617c486fec39551c626c56fdeacc327bfe520ee051ba7a",
+                "c": 2,
+                "block": "final",
+                "cost": 603.539574477883,
+                "rejected": 0,
+                "ms": 19515.123809000004
+              }
+            },
+            {
+              "id": "0fb1bdd2609235214683bc9c912c68f3dc042462f7570d9bd7e6bc01dff7f7b6",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,qo,max,6,2,3\nkey,2,w,max,0,4,0\nkey,3,de,min,207.5,5,0\nkey,4,urg,max,0.5,6,0\nkey,5,dl,min,257.5,0,0\nkey,6,dl,min,205,0,7\nkey,7,de,max,75,0,0\n",
+              "selection_cost": 601.3908701338157,
+              "final": {
+                "id": "0fb1bdd2609235214683bc9c912c68f3dc042462f7570d9bd7e6bc01dff7f7b6",
+                "c": 2,
+                "block": "final",
+                "cost": 603.539574477883,
+                "rejected": 0,
+                "ms": 11533.448019000003
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 1,
+          "method": "ml",
+          "start_id": "368faec77c76db6cbeb68fbbc0bf8c70a5375835acb2138600a57b9c4646592c",
+          "candidate_count": 200,
+          "seconds": 0.9676739160000025,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "1bcdad3bee4d2121309f7afc234099dcb22e4ad2bdca0475f0cd47b181522de2",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.01,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,132.5,5,6\nkey,4,de,max,20,7,0\nkey,5,qo,min,1,0,8\nkey,6,qo,max,3,0,9\nkey,7,qo,max,6,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 626.5906673001958,
+              "final": {
+                "id": "1bcdad3bee4d2121309f7afc234099dcb22e4ad2bdca0475f0cd47b181522de2",
+                "c": 2,
+                "block": "final",
+                "cost": 614.8906893824172,
+                "rejected": 0,
+                "ms": 19688.066421999996
+              }
+            },
+            {
+              "id": "2fa83e6e0dd6b080f6b6616de043ffb964c32568a576a5d39da3e5d19e513db5",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.01,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,227.5,5,6\nkey,4,de,max,20,7,0\nkey,5,qo,min,1,0,8\nkey,6,qo,max,4,0,9\nkey,7,qo,max,6,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 626.5906673001958,
+              "final": {
+                "id": "2fa83e6e0dd6b080f6b6616de043ffb964c32568a576a5d39da3e5d19e513db5",
+                "c": 2,
+                "block": "final",
+                "cost": 614.3038534097661,
+                "rejected": 0,
+                "ms": 13528.271497000009
+              }
+            },
+            {
+              "id": "348c86c893dc22619de8bf8798e98dcdf490ad58e07a12b9b0a38ce2357a07a6",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.01,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,22.5,5,6\nkey,4,de,max,20,7,0\nkey,5,qo,min,1,0,8\nkey,6,qo,max,4,0,9\nkey,7,qo,max,6,0,0\nkey,8,urg,max,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 626.5906673001958,
+              "final": {
+                "id": "348c86c893dc22619de8bf8798e98dcdf490ad58e07a12b9b0a38ce2357a07a6",
+                "c": 2,
+                "block": "final",
+                "cost": 613.3025167219919,
+                "rejected": 0,
+                "ms": 20852.561600999994
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 1,
+          "method": "search5",
+          "start_id": "368faec77c76db6cbeb68fbbc0bf8c70a5375835acb2138600a57b9c4646592c",
+          "candidate_count": 200,
+          "seconds": 16.621184688,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "3aa685ead7cc0e7c64ef82480050d85426365c12c74f9f3018ae75424a6c51cb",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,25\nkey,1,w,max,0.075,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,157.5,5,6\nkey,4,de,max,20,0,0\nkey,5,qo,min,1,0,7\nkey,6,qo,max,3,0,8\nkey,7,urg,max,0.5,0,9\nkey,8,de,min,40,0,0\nkey,9,de,min,40,0,0\n",
+              "selection_cost": 615.2405204366376,
+              "final": {
+                "id": "3aa685ead7cc0e7c64ef82480050d85426365c12c74f9f3018ae75424a6c51cb",
+                "c": 2,
+                "block": "final",
+                "cost": 615.6075382941143,
+                "rejected": 0,
+                "ms": 12765.43417800001
+              }
+            },
+            {
+              "id": "47e30161f80090bd80dd2a6711dd6ef452ebf070f98a531b3f65dd73ec873acf",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,25\nkey,1,w,max,0.3,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,157.5,5,6\nkey,4,de,max,20,0,0\nkey,5,qo,min,1,0,7\nkey,6,qo,max,3,0,8\nkey,7,urg,max,0.5,0,9\nkey,8,de,min,40,0,0\nkey,9,de,min,225,0,0\n",
+              "selection_cost": 615.2405204366376,
+              "final": {
+                "id": "47e30161f80090bd80dd2a6711dd6ef452ebf070f98a531b3f65dd73ec873acf",
+                "c": 2,
+                "block": "final",
+                "cost": 615.7772788538382,
+                "rejected": 0,
+                "ms": 20612.093932999996
+              }
+            },
+            {
+              "id": "6ed4510d50bbe10cd2e5ac8f721a2df00d75da2703bbe51246f163f17e2eff0f",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,25\nkey,1,w,max,0.075,2,3\nkey,2,dl,min,200,0,4\nkey,3,dl,min,157.5,5,6\nkey,4,de,max,20,0,0\nkey,5,qo,min,1,0,7\nkey,6,qo,max,3,0,8\nkey,7,urg,max,0.5,0,9\nkey,8,de,min,40,0,0\nkey,9,de,min,62.5,0,0\n",
+              "selection_cost": 615.2405204366376,
+              "final": {
+                "id": "6ed4510d50bbe10cd2e5ac8f721a2df00d75da2703bbe51246f163f17e2eff0f",
+                "c": 2,
+                "block": "final",
+                "cost": 615.6075382941143,
+                "rejected": 0,
+                "ms": 21079.25877999999
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 1,
+          "method": "search500",
+          "start_id": "368faec77c76db6cbeb68fbbc0bf8c70a5375835acb2138600a57b9c4646592c",
+          "candidate_count": 200,
+          "seconds": 1182.076262252,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "147234f4fcf09ef88914c567e6d7fbea2a1d8350b4ed849774feea9e65ca2088",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,200,4,5\nkey,3,de,min,42.5,6,0\nkey,4,qo,max,6,0,0\nkey,5,de,max,20,0,7\nkey,6,qo,min,1,8,9\nkey,7,urg,min,0.5,0,0\nkey,8,dl,max,42.5,0,0\nkey,9,urg,max,0.5,0,0\n",
+              "selection_cost": 612.4584246223445,
+              "final": {
+                "id": "147234f4fcf09ef88914c567e6d7fbea2a1d8350b4ed849774feea9e65ca2088",
+                "c": 2,
+                "block": "final",
+                "cost": 612.5956367059399,
+                "rejected": 0,
+                "ms": 12724.094933
+              }
+            },
+            {
+              "id": "86c2404d4f377739a62f63006b067a12de3400acb0efac45878bc9ce43ddbd78",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,200,4,5\nkey,3,de,min,42.5,6,0\nkey,4,qo,max,0,0,0\nkey,5,de,max,20,0,7\nkey,6,qo,min,1,8,9\nkey,7,urg,min,0.5,0,0\nkey,8,dl,max,92.5,0,0\nkey,9,urg,max,0.5,0,0\n",
+              "selection_cost": 612.4590405630363,
+              "final": {
+                "id": "86c2404d4f377739a62f63006b067a12de3400acb0efac45878bc9ce43ddbd78",
+                "c": 2,
+                "block": "final",
+                "cost": 612.5953869506229,
+                "rejected": 0,
+                "ms": 20598.976600999988
+              }
+            },
+            {
+              "id": "0f6cd1f48e9bd4a082246f8a9ebc19a79d096150dcf3eff47bd12874b3bb7038",
+              "c": 2,
+              "text": "dir,001011111110000001101000111101110101\nfleet,24\nkey,1,w,max,0.0075,2,3\nkey,2,dl,min,200,4,5\nkey,3,de,min,42.5,6,0\nkey,4,qo,max,0,0,0\nkey,5,de,max,20,0,7\nkey,6,qo,min,1,8,9\nkey,7,urg,min,0.5,0,0\nkey,8,dl,max,132.5,0,0\nkey,9,urg,max,0.5,0,0\n",
+              "selection_cost": 612.459106012851,
+              "final": {
+                "id": "0f6cd1f48e9bd4a082246f8a9ebc19a79d096150dcf3eff47bd12874b3bb7038",
+                "c": 2,
+                "block": "final",
+                "cost": 612.5949316619717,
+                "rejected": 0,
+                "ms": 12753.232394999999
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 2,
+          "method": "ml",
+          "start_id": "a08009835ea018c536f241a0637867164c6a3d6cd3061fbeeb4534fcbcdd1ede",
+          "candidate_count": 200,
+          "seconds": 1.0898298869999934,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "233607e1d0089c9e8ec52aebc2da4e072cb9ec2354c244dd6ef41ee6283e33aa",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,22.5,0,0\nkey,4,dl,min,205,0,5\nkey,5,de,max,72.5,0,6\nkey,6,qo,max,0,0,0\n",
+              "selection_cost": 632.0705127893799,
+              "final": {
+                "id": "233607e1d0089c9e8ec52aebc2da4e072cb9ec2354c244dd6ef41ee6283e33aa",
+                "c": 2,
+                "block": "final",
+                "cost": 603.6566036181351,
+                "rejected": 0,
+                "ms": 18798.256072999997
+              }
+            },
+            {
+              "id": "92801fcc2d75ef6dadb4fd6483225ffb887b4d31299c44c9d377c5ebe012ccfb",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,3,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,22.5,0,0\nkey,4,dl,min,205,0,5\nkey,5,de,max,72.5,0,6\nkey,6,qo,max,0,0,0\n",
+              "selection_cost": 632.0705127893799,
+              "final": {
+                "id": "92801fcc2d75ef6dadb4fd6483225ffb887b4d31299c44c9d377c5ebe012ccfb",
+                "c": 2,
+                "block": "final",
+                "cost": 604.1186009470181,
+                "rejected": 0,
+                "ms": 11257.701241000002
+              }
+            },
+            {
+              "id": "ac83e430cdc1003bd1eee03b71457d146943f7ee2ec7343e6dedb8188d26d390",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,min,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,dl,min,22.5,0,0\nkey,4,dl,min,205,0,5\nkey,5,de,max,75,0,6\nkey,6,qo,max,0,0,0\n",
+              "selection_cost": 632.0705127893799,
+              "final": {
+                "id": "ac83e430cdc1003bd1eee03b71457d146943f7ee2ec7343e6dedb8188d26d390",
+                "c": 2,
+                "block": "final",
+                "cost": 603.6566036181351,
+                "rejected": 0,
+                "ms": 15657.910734000005
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 2,
+          "method": "search5",
+          "start_id": "a08009835ea018c536f241a0637867164c6a3d6cd3061fbeeb4534fcbcdd1ede",
+          "candidate_count": 200,
+          "seconds": 8.768594572000001,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "8587efce4454180ea48943d0fb998444fb60f45e3c7d11190518b74b5758ca85",
+              "c": 2,
+              "text": "dir,000011111110001110011111101100110101\nfleet,25\nkey,1,w,max,0.04,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,92.5,0,0\nkey,4,dl,min,205,0,6\nkey,5,dl,min,257.5,0,7\nkey,6,de,max,72.5,8,0\nkey,7,de,min,257.5,0,0\nkey,8,qo,max,6,0,0\n",
+              "selection_cost": 603.2006213046745,
+              "final": {
+                "id": "8587efce4454180ea48943d0fb998444fb60f45e3c7d11190518b74b5758ca85",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3827922629572,
+                "rejected": 0,
+                "ms": 16416.18465899999
+              }
+            },
+            {
+              "id": "b8d1a8846c7e1f3c646ec4c7b8ea4997f1d357887d9012f00590decef3a6436d",
+              "c": 2,
+              "text": "dir,000011111110001110011111101100110101\nfleet,25\nkey,1,w,max,0.04,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,92.5,0,0\nkey,4,dl,min,205,0,6\nkey,5,dl,min,257.5,0,0\nkey,6,de,max,72.5,7,0\nkey,7,qo,max,6,0,0\n",
+              "selection_cost": 603.2006213046745,
+              "final": {
+                "id": "b8d1a8846c7e1f3c646ec4c7b8ea4997f1d357887d9012f00590decef3a6436d",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3827922629572,
+                "rejected": 0,
+                "ms": 14775.103082999995
+              }
+            },
+            {
+              "id": "cc0a2e4892f8384703ac29ec84cf9a6c111fec1a5fa0b18cbacb1a6a1f4afa9d",
+              "c": 2,
+              "text": "dir,000011111110001110011111101100110101\nfleet,25\nkey,1,w,max,0.04,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,92.5,6,0\nkey,4,dl,min,205,0,7\nkey,5,dl,min,257.5,0,0\nkey,6,qo,max,1,0,0\nkey,7,de,max,72.5,8,0\nkey,8,qo,max,6,0,0\n",
+              "selection_cost": 603.2006213046745,
+              "final": {
+                "id": "cc0a2e4892f8384703ac29ec84cf9a6c111fec1a5fa0b18cbacb1a6a1f4afa9d",
+                "c": 2,
+                "block": "final",
+                "cost": 605.3845029589249,
+                "rejected": 0,
+                "ms": 19179.055739000003
+              }
+            }
+          ]
+        },
+        {
+          "case": 2,
+          "origin": 2,
+          "method": "search500",
+          "start_id": "a08009835ea018c536f241a0637867164c6a3d6cd3061fbeeb4534fcbcdd1ede",
+          "candidate_count": 200,
+          "seconds": 580.569325189,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "04c3d9814ea0efd301045c4dc9e6f7be857a0d3cf3a5e7f7257f2ef70bd77672",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,qo,min,6,0,0\nkey,4,dl,min,205,0,5\nkey,5,de,max,72.5,6,0\nkey,6,qo,min,6,0,0\n",
+              "selection_cost": 601.3908701338157,
+              "final": {
+                "id": "04c3d9814ea0efd301045c4dc9e6f7be857a0d3cf3a5e7f7257f2ef70bd77672",
+                "c": 2,
+                "block": "final",
+                "cost": 603.539574477883,
+                "rejected": 0,
+                "ms": 16060.372862000018
+              }
+            },
+            {
+              "id": "06a34a4264a4e854c665c87a2e480a2a43d47a7ce04fc68624ffb28cb118b2e8",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,qo,min,6,0,6\nkey,4,dl,min,205,0,7\nkey,5,dl,min,92.5,0,0\nkey,6,de,max,257.5,0,0\nkey,7,de,max,72.5,0,0\n",
+              "selection_cost": 601.3908701338157,
+              "final": {
+                "id": "06a34a4264a4e854c665c87a2e480a2a43d47a7ce04fc68624ffb28cb118b2e8",
+                "c": 2,
+                "block": "final",
+                "cost": 603.539574477883,
+                "rejected": 0,
+                "ms": 11291.900124999986
+              }
+            },
+            {
+              "id": "06d8a775f0092303b6f9955cb5aebbd9895d9027e7a5de2afcba073836dbdca1",
+              "c": 2,
+              "text": "dir,000011111110001110011111100100110101\nfleet,24\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,qo,min,6,0,0\nkey,4,dl,min,205,0,5\nkey,5,de,max,72.5,0,0\n",
+              "selection_cost": 601.3908701338157,
+              "final": {
+                "id": "06d8a775f0092303b6f9955cb5aebbd9895d9027e7a5de2afcba073836dbdca1",
+                "c": 2,
+                "block": "final",
+                "cost": 603.539574477883,
+                "rejected": 0,
+                "ms": 11319.477134999994
+              }
+            }
+          ]
+        }
+      ],
+      "evaluated": 28
+    },
+    {
+      "case": 3,
+      "reference": {
+        "id": "52909a237ecc7d9e21ba996bb83d9edaf71fe223ba4f3e4b5e6856219d3cdb69",
+        "c": 3,
+        "block": "final",
+        "cost": 976.3853007815894,
+        "rejected": 0,
+        "ms": 8512.196911000001
+      },
+      "methods": {
+        "ml": {
+          "best_of_finalists": {
+            "id": "00fa10dbb683919020b219c30a8927d2208b5b7502c340a9d25b1ee91fc67d85",
+            "c": 3,
+            "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,100,6,0\nkey,4,dl,min,260,0,7\nkey,5,dl,min,220,0,8\nkey,6,urg,min,0.5,0,9\nkey,7,de,max,140,0,0\nkey,8,de,max,60,0,0\nkey,9,dl,min,60,0,0\n",
+            "selection_cost": 990.3418811825491,
+            "final": {
+              "id": "00fa10dbb683919020b219c30a8927d2208b5b7502c340a9d25b1ee91fc67d85",
+              "c": 3,
+              "block": "final",
+              "cost": 989.0775983992107,
+              "rejected": 0,
+              "ms": 5201.10956
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "5d6529370274456d23fcddf9f46070d82c81ec0b393befe9828f320041e4edae",
+              "c": 3,
+              "block": "final",
+              "cost": 993.1994676136678,
+              "rejected": 0,
+              "ms": 8624.288109000001
+            },
+            {
+              "id": "8894716d297ee8f494a59dcd3cf7abbf5442ec37ae7a7d62618c4245bdd797b0",
+              "c": 3,
+              "block": "final",
+              "cost": 1008.7879832478861,
+              "rejected": 0,
+              "ms": 4893.634692
+            },
+            {
+              "id": "3b18b48a766a16d40a73bfc99b905b78e462c0219a4de786daf6725c1360f3ff",
+              "c": 3,
+              "block": "final",
+              "cost": 996.1663089243248,
+              "rejected": 0,
+              "ms": 7921.748548999996
+            }
+          ],
+          "screen_seconds": 2.8456110920000057,
+          "screen_simulations": 0
+        },
+        "search5": {
+          "best_of_finalists": {
+            "id": "ca1194392c1abdbd43cba4b68cdbc30d7e4814cc3639f84e31d09be2a1e7614d",
+            "c": 3,
+            "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,qo,max,2,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+            "selection_cost": 968.3377314543103,
+            "final": {
+              "id": "ca1194392c1abdbd43cba4b68cdbc30d7e4814cc3639f84e31d09be2a1e7614d",
+              "c": 3,
+              "block": "final",
+              "cost": 977.4505759452081,
+              "rejected": 0,
+              "ms": 5177.384613000002
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "ad2403fbb41611b3923c3b88e7b66b747f45989c8399e60a36d6573b01807fb2",
+              "c": 3,
+              "block": "final",
+              "cost": 985.1067274651247,
+              "rejected": 0,
+              "ms": 7589.612397000001
+            },
+            {
+              "id": "27112baa79bde86ec580dcfcd124cb982876c637d745835155d2f4b086aa1a80",
+              "c": 3,
+              "block": "final",
+              "cost": 978.8896703170595,
+              "rejected": 0,
+              "ms": 5114.997106999999
+            },
+            {
+              "id": "1ab4536c5e5ea440ef074abc239a43437293bf3f498fc4cc84f411895507afd7",
+              "c": 3,
+              "block": "final",
+              "cost": 977.5580654188308,
+              "rejected": 0,
+              "ms": 8058.508436999997
+            }
+          ],
+          "screen_seconds": 26.47619805,
+          "screen_simulations": 3000
+        },
+        "search500": {
+          "best_of_finalists": {
+            "id": "3b6b18bd09a980af8ec103ca523ec8e2adbece4af0d2afacac21627ac2091404",
+            "c": 3,
+            "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,max,260,0,8\nkey,5,dl,max,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+            "selection_cost": 977.1148661849068,
+            "final": {
+              "id": "3b6b18bd09a980af8ec103ca523ec8e2adbece4af0d2afacac21627ac2091404",
+              "c": 3,
+              "block": "final",
+              "cost": 976.3853007815894,
+              "rejected": 0,
+              "ms": 4929.9467
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "bb357d5e972480fc1b9380da99a8f37d7902e5ba80619a1d31a1604ccc42ea04",
+              "c": 3,
+              "block": "final",
+              "cost": 976.4588217062887,
+              "rejected": 0,
+              "ms": 7896.755318000001
+            },
+            {
+              "id": "c1d2671bf5f7a4e2293982fadd95e73ac75dd0ecbcbabc2a45d65ecde8eacfc9",
+              "c": 3,
+              "block": "final",
+              "cost": 977.3264180201683,
+              "rejected": 0,
+              "ms": 7871.681484000004
+            },
+            {
+              "id": "0f6657875d580c9eaa4e278bc640119e6a41c3a0deaf27fca37987125bd4af82",
+              "c": 3,
+              "block": "final",
+              "cost": 976.955975544641,
+              "rejected": 0,
+              "ms": 7137.994651000001
+            }
+          ],
+          "screen_seconds": 2203.2318099149998,
+          "screen_simulations": 300000
+        }
+      },
+      "searches": [
+        {
+          "case": 3,
+          "origin": 0,
+          "method": "ml",
+          "start_id": "52909a237ecc7d9e21ba996bb83d9edaf71fe223ba4f3e4b5e6856219d3cdb69",
+          "candidate_count": 200,
+          "seconds": 0.8715733630000102,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "5d6529370274456d23fcddf9f46070d82c81ec0b393befe9828f320041e4edae",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,0\nkey,4,dl,min,260,0,7\nkey,5,dl,min,220,0,8\nkey,6,urg,min,0.5,0,9\nkey,7,de,max,140,0,0\nkey,8,de,max,60,0,0\nkey,9,dl,min,60,0,0\n",
+              "selection_cost": 990.341881182549,
+              "final": {
+                "id": "5d6529370274456d23fcddf9f46070d82c81ec0b393befe9828f320041e4edae",
+                "c": 3,
+                "block": "final",
+                "cost": 993.1994676136678,
+                "rejected": 0,
+                "ms": 8624.288109000001
+              }
+            },
+            {
+              "id": "f6445b8f6bb9f8b8d8e513564eb305d444123c56012d976edd777b70d5bbc511",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,0\nkey,4,dl,min,260,0,7\nkey,5,dl,min,240,0,8\nkey,6,urg,min,0.5,0,9\nkey,7,de,max,140,0,0\nkey,8,de,max,60,0,0\nkey,9,dl,min,60,0,0\n",
+              "selection_cost": 990.341881182549,
+              "final": {
+                "id": "f6445b8f6bb9f8b8d8e513564eb305d444123c56012d976edd777b70d5bbc511",
+                "c": 3,
+                "block": "final",
+                "cost": 1000.2257147722913,
+                "rejected": 0,
+                "ms": 4995.324766000001
+              }
+            },
+            {
+              "id": "00fa10dbb683919020b219c30a8927d2208b5b7502c340a9d25b1ee91fc67d85",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,100,6,0\nkey,4,dl,min,260,0,7\nkey,5,dl,min,220,0,8\nkey,6,urg,min,0.5,0,9\nkey,7,de,max,140,0,0\nkey,8,de,max,60,0,0\nkey,9,dl,min,60,0,0\n",
+              "selection_cost": 990.3418811825491,
+              "final": {
+                "id": "00fa10dbb683919020b219c30a8927d2208b5b7502c340a9d25b1ee91fc67d85",
+                "c": 3,
+                "block": "final",
+                "cost": 989.0775983992107,
+                "rejected": 0,
+                "ms": 5201.10956
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 0,
+          "method": "search5",
+          "start_id": "52909a237ecc7d9e21ba996bb83d9edaf71fe223ba4f3e4b5e6856219d3cdb69",
+          "candidate_count": 200,
+          "seconds": 9.669560942000004,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "ad2403fbb41611b3923c3b88e7b66b747f45989c8399e60a36d6573b01807fb2",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,20\nkey,1,w,max,0.0005,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 968.4884971261159,
+              "final": {
+                "id": "ad2403fbb41611b3923c3b88e7b66b747f45989c8399e60a36d6573b01807fb2",
+                "c": 3,
+                "block": "final",
+                "cost": 985.1067274651247,
+                "rejected": 0,
+                "ms": 7589.612397000001
+              }
+            },
+            {
+              "id": "1c4b348f4c1685c4194ebbc4f037130bb409ac4e71e0621ff500a1a72bb2f461",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0015,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,qo,max,3,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 968.9286315257605,
+              "final": {
+                "id": "1c4b348f4c1685c4194ebbc4f037130bb409ac4e71e0621ff500a1a72bb2f461",
+                "c": 3,
+                "block": "final",
+                "cost": 977.6185166041521,
+                "rejected": 0,
+                "ms": 7837.369092000001
+              }
+            },
+            {
+              "id": "6a0e4c6699023f8fedb2bf0e69003b944e5d8cc26ce436688f44651d178080be",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.001,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,qo,max,6,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 968.9286315257605,
+              "final": {
+                "id": "6a0e4c6699023f8fedb2bf0e69003b944e5d8cc26ce436688f44651d178080be",
+                "c": 3,
+                "block": "final",
+                "cost": 977.6114255504649,
+                "rejected": 0,
+                "ms": 6283.743951000002
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 0,
+          "method": "search500",
+          "start_id": "52909a237ecc7d9e21ba996bb83d9edaf71fe223ba4f3e4b5e6856219d3cdb69",
+          "candidate_count": 200,
+          "seconds": 859.8508043209999,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "bb357d5e972480fc1b9380da99a8f37d7902e5ba80619a1d31a1604ccc42ea04",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 977.0806859732272,
+              "final": {
+                "id": "bb357d5e972480fc1b9380da99a8f37d7902e5ba80619a1d31a1604ccc42ea04",
+                "c": 3,
+                "block": "final",
+                "cost": 976.4588217062887,
+                "rejected": 0,
+                "ms": 7896.755318000001
+              }
+            },
+            {
+              "id": "3b6b18bd09a980af8ec103ca523ec8e2adbece4af0d2afacac21627ac2091404",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,max,260,0,8\nkey,5,dl,max,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 977.1148661849068,
+              "final": {
+                "id": "3b6b18bd09a980af8ec103ca523ec8e2adbece4af0d2afacac21627ac2091404",
+                "c": 3,
+                "block": "final",
+                "cost": 976.3853007815894,
+                "rejected": 0,
+                "ms": 4929.9467
+              }
+            },
+            {
+              "id": "06f7dc67a703ecc27cc031a57a0712d1faf838ae0e5dcd3a0b3495242b2866a5",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0005,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,140,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 977.7913079946477,
+              "final": {
+                "id": "06f7dc67a703ecc27cc031a57a0712d1faf838ae0e5dcd3a0b3495242b2866a5",
+                "c": 3,
+                "block": "final",
+                "cost": 977.0335226365976,
+                "rejected": 0,
+                "ms": 7872.206129000002
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 1,
+          "method": "ml",
+          "start_id": "2c8602691fe5d59df9df6e193a559d94c82f66bc46e493815e4681f45132fa26",
+          "candidate_count": 200,
+          "seconds": 1.1042306019999941,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "8894716d297ee8f494a59dcd3cf7abbf5442ec37ae7a7d62618c4245bdd797b0",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0075,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,qo,min,0,6,7\nkey,4,dl,min,260,0,0\nkey,5,dl,min,220,0,8\nkey,6,urg,max,0.5,0,0\nkey,7,de,min,300,0,0\nkey,8,de,max,40,0,0\n",
+              "selection_cost": 990.341881182549,
+              "final": {
+                "id": "8894716d297ee8f494a59dcd3cf7abbf5442ec37ae7a7d62618c4245bdd797b0",
+                "c": 3,
+                "block": "final",
+                "cost": 1008.7879832478861,
+                "rejected": 0,
+                "ms": 4893.634692
+              }
+            },
+            {
+              "id": "f972745733d56de1eb08dd10f83c4a6427350ae8cceda537cfc99fd4292733d5",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,qo,min,0,0,6\nkey,4,dl,min,280,0,7\nkey,5,dl,min,220,0,8\nkey,6,de,min,300,0,0\nkey,7,de,max,280,0,0\nkey,8,de,max,40,0,0\n",
+              "selection_cost": 990.341881182549,
+              "final": {
+                "id": "f972745733d56de1eb08dd10f83c4a6427350ae8cceda537cfc99fd4292733d5",
+                "c": 3,
+                "block": "final",
+                "cost": 1009.4104251725104,
+                "rejected": 0,
+                "ms": 7911.539965
+              }
+            },
+            {
+              "id": "2f0a9fa202b0741b24f1c2b7e87aab285ca782afedab67cc8abb9de2176a8015",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.01,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,qo,min,0,6,7\nkey,4,dl,min,260,0,0\nkey,5,dl,min,220,0,8\nkey,6,urg,max,0.5,0,0\nkey,7,de,min,300,0,0\nkey,8,de,max,40,0,0\n",
+              "selection_cost": 990.3418811825491,
+              "final": {
+                "id": "2f0a9fa202b0741b24f1c2b7e87aab285ca782afedab67cc8abb9de2176a8015",
+                "c": 3,
+                "block": "final",
+                "cost": 1008.9852643866291,
+                "rejected": 0,
+                "ms": 7885.112411999999
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 1,
+          "method": "search5",
+          "start_id": "2c8602691fe5d59df9df6e193a559d94c82f66bc46e493815e4681f45132fa26",
+          "candidate_count": 200,
+          "seconds": 9.587531507999998,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "27112baa79bde86ec580dcfcd124cb982876c637d745835155d2f4b086aa1a80",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,40,0,0\n",
+              "selection_cost": 969.3278090056907,
+              "final": {
+                "id": "27112baa79bde86ec580dcfcd124cb982876c637d745835155d2f4b086aa1a80",
+                "c": 3,
+                "block": "final",
+                "cost": 978.8896703170595,
+                "rejected": 0,
+                "ms": 5114.997106999999
+              }
+            },
+            {
+              "id": "19f6906fca617fa1a3e3e8048faafc0661d8fb01eca4a7fe101cd59804bd463c",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.003,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,40,0,0\n",
+              "selection_cost": 969.5824983121789,
+              "final": {
+                "id": "19f6906fca617fa1a3e3e8048faafc0661d8fb01eca4a7fe101cd59804bd463c",
+                "c": 3,
+                "block": "final",
+                "cost": 978.9126038951979,
+                "rejected": 0,
+                "ms": 5017.491743000002
+              }
+            },
+            {
+              "id": "c229e7657a2d0bf6bcc38782f01747d696f2481b9a4dc37a5bb94b9c33472f35",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.021,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,40,0,0\n",
+              "selection_cost": 969.8783680517973,
+              "final": {
+                "id": "c229e7657a2d0bf6bcc38782f01747d696f2481b9a4dc37a5bb94b9c33472f35",
+                "c": 3,
+                "block": "final",
+                "cost": 979.0898149449192,
+                "rejected": 0,
+                "ms": 8073.703034999995
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 1,
+          "method": "search500",
+          "start_id": "2c8602691fe5d59df9df6e193a559d94c82f66bc46e493815e4681f45132fa26",
+          "candidate_count": 200,
+          "seconds": 675.205529716,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "c1d2671bf5f7a4e2293982fadd95e73ac75dd0ecbcbabc2a45d65ecde8eacfc9",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.0263,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,120,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 978.0441790841408,
+              "final": {
+                "id": "c1d2671bf5f7a4e2293982fadd95e73ac75dd0ecbcbabc2a45d65ecde8eacfc9",
+                "c": 3,
+                "block": "final",
+                "cost": 977.3264180201683,
+                "rejected": 0,
+                "ms": 7871.681484000004
+              }
+            },
+            {
+              "id": "360f66ce3152e5a178b4bfa66765f1a12d0ec5709c76c16c8ff52c73f6e30446",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.02,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,max,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,140,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 978.1998481601755,
+              "final": {
+                "id": "360f66ce3152e5a178b4bfa66765f1a12d0ec5709c76c16c8ff52c73f6e30446",
+                "c": 3,
+                "block": "final",
+                "cost": 977.1437798199828,
+                "rejected": 0,
+                "ms": 4900.576257000001
+              }
+            },
+            {
+              "id": "dae3ef477f75fbd28b0eded5a8e574443d4387b2247a72ad7bb63d857bcce700",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.02,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,140,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 978.1998481601755,
+              "final": {
+                "id": "dae3ef477f75fbd28b0eded5a8e574443d4387b2247a72ad7bb63d857bcce700",
+                "c": 3,
+                "block": "final",
+                "cost": 977.1437838945585,
+                "rejected": 0,
+                "ms": 7918.247747000001
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 2,
+          "method": "ml",
+          "start_id": "b47d191c407df64d61fce7d90d2fac320929884e081bf7e4bc36d96fcd7f02ad",
+          "candidate_count": 200,
+          "seconds": 0.8698071270000014,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "3b18b48a766a16d40a73bfc99b905b78e462c0219a4de786daf6725c1360f3ff",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,qo,min,3,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,de,max,160,0,0\nkey,8,de,max,140,0,0\nkey,9,qo,min,0,0,0\n",
+              "selection_cost": 990.7093638814317,
+              "final": {
+                "id": "3b18b48a766a16d40a73bfc99b905b78e462c0219a4de786daf6725c1360f3ff",
+                "c": 3,
+                "block": "final",
+                "cost": 996.1663089243248,
+                "rejected": 0,
+                "ms": 7921.748548999996
+              }
+            },
+            {
+              "id": "c2fb321cd7aa71ba4ee71100d093d426375d1435e849d9faf2fe04687fc42668",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,qo,min,3,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,de,max,220,0,0\nkey,7,de,max,220,0,0\nkey,8,de,max,140,0,0\nkey,9,qo,min,0,0,0\n",
+              "selection_cost": 990.7093638814317,
+              "final": {
+                "id": "c2fb321cd7aa71ba4ee71100d093d426375d1435e849d9faf2fe04687fc42668",
+                "c": 3,
+                "block": "final",
+                "cost": 1017.2075584770271,
+                "rejected": 0,
+                "ms": 4965.250218000001
+              }
+            },
+            {
+              "id": "d47b70f42514975e0f5fdfe8de55f7bea4c70101a12ff9834400e0c613c7d892",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.025,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,qo,min,3,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,dl,min,140,0,0\nkey,7,de,max,220,0,0\nkey,8,de,max,140,0,0\nkey,9,qo,min,0,0,0\n",
+              "selection_cost": 990.7093638814317,
+              "final": {
+                "id": "d47b70f42514975e0f5fdfe8de55f7bea4c70101a12ff9834400e0c613c7d892",
+                "c": 3,
+                "block": "final",
+                "cost": 1002.7444189122023,
+                "rejected": 0,
+                "ms": 4993.566091000001
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 2,
+          "method": "search5",
+          "start_id": "b47d191c407df64d61fce7d90d2fac320929884e081bf7e4bc36d96fcd7f02ad",
+          "candidate_count": 200,
+          "seconds": 7.219105599999999,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "1ab4536c5e5ea440ef074abc239a43437293bf3f498fc4cc84f411895507afd7",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.002,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,60,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 968.3339244775239,
+              "final": {
+                "id": "1ab4536c5e5ea440ef074abc239a43437293bf3f498fc4cc84f411895507afd7",
+                "c": 3,
+                "block": "final",
+                "cost": 977.5580654188308,
+                "rejected": 0,
+                "ms": 8058.508436999997
+              }
+            },
+            {
+              "id": "a886b70fb7b283dc7a187001e98010fbda8c5bfb10b2d37dd4a11b24b4280eda",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0.0002,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,qo,max,2,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 968.3377314543103,
+              "final": {
+                "id": "a886b70fb7b283dc7a187001e98010fbda8c5bfb10b2d37dd4a11b24b4280eda",
+                "c": 3,
+                "block": "final",
+                "cost": 977.461287528292,
+                "rejected": 0,
+                "ms": 8321.557415999996
+              }
+            },
+            {
+              "id": "ca1194392c1abdbd43cba4b68cdbc30d7e4814cc3639f84e31d09be2a1e7614d",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,23\nkey,1,w,max,0,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,qo,max,2,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,60,0,0\n",
+              "selection_cost": 968.3377314543103,
+              "final": {
+                "id": "ca1194392c1abdbd43cba4b68cdbc30d7e4814cc3639f84e31d09be2a1e7614d",
+                "c": 3,
+                "block": "final",
+                "cost": 977.4505759452081,
+                "rejected": 0,
+                "ms": 5177.384613000002
+              }
+            }
+          ]
+        },
+        {
+          "case": 3,
+          "origin": 2,
+          "method": "search500",
+          "start_id": "b47d191c407df64d61fce7d90d2fac320929884e081bf7e4bc36d96fcd7f02ad",
+          "candidate_count": 200,
+          "seconds": 668.175475878,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "0f6657875d580c9eaa4e278bc640119e6a41c3a0deaf27fca37987125bd4af82",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.00937,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,160,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+              "selection_cost": 977.800973222997,
+              "final": {
+                "id": "0f6657875d580c9eaa4e278bc640119e6a41c3a0deaf27fca37987125bd4af82",
+                "c": 3,
+                "block": "final",
+                "cost": 976.955975544641,
+                "rejected": 0,
+                "ms": 7137.994651000001
+              }
+            },
+            {
+              "id": "f8b38df92999b4ab6f2dcdca3fe52f7d3a570ffe25f18687798537e6446540cf",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.00937,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,140,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+              "selection_cost": 977.8224473075915,
+              "final": {
+                "id": "f8b38df92999b4ab6f2dcdca3fe52f7d3a570ffe25f18687798537e6446540cf",
+                "c": 3,
+                "block": "final",
+                "cost": 976.4201412187616,
+                "rejected": 0,
+                "ms": 7044.540282999995
+              }
+            },
+            {
+              "id": "b2cc6a6bababb733f59439c0ada3dab90b411926b39e298cda37d409337818c6",
+              "c": 3,
+              "text": "dir,1111111100000000011111011001101\nfleet,22\nkey,1,w,max,0.005,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,140,6,7\nkey,4,dl,min,260,0,8\nkey,5,dl,min,220,0,9\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,180,0,0\nkey,8,de,max,140,0,0\nkey,9,de,max,20,0,0\n",
+              "selection_cost": 978.1262388534128,
+              "final": {
+                "id": "b2cc6a6bababb733f59439c0ada3dab90b411926b39e298cda37d409337818c6",
+                "c": 3,
+                "block": "final",
+                "cost": 977.0336258325045,
+                "rejected": 0,
+                "ms": 5051.716948000001
+              }
+            }
+          ]
+        }
+      ],
+      "evaluated": 28
+    },
+    {
+      "case": 4,
+      "reference": {
+        "id": "a0bf1e507391f2b9bfb4fe8660dff994d8bc3d59d049156b688f1788b7da8ce1",
+        "c": 4,
+        "block": "final",
+        "cost": 789.1811406250868,
+        "rejected": 0,
+        "ms": 10678.55446
+      },
+      "methods": {
+        "ml": {
+          "best_of_finalists": {
+            "id": "205545a74bd6ccf38ea123a210418b6058b29ac30fe16e9b321e0434f1d7b37a",
+            "c": 4,
+            "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.15,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,75,0,0\nkey,6,urg,min,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,min,2,0,0\n",
+            "selection_cost": 796.0167685169748,
+            "final": {
+              "id": "205545a74bd6ccf38ea123a210418b6058b29ac30fe16e9b321e0434f1d7b37a",
+              "c": 4,
+              "block": "final",
+              "cost": 791.0372289258971,
+              "rejected": 0,
+              "ms": 10723.061162
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "0501f06d0aab3ef6fe5bc8379d4bdd559c74d903f103ffe80fa59ed294bcd789",
+              "c": 4,
+              "block": "final",
+              "cost": 791.075821726567,
+              "rejected": 0,
+              "ms": 6750.78233
+            },
+            {
+              "id": "1be128b68f91e3725d61b112608c5752593f03b997887ade54d40e6121bd55db",
+              "c": 4,
+              "block": "final",
+              "cost": 817.3610526431652,
+              "rejected": 0,
+              "ms": 6890.0036199999995
+            },
+            {
+              "id": "72758392e55ffcab97f95cfebe9e1021bead2bed8dbee815a14e66000fb91931",
+              "c": 4,
+              "block": "final",
+              "cost": 813.7047111968297,
+              "rejected": 0,
+              "ms": 10643.668395999994
+            }
+          ],
+          "screen_seconds": 3.9065781759999822,
+          "screen_simulations": 0
+        },
+        "search5": {
+          "best_of_finalists": {
+            "id": "7a37140f35f6e5818bd44bee46b86e3414f7225ce0e99c5258e344609691972c",
+            "c": 4,
+            "text": "dir,1111111111011111111000001111110111100000110011001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0009,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,135,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,max,6,0,0\n",
+            "selection_cost": 786.2295944591307,
+            "final": {
+              "id": "7a37140f35f6e5818bd44bee46b86e3414f7225ce0e99c5258e344609691972c",
+              "c": 4,
+              "block": "final",
+              "cost": 790.7896941745798,
+              "rejected": 0,
+              "ms": 7009.810531000003
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "147eb035b216d69ff6cec9a0a5284d54e2eca5e0ec3ef586cb9377a118ae6797",
+              "c": 4,
+              "block": "final",
+              "cost": 791.1840835654386,
+              "rejected": 0,
+              "ms": 10486.845161000001
+            },
+            {
+              "id": "4b4a0f2a270ab42a814d3cdb921f6f4801b8a69f0fe2976fa7411e525500ae7c",
+              "c": 4,
+              "block": "final",
+              "cost": 790.8036891404172,
+              "rejected": 0,
+              "ms": 6775.285726999995
+            },
+            {
+              "id": "1621d79e02571632ddf5b72eefa2507dcc1d01d16b50df36df9c29f53ca6dcbd",
+              "c": 4,
+              "block": "final",
+              "cost": 791.9919317170945,
+              "rejected": 0,
+              "ms": 10558.111454000005
+            }
+          ],
+          "screen_seconds": 38.903090365999994,
+          "screen_simulations": 3000
+        },
+        "search500": {
+          "best_of_finalists": {
+            "id": "0d06519ecbdefed020c66de87ce0055cfce3bda591da5616cd4c9b1aa82c9f0c",
+            "c": 4,
+            "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.004,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,90,0,0\nkey,9,dl,min,45,0,0\n",
+            "selection_cost": 789.6767894325524,
+            "final": {
+              "id": "0d06519ecbdefed020c66de87ce0055cfce3bda591da5616cd4c9b1aa82c9f0c",
+              "c": 4,
+              "block": "final",
+              "cost": 789.1618058176196,
+              "rejected": 0,
+              "ms": 7091.360424999999
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "0f1bf66e0466a27b41f52a354a006efe67a8315594c9a51bf2bad4276e5b0643",
+              "c": 4,
+              "block": "final",
+              "cost": 789.1766668086411,
+              "rejected": 0,
+              "ms": 10826.691714
+            },
+            {
+              "id": "7b757cbc32988a7911bdd9c318d6c3c8b33dd48c195b23ba406d832ad28270e7",
+              "c": 4,
+              "block": "final",
+              "cost": 789.1684265445871,
+              "rejected": 0,
+              "ms": 10030.861667999998
+            },
+            {
+              "id": "14d2588ee96187bd93a7b38c67b6a5c7bdeed5592c0f2809093e05aff232b37a",
+              "c": 4,
+              "block": "final",
+              "cost": 790.8595952412888,
+              "rejected": 0,
+              "ms": 9812.058118999994
+            }
+          ],
+          "screen_seconds": 2648.266812181,
+          "screen_simulations": 300000
+        }
+      },
+      "searches": [
+        {
+          "case": 4,
+          "origin": 0,
+          "method": "ml",
+          "start_id": "a0bf1e507391f2b9bfb4fe8660dff994d8bc3d59d049156b688f1788b7da8ce1",
+          "candidate_count": 200,
+          "seconds": 1.0943190699999832,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "0501f06d0aab3ef6fe5bc8379d4bdd559c74d903f103ffe80fa59ed294bcd789",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.002,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,45,0,0\nkey,6,urg,min,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,min,2,0,0\n",
+              "selection_cost": 796.0167685169748,
+              "final": {
+                "id": "0501f06d0aab3ef6fe5bc8379d4bdd559c74d903f103ffe80fa59ed294bcd789",
+                "c": 4,
+                "block": "final",
+                "cost": 791.075821726567,
+                "rejected": 0,
+                "ms": 6750.78233
+              }
+            },
+            {
+              "id": "205545a74bd6ccf38ea123a210418b6058b29ac30fe16e9b321e0434f1d7b37a",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.15,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,75,0,0\nkey,6,urg,min,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,min,2,0,0\n",
+              "selection_cost": 796.0167685169748,
+              "final": {
+                "id": "205545a74bd6ccf38ea123a210418b6058b29ac30fe16e9b321e0434f1d7b37a",
+                "c": 4,
+                "block": "final",
+                "cost": 791.0372289258971,
+                "rejected": 0,
+                "ms": 10723.061162
+              }
+            },
+            {
+              "id": "256559d20a16174e9c8c8a440afd4a3ed07554d2869f5776c878bc37b110c3b6",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.15,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,45,0,0\nkey,6,urg,min,0.5,9,0\nkey,7,qo,min,0,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,min,2,0,0\n",
+              "selection_cost": 796.0167685169748,
+              "final": {
+                "id": "256559d20a16174e9c8c8a440afd4a3ed07554d2869f5776c878bc37b110c3b6",
+                "c": 4,
+                "block": "final",
+                "cost": 791.0372289258971,
+                "rejected": 0,
+                "ms": 7909.477150999999
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 0,
+          "method": "search5",
+          "start_id": "a0bf1e507391f2b9bfb4fe8660dff994d8bc3d59d049156b688f1788b7da8ce1",
+          "candidate_count": 200,
+          "seconds": 12.527279428999996,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "147eb035b216d69ff6cec9a0a5284d54e2eca5e0ec3ef586cb9377a118ae6797",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110000011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,75,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,min,96.2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,dl,min,105,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,max,135,0,0\n",
+              "selection_cost": 786.2897850562558,
+              "final": {
+                "id": "147eb035b216d69ff6cec9a0a5284d54e2eca5e0ec3ef586cb9377a118ae6797",
+                "c": 4,
+                "block": "final",
+                "cost": 791.1840835654386,
+                "rejected": 0,
+                "ms": 10486.845161000001
+              }
+            },
+            {
+              "id": "394835d80bece6538838bc0d7ba88922d1c34dce02a6844e71c0b6dd54589a97",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110000011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,75,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,max,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,dl,min,105,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,max,135,0,0\n",
+              "selection_cost": 786.2897850562558,
+              "final": {
+                "id": "394835d80bece6538838bc0d7ba88922d1c34dce02a6844e71c0b6dd54589a97",
+                "c": 4,
+                "block": "final",
+                "cost": 791.1840835654386,
+                "rejected": 0,
+                "ms": 10515.459093
+              }
+            },
+            {
+              "id": "80f2a8a4c98d665efb8ed73e9a1da430c9b387bba03d5c8674e34e3d230b9141",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110000011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,75,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,de,max,141.2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,dl,min,105,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,max,135,0,0\n",
+              "selection_cost": 786.2897850562558,
+              "final": {
+                "id": "80f2a8a4c98d665efb8ed73e9a1da430c9b387bba03d5c8674e34e3d230b9141",
+                "c": 4,
+                "block": "final",
+                "cost": 791.1840835654386,
+                "rejected": 0,
+                "ms": 6687.529664999998
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 0,
+          "method": "search500",
+          "start_id": "a0bf1e507391f2b9bfb4fe8660dff994d8bc3d59d049156b688f1788b7da8ce1",
+          "candidate_count": 200,
+          "seconds": 576.024277163,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "0f1bf66e0466a27b41f52a354a006efe67a8315594c9a51bf2bad4276e5b0643",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,max,3,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,dl,min,105,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,max,150,0,0\n",
+              "selection_cost": 789.7134499758064,
+              "final": {
+                "id": "0f1bf66e0466a27b41f52a354a006efe67a8315594c9a51bf2bad4276e5b0643",
+                "c": 4,
+                "block": "final",
+                "cost": 789.1766668086411,
+                "rejected": 0,
+                "ms": 10826.691714
+              }
+            },
+            {
+              "id": "273fe21709719d3c10c3d26e5132268f989116ca90d6b0eacb5a2fe65e1362ad",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,de,min,30,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,dl,min,105,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,max,150,0,0\n",
+              "selection_cost": 789.7134499758064,
+              "final": {
+                "id": "273fe21709719d3c10c3d26e5132268f989116ca90d6b0eacb5a2fe65e1362ad",
+                "c": 4,
+                "block": "final",
+                "cost": 789.1766668086411,
+                "rejected": 0,
+                "ms": 10826.741001999999
+              }
+            },
+            {
+              "id": "34c85bdae3a7bf62d41f9ce27343a9e9872195eacaf2ae88ec9d2472250fddb7",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,45,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,dl,min,105,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,max,150,0,0\n",
+              "selection_cost": 789.7134499758064,
+              "final": {
+                "id": "34c85bdae3a7bf62d41f9ce27343a9e9872195eacaf2ae88ec9d2472250fddb7",
+                "c": 4,
+                "block": "final",
+                "cost": 789.1766668086411,
+                "rejected": 0,
+                "ms": 6589.044145
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 1,
+          "method": "ml",
+          "start_id": "1799f997cee053db98da8eb4e881a95d9b8f5c697bd8017804a6dfe0c0bdcc05",
+          "candidate_count": 200,
+          "seconds": 1.5240147860000093,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "1be128b68f91e3725d61b112608c5752593f03b997887ade54d40e6121bd55db",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110110001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.15,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,75,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,min,141.2,0,0\nkey,6,qo,max,0,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,186.2,0,0\nkey,9,qo,max,1,0,0\n",
+              "selection_cost": 795.5217749806532,
+              "final": {
+                "id": "1be128b68f91e3725d61b112608c5752593f03b997887ade54d40e6121bd55db",
+                "c": 4,
+                "block": "final",
+                "cost": 817.3610526431652,
+                "rejected": 0,
+                "ms": 6890.0036199999995
+              }
+            },
+            {
+              "id": "0d5f07c1d83c272744e0649e569ccc0b403a814669ad8ae8ee2eb1d1e0893bc8",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110110001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.15,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,75,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,min,141.2,0,0\nkey,6,qo,max,0,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,90,0,0\nkey,9,qo,max,1,0,0\n",
+              "selection_cost": 795.571027030896,
+              "final": {
+                "id": "0d5f07c1d83c272744e0649e569ccc0b403a814669ad8ae8ee2eb1d1e0893bc8",
+                "c": 4,
+                "block": "final",
+                "cost": 795.048389988204,
+                "rejected": 0,
+                "ms": 10708.267860000004
+              }
+            },
+            {
+              "id": "159fe72869528369ad74529f2eb0cfa9700e535cd69f0e762bea45783e705767",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110110001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.001,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,dl,max,75,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,min,90,0,0\nkey,6,qo,max,0,0,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,90,0,0\n",
+              "selection_cost": 795.571027030896,
+              "final": {
+                "id": "159fe72869528369ad74529f2eb0cfa9700e535cd69f0e762bea45783e705767",
+                "c": 4,
+                "block": "final",
+                "cost": 795.0783924823227,
+                "rejected": 0,
+                "ms": 10726.082276999998
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 1,
+          "method": "search5",
+          "start_id": "1799f997cee053db98da8eb4e881a95d9b8f5c697bd8017804a6dfe0c0bdcc05",
+          "candidate_count": 200,
+          "seconds": 14.757890703000001,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "4b4a0f2a270ab42a814d3cdb921f6f4801b8a69f0fe2976fa7411e525500ae7c",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111110111100000110011001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0009,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,135,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,max,1,0,0\n",
+              "selection_cost": 785.9467830989632,
+              "final": {
+                "id": "4b4a0f2a270ab42a814d3cdb921f6f4801b8a69f0fe2976fa7411e525500ae7c",
+                "c": 4,
+                "block": "final",
+                "cost": 790.8036891404172,
+                "rejected": 0,
+                "ms": 6775.285726999995
+              }
+            },
+            {
+              "id": "7a37140f35f6e5818bd44bee46b86e3414f7225ce0e99c5258e344609691972c",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111110111100000110011001101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0009,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,135,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,90,0,0\nkey,9,qo,max,6,0,0\n",
+              "selection_cost": 786.2295944591307,
+              "final": {
+                "id": "7a37140f35f6e5818bd44bee46b86e3414f7225ce0e99c5258e344609691972c",
+                "c": 4,
+                "block": "final",
+                "cost": 790.7896941745798,
+                "rejected": 0,
+                "ms": 7009.810531000003
+              }
+            },
+            {
+              "id": "f5f5dfa34c73598a2f18d3ef1f307b555fc001bf59e51301f5ddc3743e7cf2e4",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110100011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0005,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,9,0\nkey,7,urg,min,0.5,0,0\nkey,8,de,max,90,0,0\nkey,9,dl,min,60,0,0\n",
+              "selection_cost": 786.2924974426784,
+              "final": {
+                "id": "f5f5dfa34c73598a2f18d3ef1f307b555fc001bf59e51301f5ddc3743e7cf2e4",
+                "c": 4,
+                "block": "final",
+                "cost": 791.6380438445653,
+                "rejected": 0,
+                "ms": 10252.328683
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 1,
+          "method": "search500",
+          "start_id": "1799f997cee053db98da8eb4e881a95d9b8f5c697bd8017804a6dfe0c0bdcc05",
+          "candidate_count": 200,
+          "seconds": 1037.80370605,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "7b757cbc32988a7911bdd9c318d6c3c8b33dd48c195b23ba406d832ad28270e7",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0045,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,90,0,0\nkey,9,dl,min,45,0,0\n",
+              "selection_cost": 789.6763770478302,
+              "final": {
+                "id": "7b757cbc32988a7911bdd9c318d6c3c8b33dd48c195b23ba406d832ad28270e7",
+                "c": 4,
+                "block": "final",
+                "cost": 789.1684265445871,
+                "rejected": 0,
+                "ms": 10030.861667999998
+              }
+            },
+            {
+              "id": "0d06519ecbdefed020c66de87ce0055cfce3bda591da5616cd4c9b1aa82c9f0c",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.004,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,90,0,0\nkey,9,dl,min,45,0,0\n",
+              "selection_cost": 789.6767894325524,
+              "final": {
+                "id": "0d06519ecbdefed020c66de87ce0055cfce3bda591da5616cd4c9b1aa82c9f0c",
+                "c": 4,
+                "block": "final",
+                "cost": 789.1618058176196,
+                "rejected": 0,
+                "ms": 7091.360424999999
+              }
+            },
+            {
+              "id": "a81caab5b796a3426ff4b88a6025bd99180ab6e15fd5f9db7f4e7da0d6fca908",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110010011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.004,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,90,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,de,min,165,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,urg,min,0.5,9,0\nkey,8,de,max,90,0,0\nkey,9,dl,min,45,0,0\n",
+              "selection_cost": 789.6767894325524,
+              "final": {
+                "id": "a81caab5b796a3426ff4b88a6025bd99180ab6e15fd5f9db7f4e7da0d6fca908",
+                "c": 4,
+                "block": "final",
+                "cost": 789.1618058176196,
+                "rejected": 0,
+                "ms": 10485.601208
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 2,
+          "method": "ml",
+          "start_id": "1510af9894655ac112d558d0b1fb2ab4e6a65a08e4cd7c01b70b07cfe2e61b4a",
+          "candidate_count": 200,
+          "seconds": 1.2882443199999898,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "72758392e55ffcab97f95cfebe9e1021bead2bed8dbee815a14e66000fb91931",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110110011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,96.2,5,6\nkey,4,dl,min,141.2,0,7\nkey,5,urg,max,0.5,0,0\nkey,6,dl,min,135,0,8\nkey,7,de,max,186.2,0,0\nkey,8,qo,max,0,0,0\n",
+              "selection_cost": 788.9031586271174,
+              "final": {
+                "id": "72758392e55ffcab97f95cfebe9e1021bead2bed8dbee815a14e66000fb91931",
+                "c": 4,
+                "block": "final",
+                "cost": 813.7047111968297,
+                "rejected": 0,
+                "ms": 10643.668395999994
+              }
+            },
+            {
+              "id": "365e6b79191d1fc3bf3ec466c9deb09fcc81056a129576c874ab4288153abdc4",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110110011101000100011110011111101111\nfleet,18\nkey,1,w,min,2,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,132.4,5,6\nkey,4,dl,min,141.2,0,7\nkey,5,urg,max,0.5,0,0\nkey,6,dl,min,135,0,8\nkey,7,de,max,186.2,0,0\nkey,8,qo,max,0,0,0\n",
+              "selection_cost": 788.9056160698574,
+              "final": {
+                "id": "365e6b79191d1fc3bf3ec466c9deb09fcc81056a129576c874ab4288153abdc4",
+                "c": 4,
+                "block": "final",
+                "cost": 815.5883307640537,
+                "rejected": 0,
+                "ms": 6770.762040000001
+              }
+            },
+            {
+              "id": "6e7872b384c1a0e34e6acef082813d5f5132943fcdf291e34c66b4c4f0795407",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110110011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,132.4,5,6\nkey,4,dl,min,141.2,0,7\nkey,5,urg,max,0.5,0,0\nkey,6,dl,min,135,0,8\nkey,7,de,max,186.2,0,0\nkey,8,qo,max,0,0,0\n",
+              "selection_cost": 788.9056160698574,
+              "final": {
+                "id": "6e7872b384c1a0e34e6acef082813d5f5132943fcdf291e34c66b4c4f0795407",
+                "c": 4,
+                "block": "final",
+                "cost": 814.8919525287694,
+                "rejected": 0,
+                "ms": 6805.242739000001
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 2,
+          "method": "search5",
+          "start_id": "1510af9894655ac112d558d0b1fb2ab4e6a65a08e4cd7c01b70b07cfe2e61b4a",
+          "candidate_count": 200,
+          "seconds": 11.617920233999996,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "1621d79e02571632ddf5b72eefa2507dcc1d01d16b50df36df9c29f53ca6dcbd",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110100011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.03,2,3\nkey,2,urg,min,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,126.2,0,9\nkey,8,de,max,90,0,0\nkey,9,qo,min,6,0,0\n",
+              "selection_cost": 786.9064513429284,
+              "final": {
+                "id": "1621d79e02571632ddf5b72eefa2507dcc1d01d16b50df36df9c29f53ca6dcbd",
+                "c": 4,
+                "block": "final",
+                "cost": 791.9919317170945,
+                "rejected": 0,
+                "ms": 10558.111454000005
+              }
+            },
+            {
+              "id": "3cf30bbaf93f20ea931979b4ee74ac62622b09a5e43dc6199405c6566e96615a",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110100011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.03,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,max,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,126.2,0,9\nkey,8,de,max,90,0,0\nkey,9,qo,min,6,0,0\n",
+              "selection_cost": 786.9064513429284,
+              "final": {
+                "id": "3cf30bbaf93f20ea931979b4ee74ac62622b09a5e43dc6199405c6566e96615a",
+                "c": 4,
+                "block": "final",
+                "cost": 791.976282846833,
+                "rejected": 0,
+                "ms": 10602.465199999991
+              }
+            },
+            {
+              "id": "d29c74ad5ee20eb95d95a45abddb233e9297ac2f530c8b92d57b3152a90a7e2a",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110100011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.03,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,qo,min,2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,126.2,0,9\nkey,8,de,max,90,0,0\nkey,9,qo,min,6,0,0\n",
+              "selection_cost": 786.9064513429284,
+              "final": {
+                "id": "d29c74ad5ee20eb95d95a45abddb233e9297ac2f530c8b92d57b3152a90a7e2a",
+                "c": 4,
+                "block": "final",
+                "cost": 791.9778925305526,
+                "rejected": 0,
+                "ms": 6776.969931999993
+              }
+            }
+          ]
+        },
+        {
+          "case": 4,
+          "origin": 2,
+          "method": "search500",
+          "start_id": "1510af9894655ac112d558d0b1fb2ab4e6a65a08e4cd7c01b70b07cfe2e61b4a",
+          "candidate_count": 200,
+          "seconds": 1034.438828968,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "14d2588ee96187bd93a7b38c67b6a5c7bdeed5592c0f2809093e05aff232b37a",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110000011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,51.2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,45,0,9\nkey,8,de,max,90,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 790.8776451027576,
+              "final": {
+                "id": "14d2588ee96187bd93a7b38c67b6a5c7bdeed5592c0f2809093e05aff232b37a",
+                "c": 4,
+                "block": "final",
+                "cost": 790.8595952412888,
+                "rejected": 0,
+                "ms": 9812.058118999994
+              }
+            },
+            {
+              "id": "183d0fa94c773ba2f8403cc00d4022d37d1b237a430575d67872af774e4f2ce6",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110000011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,96.2,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,45,0,9\nkey,8,de,max,90,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 790.8776451027576,
+              "final": {
+                "id": "183d0fa94c773ba2f8403cc00d4022d37d1b237a430575d67872af774e4f2ce6",
+                "c": 4,
+                "block": "final",
+                "cost": 790.8595952412888,
+                "rejected": 0,
+                "ms": 9682.472584999996
+              }
+            },
+            {
+              "id": "1b440966f636b3c1c244bdc279588218133e0a3db3781fd43c2df2256826faa9",
+              "c": 4,
+              "text": "dir,1111111111011111111000001111100111100000110000011101000100011110011111101111\nfleet,18\nkey,1,w,min,0.0015,2,3\nkey,2,urg,max,0.5,4,5\nkey,3,de,min,81.2,6,7\nkey,4,dl,min,141.2,0,8\nkey,5,dl,max,105,0,0\nkey,6,urg,max,0.5,0,0\nkey,7,dl,min,45,0,9\nkey,8,de,max,90,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 790.8776451027576,
+              "final": {
+                "id": "1b440966f636b3c1c244bdc279588218133e0a3db3781fd43c2df2256826faa9",
+                "c": 4,
+                "block": "final",
+                "cost": 790.8595952412888,
+                "rejected": 0,
+                "ms": 6669.1571609999955
+              }
+            }
+          ]
+        }
+      ],
+      "evaluated": 28
+    },
+    {
+      "case": 5,
+      "reference": {
+        "id": "b9a1e369250306844073e8a43805175e1b15bf6445375a42610d02cc6411fd32",
+        "c": 5,
+        "block": "final",
+        "cost": 774.7030467489517,
+        "rejected": 0,
+        "ms": 13237.924694
+      },
+      "methods": {
+        "ml": {
+          "best_of_finalists": {
+            "id": "197076418e56b8d8aca1823b0b6738f0ed65801ca1b74cba07dc2e53ba0f2c38",
+            "c": 5,
+            "text": "dir,111000010011100001000001100011\nfleet,23\nkey,1,w,max,2.5,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,220,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,1,9,0\nkey,8,qo,min,3,0,0\nkey,9,dl,min,105,0,0\n",
+            "selection_cost": 783.9246839848103,
+            "final": {
+              "id": "197076418e56b8d8aca1823b0b6738f0ed65801ca1b74cba07dc2e53ba0f2c38",
+              "c": 5,
+              "block": "final",
+              "cost": 777.3250906705256,
+              "rejected": 0,
+              "ms": 12981.851692
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "197076418e56b8d8aca1823b0b6738f0ed65801ca1b74cba07dc2e53ba0f2c38",
+              "c": 5,
+              "block": "final",
+              "cost": 777.3250906705256,
+              "rejected": 0,
+              "ms": 12981.851692
+            },
+            {
+              "id": "e25e02c155a58f324cadafd9a9cfd97e8fc836c8c4c02acddc560ec57c88bf2b",
+              "c": 5,
+              "block": "final",
+              "cost": 788.842019975394,
+              "rejected": 0,
+              "ms": 10161.083610000001
+            },
+            {
+              "id": "0f0dd9cfa66405c35152a8bb1666c9834e02971204480f86afb589cb89b22b4f",
+              "c": 5,
+              "block": "final",
+              "cost": 936.9231528998814,
+              "rejected": 0,
+              "ms": 13365.357909999992
+            }
+          ],
+          "screen_seconds": 3.442999272999998,
+          "screen_simulations": 0
+        },
+        "search5": {
+          "best_of_finalists": {
+            "id": "005f29e192a01910933d5c514af0892158933ebc6679030ac3cee87039c79155",
+            "c": 5,
+            "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.00105,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,90,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,1,9,0\nkey,8,dl,max,65,0,0\nkey,9,dl,min,85,0,0\n",
+            "selection_cost": 773.7642812677392,
+            "final": {
+              "id": "005f29e192a01910933d5c514af0892158933ebc6679030ac3cee87039c79155",
+              "c": 5,
+              "block": "final",
+              "cost": 774.6960583391816,
+              "rejected": 0,
+              "ms": 13140.868374
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "20cccd32fce06cc9a884e058a5b7376885074c17e85a8f1d60cb565bf8631ae7",
+              "c": 5,
+              "block": "final",
+              "cost": 776.1370935015899,
+              "rejected": 0,
+              "ms": 13118.050441
+            },
+            {
+              "id": "11f70ed59cf8031697fc2c49bbdf890d0b6e49afdc948b407e178280f56806e9",
+              "c": 5,
+              "block": "final",
+              "cost": 789.0958631255224,
+              "rejected": 0,
+              "ms": 10011.777093999997
+            },
+            {
+              "id": "027cf1f8bf78aeb822a24bf283a1082fbc7b4af6955148f7620a08ad6f53293d",
+              "c": 5,
+              "block": "final",
+              "cost": 788.6990501892053,
+              "rejected": 0,
+              "ms": 15455.026328000007
+            }
+          ],
+          "screen_seconds": 38.58493676499998,
+          "screen_simulations": 3000
+        },
+        "search500": {
+          "best_of_finalists": {
+            "id": "33aa1f912cbccd55d6dbf1b28593ea22f13604adbeb6b275668cf8d45f05e92b",
+            "c": 5,
+            "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,90,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,0,9,0\nkey,8,dl,max,85,0,0\nkey,9,dl,min,105,0,0\n",
+            "selection_cost": 775.1134243034442,
+            "final": {
+              "id": "33aa1f912cbccd55d6dbf1b28593ea22f13604adbeb6b275668cf8d45f05e92b",
+              "c": 5,
+              "block": "final",
+              "cost": 774.6901060432212,
+              "rejected": 0,
+              "ms": 13121.747675000002
+            }
+          },
+          "top1_at_each_start": [
+            {
+              "id": "33aa1f912cbccd55d6dbf1b28593ea22f13604adbeb6b275668cf8d45f05e92b",
+              "c": 5,
+              "block": "final",
+              "cost": 774.6901060432212,
+              "rejected": 0,
+              "ms": 13121.747675000002
+            },
+            {
+              "id": "a677797103132be3c89ed6c6ad53a794b82d24de48123646596094389500e332",
+              "c": 5,
+              "block": "final",
+              "cost": 784.3350376780444,
+              "rejected": 0,
+              "ms": 9778.999635999993
+            },
+            {
+              "id": "e8c06613595d9694c9a7b633bbc492e01cf68b36ca7929eb20746e9420922314",
+              "c": 5,
+              "block": "final",
+              "cost": 784.4744517348136,
+              "rejected": 0,
+              "ms": 15085.169655000005
+            }
+          ],
+          "screen_seconds": 2806.3838207589997,
+          "screen_simulations": 300000
+        }
+      },
+      "searches": [
+        {
+          "case": 5,
+          "origin": 0,
+          "method": "ml",
+          "start_id": "b9a1e369250306844073e8a43805175e1b15bf6445375a42610d02cc6411fd32",
+          "candidate_count": 200,
+          "seconds": 1.337300497000001,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "197076418e56b8d8aca1823b0b6738f0ed65801ca1b74cba07dc2e53ba0f2c38",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,23\nkey,1,w,max,2.5,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,220,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,1,9,0\nkey,8,qo,min,3,0,0\nkey,9,dl,min,105,0,0\n",
+              "selection_cost": 783.9246839848103,
+              "final": {
+                "id": "197076418e56b8d8aca1823b0b6738f0ed65801ca1b74cba07dc2e53ba0f2c38",
+                "c": 5,
+                "block": "final",
+                "cost": 777.3250906705256,
+                "rejected": 0,
+                "ms": 12981.851692
+              }
+            },
+            {
+              "id": "49e8d2c94985c210ddba0c73c381b102044e1ba1d927d9d966baa6953ddef22a",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,23\nkey,1,w,max,2.5,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,220,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,dl,min,140,0,8\nkey,7,qo,max,1,9,0\nkey,8,qo,min,3,0,0\nkey,9,dl,min,105,0,0\n",
+              "selection_cost": 783.9246839848103,
+              "final": {
+                "id": "49e8d2c94985c210ddba0c73c381b102044e1ba1d927d9d966baa6953ddef22a",
+                "c": 5,
+                "block": "final",
+                "cost": 777.3250906705256,
+                "rejected": 0,
+                "ms": 10599.771553
+              }
+            },
+            {
+              "id": "6817b0b36a0c0e7f50b22bdf822be5ba9a4e856b6fe905535d7f99bde4c01ed8",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,23\nkey,1,w,max,2.5,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,220,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,min,0.5,7,0\nkey,6,dl,min,140,0,8\nkey,7,qo,max,1,9,0\nkey,8,qo,min,3,0,0\nkey,9,dl,min,105,0,0\n",
+              "selection_cost": 783.9246839848103,
+              "final": {
+                "id": "6817b0b36a0c0e7f50b22bdf822be5ba9a4e856b6fe905535d7f99bde4c01ed8",
+                "c": 5,
+                "block": "final",
+                "cost": 777.3476180667669,
+                "rejected": 0,
+                "ms": 9063.360381000002
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 0,
+          "method": "search5",
+          "start_id": "b9a1e369250306844073e8a43805175e1b15bf6445375a42610d02cc6411fd32",
+          "candidate_count": 200,
+          "seconds": 10.965905407999998,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "20cccd32fce06cc9a884e058a5b7376885074c17e85a8f1d60cb565bf8631ae7",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.5,2,3\nkey,2,dl,min,155,0,4\nkey,3,de,min,90,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,1,9,0\nkey,8,dl,max,65,0,0\nkey,9,dl,min,85,0,0\n",
+              "selection_cost": 773.5847054362844,
+              "final": {
+                "id": "20cccd32fce06cc9a884e058a5b7376885074c17e85a8f1d60cb565bf8631ae7",
+                "c": 5,
+                "block": "final",
+                "cost": 776.1370935015899,
+                "rejected": 0,
+                "ms": 13118.050441
+              }
+            },
+            {
+              "id": "005f29e192a01910933d5c514af0892158933ebc6679030ac3cee87039c79155",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.00105,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,90,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,1,9,0\nkey,8,dl,max,65,0,0\nkey,9,dl,min,85,0,0\n",
+              "selection_cost": 773.7642812677392,
+              "final": {
+                "id": "005f29e192a01910933d5c514af0892158933ebc6679030ac3cee87039c79155",
+                "c": 5,
+                "block": "final",
+                "cost": 774.6960583391816,
+                "rejected": 0,
+                "ms": 13140.868374
+              }
+            },
+            {
+              "id": "0082fa5b2f2df97b670786038fc3e2894dd8382055fc5a8862893fe5471b2d69",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.001,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,90,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,1,9,0\nkey,8,dl,max,45,0,0\nkey,9,dl,min,85,0,0\n",
+              "selection_cost": 773.7642812677392,
+              "final": {
+                "id": "0082fa5b2f2df97b670786038fc3e2894dd8382055fc5a8862893fe5471b2d69",
+                "c": 5,
+                "block": "final",
+                "cost": 774.6960583391816,
+                "rejected": 0,
+                "ms": 8688.965785
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 0,
+          "method": "search500",
+          "start_id": "b9a1e369250306844073e8a43805175e1b15bf6445375a42610d02cc6411fd32",
+          "candidate_count": 200,
+          "seconds": 780.0208378389999,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "33aa1f912cbccd55d6dbf1b28593ea22f13604adbeb6b275668cf8d45f05e92b",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,90,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,0,9,0\nkey,8,dl,max,85,0,0\nkey,9,dl,min,105,0,0\n",
+              "selection_cost": 775.1134243034442,
+              "final": {
+                "id": "33aa1f912cbccd55d6dbf1b28593ea22f13604adbeb6b275668cf8d45f05e92b",
+                "c": 5,
+                "block": "final",
+                "cost": 774.6901060432212,
+                "rejected": 0,
+                "ms": 13121.747675000002
+              }
+            },
+            {
+              "id": "9626dd27017a73543c1f8f516536db42e0039275d014873b9380af7f2f1457b4",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.0011,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,95,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,0,9,0\nkey,8,dl,max,85,0,0\nkey,9,dl,min,130,0,0\n",
+              "selection_cost": 775.1200913487786,
+              "final": {
+                "id": "9626dd27017a73543c1f8f516536db42e0039275d014873b9380af7f2f1457b4",
+                "c": 5,
+                "block": "final",
+                "cost": 774.6999335239681,
+                "rejected": 0,
+                "ms": 13095.194087
+              }
+            },
+            {
+              "id": "db504d5e6ba1d2ac4deb1c22a2ab6cc6cd01d2b4b668b4a2ca7eeecd287973b1",
+              "c": 5,
+              "text": "dir,111000010011100001000001100011\nfleet,22\nkey,1,w,max,0.0011,2,3\nkey,2,dl,max,155,0,4\nkey,3,de,min,95,5,6\nkey,4,de,max,150,0,0\nkey,5,urg,max,0.5,7,0\nkey,6,urg,min,0.5,0,8\nkey,7,qo,max,0,9,0\nkey,8,dl,max,105,0,0\nkey,9,dl,min,130,0,0\n",
+              "selection_cost": 775.1200913487786,
+              "final": {
+                "id": "db504d5e6ba1d2ac4deb1c22a2ab6cc6cd01d2b4b668b4a2ca7eeecd287973b1",
+                "c": 5,
+                "block": "final",
+                "cost": 774.6999335239681,
+                "rejected": 0,
+                "ms": 8632.134503000001
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 1,
+          "method": "ml",
+          "start_id": "eb56c2fa4a4d3891ba75030564b9aefd07141db344189b834baaeaf5bce32dd4",
+          "candidate_count": 200,
+          "seconds": 1.342537042999993,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "e25e02c155a58f324cadafd9a9cfd97e8fc836c8c4c02acddc560ec57c88bf2b",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,2.5,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,max,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,1,8,0\nkey,7,de,max,150,0,9\nkey,8,dl,min,160,0,0\nkey,9,qo,min,4,0,0\n",
+              "selection_cost": 803.5391890175565,
+              "final": {
+                "id": "e25e02c155a58f324cadafd9a9cfd97e8fc836c8c4c02acddc560ec57c88bf2b",
+                "c": 5,
+                "block": "final",
+                "cost": 788.842019975394,
+                "rejected": 0,
+                "ms": 10161.083610000001
+              }
+            },
+            {
+              "id": "016e7f724152b34157e98c35f291fb1e6a68774748477cba300a62d9bf802bc7",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.075,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,max,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,1,8,0\nkey,7,de,max,150,0,9\nkey,8,dl,min,160,0,0\nkey,9,qo,min,4,0,0\n",
+              "selection_cost": 803.5391890175566,
+              "final": {
+                "id": "016e7f724152b34157e98c35f291fb1e6a68774748477cba300a62d9bf802bc7",
+                "c": 5,
+                "block": "final",
+                "cost": 789.2320305877384,
+                "rejected": 0,
+                "ms": 15431.96516
+              }
+            },
+            {
+              "id": "0a6250229482e41342a7a75e88f1240f83cccc6e77354b1c0fdb192a191580d2",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,2.5,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,urg,min,0.5,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,1,8,0\nkey,7,de,max,150,0,9\nkey,8,dl,min,160,0,0\nkey,9,qo,min,4,0,0\n",
+              "selection_cost": 803.5391890175566,
+              "final": {
+                "id": "0a6250229482e41342a7a75e88f1240f83cccc6e77354b1c0fdb192a191580d2",
+                "c": 5,
+                "block": "final",
+                "cost": 788.8620664075355,
+                "rejected": 0,
+                "ms": 15354.519997999996
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 1,
+          "method": "search5",
+          "start_id": "eb56c2fa4a4d3891ba75030564b9aefd07141db344189b834baaeaf5bce32dd4",
+          "candidate_count": 200,
+          "seconds": 11.576354820999995,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "11f70ed59cf8031697fc2c49bbdf890d0b6e49afdc948b407e178280f56806e9",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.75,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,max,140,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,20,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,dl,max,205,0,0\n",
+              "selection_cost": 797.9551018241834,
+              "final": {
+                "id": "11f70ed59cf8031697fc2c49bbdf890d0b6e49afdc948b407e178280f56806e9",
+                "c": 5,
+                "block": "final",
+                "cost": 789.0958631255224,
+                "rejected": 0,
+                "ms": 10011.777093999997
+              }
+            },
+            {
+              "id": "613a13e21f50785d84156c65e3a5e1249d2e89a760bcead3d3981829921562e7",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.75,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,max,135,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,20,0,0\nkey,6,qo,min,3,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,dl,max,205,0,0\n",
+              "selection_cost": 797.9551018241834,
+              "final": {
+                "id": "613a13e21f50785d84156c65e3a5e1249d2e89a760bcead3d3981829921562e7",
+                "c": 5,
+                "block": "final",
+                "cost": 789.1116572835865,
+                "rejected": 0,
+                "ms": 15347.547154000007
+              }
+            },
+            {
+              "id": "81822eebf84d1578d6171fea1cf7639bbcb1c2e15f4a177c64f89c6077c39a95",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.75,2,3\nkey,2,urg,min,0.5,4,0\nkey,3,de,max,135,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,20,0,0\nkey,6,qo,min,1,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,160,0,0\nkey,9,dl,max,205,0,0\n",
+              "selection_cost": 797.9551018241834,
+              "final": {
+                "id": "81822eebf84d1578d6171fea1cf7639bbcb1c2e15f4a177c64f89c6077c39a95",
+                "c": 5,
+                "block": "final",
+                "cost": 789.111528532112,
+                "rejected": 0,
+                "ms": 15296.173818999996
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 1,
+          "method": "search500",
+          "start_id": "eb56c2fa4a4d3891ba75030564b9aefd07141db344189b834baaeaf5bce32dd4",
+          "candidate_count": 200,
+          "seconds": 1150.123909015,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "a677797103132be3c89ed6c6ad53a794b82d24de48123646596094389500e332",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.002,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,qo,min,3,8,9\nkey,7,de,max,150,0,0\nkey,8,urg,min,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 785.9161091973087,
+              "final": {
+                "id": "a677797103132be3c89ed6c6ad53a794b82d24de48123646596094389500e332",
+                "c": 5,
+                "block": "final",
+                "cost": 784.3350376780444,
+                "rejected": 0,
+                "ms": 9778.999635999993
+              }
+            },
+            {
+              "id": "6cb5b648f85a1afc16fea7a41af0b4238930aedfdcf781af10a5ad8af77d47ff",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.002,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,dl,min,205,8,9\nkey,7,de,max,150,0,0\nkey,8,urg,min,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 785.9165032246749,
+              "final": {
+                "id": "6cb5b648f85a1afc16fea7a41af0b4238930aedfdcf781af10a5ad8af77d47ff",
+                "c": 5,
+                "block": "final",
+                "cost": 784.3182283933457,
+                "rejected": 0,
+                "ms": 9810.701547000004
+              }
+            },
+            {
+              "id": "c6c3aa1bb3a156a09810914490d88de04fe205ccaf8af9ad055a8a966c752036",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,min,0.01,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,65,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,65,0,0\nkey,6,dl,min,205,8,9\nkey,7,de,max,150,0,0\nkey,8,urg,min,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 785.9270299064162,
+              "final": {
+                "id": "c6c3aa1bb3a156a09810914490d88de04fe205ccaf8af9ad055a8a966c752036",
+                "c": 5,
+                "block": "final",
+                "cost": 784.3775366588527,
+                "rejected": 0,
+                "ms": 15049.887814999995
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 2,
+          "method": "ml",
+          "start_id": "4a7ec01997f5333d8811a98d8da4adb9a38a973d464d2be1ea5cfafc1f932a29",
+          "candidate_count": 200,
+          "seconds": 0.763161733000004,
+          "simulations": 0,
+          "top": [
+            {
+              "id": "0f0dd9cfa66405c35152a8bb1666c9834e02971204480f86afb589cb89b22b4f",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,20\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,0,5\nkey,4,dl,min,135,0,6\nkey,5,qo,max,6,7,0\nkey,6,de,max,205,0,0\nkey,7,dl,max,140,0,8\nkey,8,urg,min,0.5,0,0\n",
+              "selection_cost": 804.6869026228549,
+              "final": {
+                "id": "0f0dd9cfa66405c35152a8bb1666c9834e02971204480f86afb589cb89b22b4f",
+                "c": 5,
+                "block": "final",
+                "cost": 936.9231528998814,
+                "rejected": 0,
+                "ms": 13365.357909999992
+              }
+            },
+            {
+              "id": "6f891e6f142d3d1c6ce37abd1f2d303eadd50a9696331c00966add95b667b87f",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,21\nkey,1,w,min,0.025,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,0,5\nkey,4,dl,min,140,0,6\nkey,5,qo,max,6,7,8\nkey,6,de,max,205,0,0\nkey,7,dl,max,140,0,9\nkey,8,urg,min,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 805.0136929861109,
+              "final": {
+                "id": "6f891e6f142d3d1c6ce37abd1f2d303eadd50a9696331c00966add95b667b87f",
+                "c": 5,
+                "block": "final",
+                "cost": 920.6735718179146,
+                "rejected": 0,
+                "ms": 9025.860512
+              }
+            },
+            {
+              "id": "461873720a7855cc89a5773cd194e81656bc0187e81d8cc4553067fc8834453f",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,22\nkey,1,w,min,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,0,5\nkey,4,dl,min,135,0,6\nkey,5,qo,max,6,7,8\nkey,6,de,max,205,0,0\nkey,7,dl,max,140,0,9\nkey,8,urg,min,0.5,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 805.1632818113128,
+              "final": {
+                "id": "461873720a7855cc89a5773cd194e81656bc0187e81d8cc4553067fc8834453f",
+                "c": 5,
+                "block": "final",
+                "cost": 920.256944794524,
+                "rejected": 0,
+                "ms": 14055.274932
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 2,
+          "method": "search5",
+          "start_id": "4a7ec01997f5333d8811a98d8da4adb9a38a973d464d2be1ea5cfafc1f932a29",
+          "candidate_count": 200,
+          "seconds": 16.042676535999988,
+          "simulations": 1000,
+          "top": [
+            {
+              "id": "027cf1f8bf78aeb822a24bf283a1082fbc7b4af6955148f7620a08ad6f53293d",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.018,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,185,5,6\nkey,4,dl,min,135,0,7\nkey,5,qo,min,6,0,0\nkey,6,qo,max,6,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,140,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 798.0538038306006,
+              "final": {
+                "id": "027cf1f8bf78aeb822a24bf283a1082fbc7b4af6955148f7620a08ad6f53293d",
+                "c": 5,
+                "block": "final",
+                "cost": 788.6990501892053,
+                "rejected": 0,
+                "ms": 15455.026328000007
+              }
+            },
+            {
+              "id": "071847444a4def72def6cc1d31d28cdebe50718e09be7ee11ebda63b2ad0f07c",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.0002,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,150,5,6\nkey,4,dl,min,135,0,7\nkey,5,qo,min,6,0,0\nkey,6,qo,max,6,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,140,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 798.0538038306006,
+              "final": {
+                "id": "071847444a4def72def6cc1d31d28cdebe50718e09be7ee11ebda63b2ad0f07c",
+                "c": 5,
+                "block": "final",
+                "cost": 788.6919359758251,
+                "rejected": 0,
+                "ms": 10030.760612999991
+              }
+            },
+            {
+              "id": "0eced4649bb3880b58df8fad981425c325e2a2ca61c4d0a9f8153c7b626c0db6",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,25\nkey,1,w,min,0.0198,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,185,5,6\nkey,4,dl,min,135,0,7\nkey,5,qo,min,6,0,0\nkey,6,qo,max,6,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,140,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 798.0538038306006,
+              "final": {
+                "id": "0eced4649bb3880b58df8fad981425c325e2a2ca61c4d0a9f8153c7b626c0db6",
+                "c": 5,
+                "block": "final",
+                "cost": 788.7049179375689,
+                "rejected": 0,
+                "ms": 10089.703886999996
+              }
+            }
+          ]
+        },
+        {
+          "case": 5,
+          "origin": 2,
+          "method": "search500",
+          "start_id": "4a7ec01997f5333d8811a98d8da4adb9a38a973d464d2be1ea5cfafc1f932a29",
+          "candidate_count": 200,
+          "seconds": 876.2390739049999,
+          "simulations": 100000,
+          "top": [
+            {
+              "id": "e8c06613595d9694c9a7b633bbc492e01cf68b36ca7929eb20746e9420922314",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,max,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,105,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,135,0,0\nkey,6,qo,max,6,0,8\nkey,7,de,max,150,0,0\nkey,8,urg,min,0.5,0,0\n",
+              "selection_cost": 786.0051563706888,
+              "final": {
+                "id": "e8c06613595d9694c9a7b633bbc492e01cf68b36ca7929eb20746e9420922314",
+                "c": 5,
+                "block": "final",
+                "cost": 784.4744517348136,
+                "rejected": 0,
+                "ms": 15085.169655000005
+              }
+            },
+            {
+              "id": "47dd02955b39fd3710cc5bf30b77aa10dad565d2040302f68f8699a3b8311133",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,max,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,125,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,225,0,0\nkey,6,qo,min,6,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,65,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 786.0284196385905,
+              "final": {
+                "id": "47dd02955b39fd3710cc5bf30b77aa10dad565d2040302f68f8699a3b8311133",
+                "c": 5,
+                "block": "final",
+                "cost": 784.4412890478727,
+                "rejected": 0,
+                "ms": 14125.789493000004
+              }
+            },
+            {
+              "id": "fe591ae1abf2bc6116ea395503f44947d71884c05b6633c0d062e202bba7e250",
+              "c": 5,
+              "text": "dir,111000010000011110100001101100\nfleet,24\nkey,1,w,max,0.02,2,3\nkey,2,urg,max,0.5,4,0\nkey,3,de,min,125,5,6\nkey,4,dl,min,135,0,7\nkey,5,dl,max,135,0,0\nkey,6,qo,max,6,8,9\nkey,7,de,max,150,0,0\nkey,8,dl,min,65,0,0\nkey,9,urg,min,0.5,0,0\n",
+              "selection_cost": 786.0320514376485,
+              "final": {
+                "id": "fe591ae1abf2bc6116ea395503f44947d71884c05b6633c0d062e202bba7e250",
+                "c": 5,
+                "block": "final",
+                "cost": 784.478867402692,
+                "rejected": 0,
+                "ms": 9884.077114
+              }
+            }
+          ]
+        }
+      ],
+      "evaluated": 28
+    }
+  ],
+  "coverage": [
+    {
+      "case": 1,
+      "uniqueHistorical": {
+        "train": 5870,
+        "val": 777,
+        "test": 492
+      },
+      "archivedAuxiliary": 4966,
+      "sets": {
+        "train": {
+          "n": 10000,
+          "historic": 4904,
+          "structures": 6465
+        },
+        "val": {
+          "n": 500,
+          "historic": 447,
+          "structures": 500
+        },
+        "test": {
+          "n": 500,
+          "historic": 421,
+          "structures": 500
+        }
+      }
+    },
+    {
+      "case": 2,
+      "uniqueHistorical": {
+        "train": 100,
+        "val": 14,
+        "test": 3
+      },
+      "archivedAuxiliary": 0,
+      "sets": {
+        "train": {
+          "n": 10000,
+          "historic": 100,
+          "structures": 2603
+        },
+        "val": {
+          "n": 500,
+          "historic": 9,
+          "structures": 299
+        },
+        "test": {
+          "n": 500,
+          "historic": 3,
+          "structures": 214
+        }
+      }
+    },
+    {
+      "case": 3,
+      "uniqueHistorical": {
+        "train": 411,
+        "val": 35,
+        "test": 23
+      },
+      "archivedAuxiliary": 0,
+      "sets": {
+        "train": {
+          "n": 10000,
+          "historic": 375,
+          "structures": 3062
+        },
+        "val": {
+          "n": 500,
+          "historic": 35,
+          "structures": 375
+        },
+        "test": {
+          "n": 500,
+          "historic": 23,
+          "structures": 227
+        }
+      }
+    },
+    {
+      "case": 4,
+      "uniqueHistorical": {
+        "train": 145,
+        "val": 12,
+        "test": 19
+      },
+      "archivedAuxiliary": 0,
+      "sets": {
+        "train": {
+          "n": 10000,
+          "historic": 145,
+          "structures": 2064
+        },
+        "val": {
+          "n": 500,
+          "historic": 9,
+          "structures": 227
+        },
+        "test": {
+          "n": 500,
+          "historic": 16,
+          "structures": 181
+        }
+      }
+    },
+    {
+      "case": 5,
+      "uniqueHistorical": {
+        "train": 101,
+        "val": 29,
+        "test": 22
+      },
+      "archivedAuxiliary": 0,
+      "sets": {
+        "train": {
+          "n": 10000,
+          "historic": 101,
+          "structures": 1633
+        },
+        "val": {
+          "n": 500,
+          "historic": 29,
+          "structures": 207
+        },
+        "test": {
+          "n": 500,
+          "historic": 22,
+          "structures": 151
+        }
+      }
+    }
+  ],
+  "historical_inventory": {
+    "refs": {
+      "origin/DOE1119": {
+        "commit": "9f10a8d4fc644a865b10b94badb1038570938174",
+        "paths": 5
+      },
+      "origin/jinhong-experiments": {
+        "commit": "1584cb7ca438f26297adf953432977527d18dd55",
+        "paths": 84
+      },
+      "origin/jkd": {
+        "commit": "aeb5fa98f2789f7c4f80a7506515e2d5ddda4fb0",
+        "paths": 2
+      },
+      "origin/jsm": {
+        "commit": "5af1f0f17d628fef9771e83cce2a68230d818438",
+        "paths": 948
+      },
+      "origin/jsm-robust-expd": {
+        "commit": "cfd43bc5ee3f2cc15e81c5a8c263eaa7d1af4fd7",
+        "paths": 713
+      },
+      "origin/kmj": {
+        "commit": "fe669c4213c77e7265f6f278702b6189a7d2d5a7",
+        "paths": 33
+      },
+      "origin/kyudam-experiment": {
+        "commit": "267e51d479ab362733e49aa31b3d30d8239a7be0",
+        "paths": 1
+      },
+      "origin/main": {
+        "commit": "45a490d634e69be288c8ea957ecf9831ba106644",
+        "paths": 5
+      },
+      "origin/pjh": {
+        "commit": "c5dc1c6d792ff6c2bdad78e3da052a778bab79aa",
+        "paths": 150
+      },
+      "origin/yb": {
+        "commit": "0862f1a26963d6f41374c1b870e32a9814526f5b",
+        "paths": 15
+      },
+      "origin/younbean": {
+        "commit": "09e4cb90983501a3a0a24a6b306aabd2a29c302c",
+        "paths": 5
+      }
+    },
+    "sources": {
+      "cache": {
+        "rows": 1020,
+        "unique": 1008
+      },
+      "local": {
+        "rows": 10,
+        "unique": 0
+      },
+      "branch": {
+        "rows": 342,
+        "unique": 0
+      },
+      "search": {
+        "rows": 1375,
+        "unique": 0
+      },
+      "job": {
+        "rows": 5933,
+        "unique": 2
+      },
+      "legacy": {
+        "rows": 7607,
+        "unique": 7043
+      }
+    },
+    "archive": [
+      {
+        "file": "experiments/case1/original/JSM/D01-root/results/summary.csv",
+        "engine": "88cd43a83",
+        "seeds": "1001-1064",
+        "rows": 114
+      },
+      {
+        "file": "experiments/case1/original/JSM/D02/results/summary.csv",
+        "engine": "492451097",
+        "seeds": "1001-1064",
+        "rows": 192
+      },
+      {
+        "file": "experiments/case1/original/JSM/D03/results/summary.csv",
+        "engine": "461a85d1e",
+        "seeds": "1001-1064",
+        "rows": 1506
+      },
+      {
+        "file": "experiments/case1/original/JSM/D04/results/summary.csv",
+        "engine": "42a0ab59a",
+        "seeds": "1001-1064",
+        "rows": 15867
+      },
+      {
+        "file": "experiments/case1/original/JSM/D05/results/summary.csv",
+        "engine": "1d922eacc",
+        "seeds": "1001-1064",
+        "rows": 58489
+      },
+      {
+        "file": "experiments/case1/original/JSM/D06/results/summary.csv",
+        "engine": "a4950b45b4",
+        "seeds": "1001-1064",
+        "rows": 55720
+      },
+      {
+        "file": "experiments/case1/original/JSM/D07/results/summary.csv",
+        "engine": "89349ad298",
+        "seeds": "1001-1064",
+        "rows": 49996
+      },
+      {
+        "file": "experiments/case1/original/JSM/D08/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 49872
+      },
+      {
+        "file": "experiments/case1/original/JSM/D09/results/summary.csv",
+        "engine": "fcf726222a",
+        "seeds": "1001-1064",
+        "rows": 52953
+      },
+      {
+        "file": "experiments/case1/original/JSM/DA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/DB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 9455
+      },
+      {
+        "file": "experiments/case1/original/JSM/DB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/DF01-gp/results/summary.csv",
+        "engine": "4716f3c33d",
+        "seeds": "1001-1064",
+        "rows": 240
+      },
+      {
+        "file": "experiments/case1/original/JSM/DFA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 32
+      },
+      {
+        "file": "experiments/case1/original/JSM/DFB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 7366
+      },
+      {
+        "file": "experiments/case1/original/JSM/DFB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 4217
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM01-root/results/summary.csv",
+        "engine": "60c38dd50",
+        "seeds": "1001-1064",
+        "rows": 60
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM02/results/summary.csv",
+        "engine": "a4950b45b4",
+        "seeds": "1001-1064",
+        "rows": 1920
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM03/results/summary.csv",
+        "engine": "89349ad298",
+        "seeds": "1001-1064",
+        "rows": 612
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM04/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 2722
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM05/results/summary.csv",
+        "engine": "fcf726222a",
+        "seeds": "1001-1064",
+        "rows": 4727
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM06/results/summary.csv",
+        "engine": "a3f8ff8008",
+        "seeds": "1001-1064",
+        "rows": 5716
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM07/results/summary.csv",
+        "engine": "d53ee2c185",
+        "seeds": "1001-1064",
+        "rows": 2589
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM08/results/summary.csv",
+        "engine": "7c84ecd79e",
+        "seeds": "1001-1064",
+        "rows": 35015
+      },
+      {
+        "file": "experiments/case1/original/JSM/DM09/results/summary.csv",
+        "engine": "bdd8a17b8c",
+        "seeds": "1001-1064",
+        "rows": 16926
+      },
+      {
+        "file": "experiments/case1/original/JSM/DMA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 3374
+      },
+      {
+        "file": "experiments/case1/original/JSM/DMB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 4753
+      },
+      {
+        "file": "experiments/case1/original/JSM/DMB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 1577
+      },
+      {
+        "file": "experiments/case1/original/JSM/L01-root/results/summary.csv",
+        "engine": "88cd43a83",
+        "seeds": "1001-1064",
+        "rows": 54
+      },
+      {
+        "file": "experiments/case1/original/JSM/L02/results/summary.csv",
+        "engine": "492451097",
+        "seeds": "1001-1064",
+        "rows": 384
+      },
+      {
+        "file": "experiments/case1/original/JSM/L03/results/summary.csv",
+        "engine": "461a85d1e",
+        "seeds": "1001-1064",
+        "rows": 2884
+      },
+      {
+        "file": "experiments/case1/original/JSM/L04/results/summary.csv",
+        "engine": "42a0ab59a",
+        "seeds": "1001-1064",
+        "rows": 7767
+      },
+      {
+        "file": "experiments/case1/original/JSM/L05/results/summary.csv",
+        "engine": "1d922eacc",
+        "seeds": "1001-1064",
+        "rows": 42564
+      },
+      {
+        "file": "experiments/case1/original/JSM/L06/results/summary.csv",
+        "engine": "a4950b45b4",
+        "seeds": "1001-1064",
+        "rows": 52531
+      },
+      {
+        "file": "experiments/case1/original/JSM/L07/results/summary.csv",
+        "engine": "89349ad298",
+        "seeds": "1001-1064",
+        "rows": 53229
+      },
+      {
+        "file": "experiments/case1/original/JSM/L08/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 53591
+      },
+      {
+        "file": "experiments/case1/original/JSM/L09/results/summary.csv",
+        "engine": "fcf726222a",
+        "seeds": "1001-1064",
+        "rows": 56916
+      },
+      {
+        "file": "experiments/case1/original/JSM/LA1/results/summary.csv",
+        "engine": "6047523785",
+        "seeds": "1001-1064",
+        "rows": 42768
+      },
+      {
+        "file": "experiments/case1/original/JSM/LA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 9003
+      },
+      {
+        "file": "experiments/case1/original/JSM/LB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 4499
+      },
+      {
+        "file": "experiments/case1/original/JSM/LB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 6164
+      },
+      {
+        "file": "experiments/case1/original/JSM/LF01-gp/results/summary.csv",
+        "engine": "4716f3c33d",
+        "seeds": "1001-1064",
+        "rows": 240
+      },
+      {
+        "file": "experiments/case1/original/JSM/LFA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 17
+      },
+      {
+        "file": "experiments/case1/original/JSM/LFB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 1946
+      },
+      {
+        "file": "experiments/case1/original/JSM/LFB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 584
+      },
+      {
+        "file": "experiments/case1/original/JSM/LG01-gp/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 480
+      },
+      {
+        "file": "experiments/case1/original/JSM/LGA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 62
+      },
+      {
+        "file": "experiments/case1/original/JSM/LGB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 4031
+      },
+      {
+        "file": "experiments/case1/original/JSM/LGB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 2537
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q01-root/results/summary.csv",
+        "engine": "88cd43a83",
+        "seeds": "1001-1064",
+        "rows": 54
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q02/results/summary.csv",
+        "engine": "492451097",
+        "seeds": "1001-1064",
+        "rows": 198
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q03/results/summary.csv",
+        "engine": "461a85d1e",
+        "seeds": "1001-1064",
+        "rows": 2984
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q04/results/summary.csv",
+        "engine": "42a0ab59a",
+        "seeds": "1001-1064",
+        "rows": 3945
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q05/results/summary.csv",
+        "engine": "1d922eacc",
+        "seeds": "1001-1064",
+        "rows": 17145
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q06/results/summary.csv",
+        "engine": "a4950b45b4",
+        "seeds": "1001-1064",
+        "rows": 52878
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q07/results/summary.csv",
+        "engine": "89349ad298",
+        "seeds": "1001-1064",
+        "rows": 57624
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q08/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 48486
+      },
+      {
+        "file": "experiments/case1/original/JSM/Q09/results/summary.csv",
+        "engine": "fcf726222a",
+        "seeds": "1001-1064",
+        "rows": 49233
+      },
+      {
+        "file": "experiments/case1/original/JSM/QA1/results/summary.csv",
+        "engine": "6047523785",
+        "seeds": "1001-1064",
+        "rows": 7560
+      },
+      {
+        "file": "experiments/case1/original/JSM/QA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/QB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 6465
+      },
+      {
+        "file": "experiments/case1/original/JSM/QB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/QF01-gp/results/summary.csv",
+        "engine": "4716f3c33d",
+        "seeds": "1001-1064",
+        "rows": 240
+      },
+      {
+        "file": "experiments/case1/original/JSM/QFA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 32
+      },
+      {
+        "file": "experiments/case1/original/JSM/QFB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 6053
+      },
+      {
+        "file": "experiments/case1/original/JSM/QFB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/QG01-gp/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 480
+      },
+      {
+        "file": "experiments/case1/original/JSM/QGA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 62
+      },
+      {
+        "file": "experiments/case1/original/JSM/QGB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 6161
+      },
+      {
+        "file": "experiments/case1/original/JSM/QGB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 7847
+      },
+      {
+        "file": "experiments/case1/original/JSM/U01-layer2/results/summary.csv",
+        "engine": "9a82637",
+        "seeds": "1001-1064",
+        "rows": 336
+      },
+      {
+        "file": "experiments/case1/original/JSM/U02/results/summary.csv",
+        "engine": "920bfcf",
+        "seeds": "1001-1064",
+        "rows": 2706
+      },
+      {
+        "file": "experiments/case1/original/JSM/U03/results/summary.csv",
+        "engine": "75c3c7a",
+        "seeds": "1001-1064",
+        "rows": 10427
+      },
+      {
+        "file": "experiments/case1/original/JSM/U04/results/summary.csv",
+        "engine": "8d9801a4",
+        "seeds": "1001-1064",
+        "rows": 52183
+      },
+      {
+        "file": "experiments/case1/original/JSM/U05/results/summary.csv",
+        "engine": "649aa447",
+        "seeds": "1001-1064",
+        "rows": 53418
+      },
+      {
+        "file": "experiments/case1/original/JSM/U06/results/summary.csv",
+        "engine": "d6499b179",
+        "seeds": "1001-1064",
+        "rows": 58887
+      },
+      {
+        "file": "experiments/case1/original/JSM/U07/results/summary.csv",
+        "engine": "27b109922",
+        "seeds": "1001-1064",
+        "rows": 53895
+      },
+      {
+        "file": "experiments/case1/original/JSM/U08/results/summary.csv",
+        "engine": "14a0bd1f5",
+        "seeds": "1001-1064",
+        "rows": 53736
+      },
+      {
+        "file": "experiments/case1/original/JSM/UA1/results/summary.csv",
+        "engine": "1620e588b",
+        "seeds": "1001-1064",
+        "rows": 76848
+      },
+      {
+        "file": "experiments/case1/original/JSM/UA2/results/summary.csv",
+        "engine": "21ee9f63d",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/UB1/results/summary.csv",
+        "engine": "af4166ad0",
+        "seeds": "1001-1064",
+        "rows": 6754
+      },
+      {
+        "file": "experiments/case1/original/JSM/UB2/results/summary.csv",
+        "engine": "784856b38",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/UF01-gp/results/summary.csv",
+        "engine": "4716f3c33d",
+        "seeds": "1001-1064",
+        "rows": 240
+      },
+      {
+        "file": "experiments/case1/original/JSM/UFA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 47
+      },
+      {
+        "file": "experiments/case1/original/JSM/UFB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 7027
+      },
+      {
+        "file": "experiments/case1/original/JSM/UFB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/UG01-gp/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 480
+      },
+      {
+        "file": "experiments/case1/original/JSM/UGA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 62
+      },
+      {
+        "file": "experiments/case1/original/JSM/UGB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 6620
+      },
+      {
+        "file": "experiments/case1/original/JSM/UGB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/W01-root-threshold/results/summary.csv",
+        "engine": "9a82637",
+        "seeds": "1001-1064",
+        "rows": 105
+      },
+      {
+        "file": "experiments/case1/original/JSM/W02/results/summary.csv",
+        "engine": "920bfcf",
+        "seeds": "1001-1064",
+        "rows": 972
+      },
+      {
+        "file": "experiments/case1/original/JSM/W03/results/summary.csv",
+        "engine": "75c3c7a",
+        "seeds": "1001-1064",
+        "rows": 8389
+      },
+      {
+        "file": "experiments/case1/original/JSM/W04/results/summary.csv",
+        "engine": "8d9801a4",
+        "seeds": "1001-1064",
+        "rows": 3123
+      },
+      {
+        "file": "experiments/case1/original/JSM/W05/results/summary.csv",
+        "engine": "649aa447",
+        "seeds": "1001-1064",
+        "rows": 17724
+      },
+      {
+        "file": "experiments/case1/original/JSM/W06/results/summary.csv",
+        "engine": "d6499b179",
+        "seeds": "1001-1064",
+        "rows": 30677
+      },
+      {
+        "file": "experiments/case1/original/JSM/W07/results/summary.csv",
+        "engine": "27b109922",
+        "seeds": "1001-1064",
+        "rows": 59261
+      },
+      {
+        "file": "experiments/case1/original/JSM/W08/results/summary.csv",
+        "engine": "14a0bd1f5",
+        "seeds": "1001-1064",
+        "rows": 57303
+      },
+      {
+        "file": "experiments/case1/original/JSM/W09/results/summary.csv",
+        "engine": "f7539108d",
+        "seeds": "1001-1064",
+        "rows": 55452
+      },
+      {
+        "file": "experiments/case1/original/JSM/WA1/results/summary.csv",
+        "engine": "1620e588b",
+        "seeds": "1001-1064",
+        "rows": 5832
+      },
+      {
+        "file": "experiments/case1/original/JSM/WA2/results/summary.csv",
+        "engine": "21ee9f63d",
+        "seeds": "1065-1264",
+        "rows": 9002
+      },
+      {
+        "file": "experiments/case1/original/JSM/WB1/results/summary.csv",
+        "engine": "af4166ad0",
+        "seeds": "1001-1064",
+        "rows": 3188
+      },
+      {
+        "file": "experiments/case1/original/JSM/WB2/results/summary.csv",
+        "engine": "784856b38",
+        "seeds": "1065-1264",
+        "rows": 1874
+      },
+      {
+        "file": "experiments/case1/original/JSM/WF01-gp/results/summary.csv",
+        "engine": "4716f3c33d",
+        "seeds": "1001-1064",
+        "rows": 240
+      },
+      {
+        "file": "experiments/case1/original/JSM/WFA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 32
+      },
+      {
+        "file": "experiments/case1/original/JSM/WFB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 6285
+      },
+      {
+        "file": "experiments/case1/original/JSM/WFB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 905
+      },
+      {
+        "file": "experiments/case1/original/JSM/WG01-gp/results/summary.csv",
+        "engine": "8479a75750",
+        "seeds": "1001-1064",
+        "rows": 480
+      },
+      {
+        "file": "experiments/case1/original/JSM/WGA2/results/summary.csv",
+        "engine": "6573c4a1c5",
+        "seeds": "1065-1264",
+        "rows": 32
+      },
+      {
+        "file": "experiments/case1/original/JSM/WGB1/results/summary.csv",
+        "engine": "1ebc22292a",
+        "seeds": "1001-1064",
+        "rows": 2999
+      },
+      {
+        "file": "experiments/case1/original/JSM/WGB2/results/summary.csv",
+        "engine": "55ecf86866",
+        "seeds": "1065-1264",
+        "rows": 1913
+      },
+      {
+        "file": "experiments/case1/original/JSM/X01-fresh/results/summary.csv",
+        "engine": "3fb0d205c",
+        "seeds": "2001-2200",
+        "rows": 252
+      },
+      {
+        "file": "experiments/case1/original/JSM/X02-final/results/summary.csv",
+        "engine": "766a1fddb",
+        "seeds": "3001-4000",
+        "rows": 4
+      },
+      {
+        "file": "experiments/case1/original/JSM/X03-fresh/results/summary.csv",
+        "engine": "dd038462d5",
+        "seeds": "4201-4400",
+        "rows": 1608
+      },
+      {
+        "file": "experiments/case1/original/JSM/X04-final/results/summary.csv",
+        "engine": "10b97e4780",
+        "seeds": "5001-6000",
+        "rows": 7
+      },
+      {
+        "file": "experiments/common/F01-fleet-survey/results/summary.csv",
+        "engine": "c2a7759",
+        "seeds": "1001-1064",
+        "rows": 180
+      },
+      {
+        "file": "experiments/common/T00-smoke/results/summary.csv",
+        "engine": "627a7ec",
+        "seeds": "1001-1002",
+        "rows": 2
+      }
+    ],
+    "errors": {
+      "cache": 1,
+      "branch": 1
+    },
+    "archiveRows": 1728233,
+    "legacyFamiliesBeforeValidation": 554,
+    "legacyScenarioEvaluations": 128603492,
+    "archiveCompressedFiles": 117,
+    "available": [
+      {
+        "retained": 7139,
+        "families": 554,
+        "structures": 5918
+      },
+      {
+        "retained": 117,
+        "families": 41,
+        "structures": 60
+      },
+      {
+        "retained": 469,
+        "families": 180,
+        "structures": 333
+      },
+      {
+        "retained": 176,
+        "families": 20,
+        "structures": 128
+      },
+      {
+        "retained": 152,
+        "families": 13,
+        "structures": 79
+      }
+    ]
+  }
+}
