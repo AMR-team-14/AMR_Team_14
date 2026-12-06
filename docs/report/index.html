@@ -254,6 +254,7 @@ th[scope="colgroup"]{text-align:center}
 
 <h2 id="s-실험-체계">2. 실험 방법</h2>
 <h3 id="s-전체-구조">2.1 전체 구조와 평가기 대조</h3>
+<p><strong>C++은 많은 후보를 같은 시간에 반복 채점하기 위해 사용했다.</strong> 통로 방향·차량 대수·배차 트리 조합마다 여러 시드에서 주문 도착, 차량 이동, 교차로 대기를 다시 계산한다. 로컬 평가기는 이 반복 계산을 C++로 구현하고, 독립적인 후보 평가를 여러 스레드에 나눠 한 번에 처리했다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/cpp/agvg.cpp">C++ 평가기 소스</a></p>
 <p><strong>로컬 평가기는 과제 웹 평가기와 180건에서 같은 결과를 냈다.</strong> 무작위 설계 60개를 각각 시드 묶음 3개로 평가했다. 각 조합을 웹 원본 JavaScript와 로컬 C++에서 실행해 비용과 반려 여부를 대조했다. 이 검증은 두 평가기를 컴퓨터에서 실행하는 방식이라 과제 제출 횟수를 쓰지 않았다.</p>
 <ul><li>두 평가기가 모두 반려하거나, 모두 유효하고 비용 차이가 10⁻⁷ 이하면 일치로 셌다. <strong>180건 모두 일치했다.</strong></li><li>최종 답안은 과제 화면의 <b>평가 실행</b>에서 dashboard 점수를 확인했다. 점수를 실제로 반영할 때 <b>제출</b>을 눌렀다. <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/gx_verify.js">평가기 대조 코드</a> · <a href="https://github.com/AMR-team-14/AMR_Team_14/blob/jinhong-experiments/jinhong/PIPELINE.md">웹 평가 절차</a></li></ul>
 
