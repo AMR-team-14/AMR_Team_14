@@ -1,0 +1,2 @@
+run=1
+note=Initial 3-round (15.5h x 12-shard = ~740 core-hours) Deep DFS-BnB launch

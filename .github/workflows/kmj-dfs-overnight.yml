@@ -1,0 +1,228 @@
+name: KMJ Overnight Deep DFS-BnB
+
+on:
+  push:
+    branches: [kmj]
+    paths:
+      - 'experiments/kmj_dfs_overnight/TRIGGER.txt'
+      - '.github/workflows/kmj-dfs-overnight.yml'
+  workflow_dispatch:
+    inputs:
+      minutes_per_round:
+        description: 'Minutes per round (max ~320 due to 6h GitHub job limit)'
+        required: false
+        default: '310'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kmj-dfs-overnight
+  cancel-in-progress: true
+
+env:
+  WORK_DIR: experiments/kmj_dfs_overnight
+
+jobs:
+  # ==================== ROUND 1 ====================
+  round1:
+    if: github.ref == 'refs/heads/kmj'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { id: 0,  case: 1, shard: 0, shards: 4 }
+          - { id: 1,  case: 1, shard: 1, shards: 4 }
+          - { id: 2,  case: 1, shard: 2, shards: 4 }
+          - { id: 3,  case: 1, shard: 3, shards: 4 }
+          - { id: 4,  case: 2, shard: 0, shards: 3 }
+          - { id: 5,  case: 2, shard: 1, shards: 3 }
+          - { id: 6,  case: 2, shard: 2, shards: 3 }
+          - { id: 7,  case: 5, shard: 0, shards: 2 }
+          - { id: 8,  case: 5, shard: 1, shards: 2 }
+          - { id: 9,  case: 3, shard: 0, shards: 1 }
+          - { id: 10, case: 4, shard: 0, shards: 2 }
+          - { id: 11, case: 4, shard: 1, shards: 2 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kmj
+      - name: Compile & Run DFS-BnB Round 1
+        run: |
+          MINS="${{ github.event.inputs.minutes_per_round || '310' }}"
+          g++ -O3 -std=c++20 -fopenmp -I "$WORK_DIR" "$WORK_DIR/dfs_bnb_worker.cpp" -o dfs_worker
+          mkdir -p out_r1
+          OUT="out_r1/c${{ matrix.case }}_r1_s${{ matrix.shard }}.csv"
+          ./dfs_worker --case ${{ matrix.case }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --round 1 --minutes "$MINS" --out "$OUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kmj-dfs-r1-${{ github.run_id }}-${{ matrix.id }}
+          path: out_r1/
+          retention-days: 14
+
+  merge1:
+    needs: round1
+    if: always() && github.ref == 'refs/heads/kmj'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kmj
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kmj-dfs-r1-${{ github.run_id }}-*
+          path: artifacts_r1
+      - name: Verify with score.cjs & Commit Round 1 Best
+        run: |
+          node "$WORK_DIR/merge_best.cjs" artifacts_r1
+          cat "$WORK_DIR/ROUND_SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "kmj-overnight-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$WORK_DIR/best/" "$WORK_DIR/ROUND_SUMMARY.md"
+          if ! git diff --cached --quiet; then
+            git commit -m "kmj-dfs: Round 1 checkpoint [skip ci]"
+            git pull --rebase origin kmj && git push origin kmj
+          fi
+
+  # ==================== ROUND 2 ====================
+  round2:
+    needs: merge1
+    if: always() && github.ref == 'refs/heads/kmj'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { id: 0,  case: 1, shard: 0, shards: 4 }
+          - { id: 1,  case: 1, shard: 1, shards: 4 }
+          - { id: 2,  case: 1, shard: 2, shards: 4 }
+          - { id: 3,  case: 1, shard: 3, shards: 4 }
+          - { id: 4,  case: 2, shard: 0, shards: 3 }
+          - { id: 5,  case: 2, shard: 1, shards: 3 }
+          - { id: 6,  case: 2, shard: 2, shards: 3 }
+          - { id: 7,  case: 5, shard: 0, shards: 2 }
+          - { id: 8,  case: 5, shard: 1, shards: 2 }
+          - { id: 9,  case: 3, shard: 0, shards: 1 }
+          - { id: 10, case: 4, shard: 0, shards: 2 }
+          - { id: 11, case: 4, shard: 1, shards: 2 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kmj
+      - name: Compile & Run DFS-BnB Round 2
+        run: |
+          MINS="${{ github.event.inputs.minutes_per_round || '310' }}"
+          g++ -O3 -std=c++20 -fopenmp -I "$WORK_DIR" "$WORK_DIR/dfs_bnb_worker.cpp" -o dfs_worker
+          mkdir -p out_r2
+          OUT="out_r2/c${{ matrix.case }}_r2_s${{ matrix.shard }}.csv"
+          ./dfs_worker --case ${{ matrix.case }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --round 2 --minutes "$MINS" --out "$OUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kmj-dfs-r2-${{ github.run_id }}-${{ matrix.id }}
+          path: out_r2/
+          retention-days: 14
+
+  merge2:
+    needs: round2
+    if: always() && github.ref == 'refs/heads/kmj'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kmj
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kmj-dfs-r2-${{ github.run_id }}-*
+          path: artifacts_r2
+      - name: Verify with score.cjs & Commit Round 2 Best
+        run: |
+          node "$WORK_DIR/merge_best.cjs" artifacts_r2
+          cat "$WORK_DIR/ROUND_SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "kmj-overnight-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$WORK_DIR/best/" "$WORK_DIR/ROUND_SUMMARY.md"
+          if ! git diff --cached --quiet; then
+            git commit -m "kmj-dfs: Round 2 checkpoint [skip ci]"
+            git pull --rebase origin kmj && git push origin kmj
+          fi
+
+  # ==================== ROUND 3 ====================
+  round3:
+    needs: merge2
+    if: always() && github.ref == 'refs/heads/kmj'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          - { id: 0,  case: 1, shard: 0, shards: 4 }
+          - { id: 1,  case: 1, shard: 1, shards: 4 }
+          - { id: 2,  case: 1, shard: 2, shards: 4 }
+          - { id: 3,  case: 1, shard: 3, shards: 4 }
+          - { id: 4,  case: 2, shard: 0, shards: 3 }
+          - { id: 5,  case: 2, shard: 1, shards: 3 }
+          - { id: 6,  case: 2, shard: 2, shards: 3 }
+          - { id: 7,  case: 5, shard: 0, shards: 2 }
+          - { id: 8,  case: 5, shard: 1, shards: 2 }
+          - { id: 9,  case: 3, shard: 0, shards: 1 }
+          - { id: 10, case: 4, shard: 0, shards: 2 }
+          - { id: 11, case: 4, shard: 1, shards: 2 }
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kmj
+      - name: Compile & Run DFS-BnB Round 3
+        run: |
+          MINS="${{ github.event.inputs.minutes_per_round || '310' }}"
+          g++ -O3 -std=c++20 -fopenmp -I "$WORK_DIR" "$WORK_DIR/dfs_bnb_worker.cpp" -o dfs_worker
+          mkdir -p out_r3
+          OUT="out_r3/c${{ matrix.case }}_r3_s${{ matrix.shard }}.csv"
+          ./dfs_worker --case ${{ matrix.case }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }} --round 3 --minutes "$MINS" --out "$OUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kmj-dfs-r3-${{ github.run_id }}-${{ matrix.id }}
+          path: out_r3/
+          retention-days: 14
+
+  merge3:
+    needs: round3
+    if: always() && github.ref == 'refs/heads/kmj'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: kmj
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kmj-dfs-r3-${{ github.run_id }}-*
+          path: artifacts_r3
+      - name: Verify with score.cjs & Commit Round 3 Best
+        run: |
+          node "$WORK_DIR/merge_best.cjs" artifacts_r3
+          cat "$WORK_DIR/ROUND_SUMMARY.md" >> "$GITHUB_STEP_SUMMARY"
+          git config user.name "kmj-overnight-bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add "$WORK_DIR/best/" "$WORK_DIR/ROUND_SUMMARY.md"
+          if ! git diff --cached --quiet; then
+            git commit -m "kmj-dfs: Round 3 final [skip ci]"
+            git pull --rebase origin kmj && git push origin kmj
+          fi
