@@ -1,0 +1,20 @@
+{
+  "experiment_id": "kmj_cost_ratio_dir_and_exact_lb",
+  "date": "2026-12-08",
+  "purpose": "1) Test relaxing f_avg <= 1.05*min_f_avg to 4 bands (<=1.05, 1.05~1.20, 1.20~1.40, >1.40) on dir-mutable cases (C2~C5; C1 excluded due to fixedDir); 2) Replace heuristic 1-seed bound in DFS-BnB with 100% mathematically admissible order-statistic sequential lower bound LB^(k).",
+  "evaluator": "simulator/score.cjs (pooled pickup wait + floor(0.95*(M-1)) urgent P95)",
+  "search_seeds": "11-15",
+  "verification_seeds": ["11-15", "1-500"],
+  "results_11_15": {
+    "case1_fixedDir": { "fleet": 21, "score": 1174.6352, "dq": 0, "exact_pruned": "576/3354" },
+    "case2_band1": { "fleet": 24, "ratio": 1.1648, "score": 613.2799, "band0_best": 892.3008, "dq": 0, "exact_pruned": "9329/9341 (99.87%)" },
+    "case3_band0": { "fleet": 22, "ratio": 1.0176, "score": 962.2805, "band1_best": 1036.2954, "dq": 0, "exact_pruned": "2292/6339" },
+    "case4_band1": { "fleet": 18, "ratio": 1.0685, "score": 788.9493, "band0_best": 827.3686, "dq": 0, "exact_pruned": "1022/3522" },
+    "case5_band1": { "fleet": 23, "ratio": 1.1693, "score": 770.8584, "band0_best": 868.5450, "dq": 0, "exact_pruned": "8504/8510 (99.93%)" },
+    "total_11_15": 4310.0033,
+    "total_1_500_of_lb_answers": 4374.2711
+  },
+  "gain_over_baseline_11_15": 0.0,
+  "note": "Public-seed (11-15) focused solutions; on 1-500 seeds total is 4374.2711 (+50.49pt vs team 1-500 best 4323.78). Zero new gain on 11-15 confirms local/exact-LB optimality of current lb_c1..c5.csv.",
+  "reproduce": "g++ -O3 -std=c++20 -fopenmp -I src src/exp_cost_ratio_dir_11_15.cpp -o bin/exp_cost_ratio_dir_11_15.exe && ./bin/exp_cost_ratio_dir_11_15.exe; ./bin/dfs_bnb_solo.exe 1 2 3 4 5"
+}
