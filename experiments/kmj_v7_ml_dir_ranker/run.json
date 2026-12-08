@@ -1,0 +1,29 @@
+{
+  "experiment_id": "kmj_v7_ml_dir_ranker",
+  "date": "2026-12-02",
+  "purpose": "Evaluate whether graph shortest-path 12-feature ML rankers (GBDT/RandomForest/Ridge) can screen guide-path directions (dir) without simulation better than static sum_fd via 5-fold OOS CV",
+  "datasets": {
+    "case2": "dataset_c2.csv (1,600 unique SCCs from 33,292 SCCs, lb_c2.csv 24-AGV tree)",
+    "case5": "dataset_c5.csv (324 exhaustive unique SCCs, lb_c5.csv 23-AGV tree)"
+  },
+  "evaluation_seeds": "30 seeds (cost_30)",
+  "metrics": {
+    "case2_gbdt_oos": {
+      "spearman_rho": 0.8826,
+      "baseline_sum_fd_rho": 0.5570,
+      "recall_top20_at_10pct": 0.95,
+      "baseline_recall_top20_at_10pct": 0.15,
+      "best_at_10pct": 679.242
+    },
+    "case5_gbdt_oos": {
+      "spearman_rho": 0.9531,
+      "baseline_sum_fd_rho": 0.2117,
+      "recall_top20_at_10pct": 0.75,
+      "baseline_recall_top20_at_10pct": 0.10,
+      "best_at_5pct": 785.003,
+      "baseline_missed_gap": "+101.719pt"
+    }
+  },
+  "reproduce": "python experiments/kmj_v7_ml_dir_ranker/train_ranker.py",
+  "dq_count": 0
+}
