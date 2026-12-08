@@ -31,6 +31,62 @@ static void save_csv(const std::string& path, const std::string& dir, int fleet,
     }
 }
 
+struct ExactBoundsMeta {
+    long long n_max = 0;
+    size_t m_max = 0;
+    size_t k_top = 0;
+};
+
+static ExactBoundsMeta compute_exact_bounds_meta(const CaseData& cd, const std::vector<JSimStream>& sps) {
+    ExactBoundsMeta m;
+    for (const auto& sp : sps) {
+        for (const auto& a : sp.arr) {
+            if (a.qt >= cd.warm) {
+                m.n_max++;
+                if (a.qd == cd.urgent_dest) m.m_max++;
+            }
+        }
+    }
+    if (m.m_max > 0) {
+        size_t r = (size_t)std::floor(0.95 * (double)(m.m_max - 1));
+        m.k_top = (m.m_max - 1) - r;
+    }
+    return m;
+}
+
+static double eval5_exact_lb(const CaseData& cd, const JSimCase& jc, const JSimDir& jd,
+                             const std::vector<JSimStream>& sps, const ExactBoundsMeta& bm,
+                             int n_agv, const Tree& t, double cutoff_ub,
+                             std::atomic<long long>* exact_pruned = nullptr) {
+    double tw = 0.0; long long tc = 0;
+    std::vector<double> wu; wu.reserve(bm.m_max + 16);
+    const size_t S = sps.size();
+    for (size_t i = 0; i < S; ++i) {
+        JSimOut o = run_jsim(cd, jc, jd, sps[i], n_agv, t);
+        if (o.unstable) return 999999.0;
+        tw += o.sum_w; tc += o.cnt_w;
+        wu.insert(wu.end(), o.wu.begin(), o.wu.end());
+        if (i + 1 < S && bm.n_max > 0) {
+            double lb_w = cd.c_w * jc.LAM * (tw / (double)bm.n_max);
+            double lb_u = 0.0;
+            if (wu.size() > bm.k_top) {
+                size_t nth = wu.size() - 1 - bm.k_top;
+                std::nth_element(wu.begin(), wu.begin() + nth, wu.end());
+                lb_u = cd.c_u * wu[nth];
+            }
+            double lb = cd.c_agv * n_agv + lb_w + lb_u;
+            if (lb >= cutoff_ub) {
+                if (exact_pruned) exact_pruned->fetch_add(1, std::memory_order_relaxed);
+                return lb;
+            }
+        }
+    }
+    if (tc == 0 || wu.empty()) return 999999.0;
+    std::sort(wu.begin(), wu.end());
+    return cd.c_agv * n_agv + cd.c_w * jc.LAM * (tw / (double)tc)
+           + cd.c_u * wu[(size_t)std::floor(0.95 * (wu.size() - 1))];
+}
+
 static double eval5(const CaseData& cd, const JSimCase& jc, const JSimDir& jd,
                     const std::vector<JSimStream>& sps, int n_agv, const Tree& t) {
     double tw = 0.0; long long tc = 0;
@@ -230,6 +286,7 @@ struct DFSState {
     const CaseData& cd;
     const JSimCase& jc;
     const std::vector<JSimStream>& sp_lb;
+    const ExactBoundsMeta& bm;
     int case_id, n_agv, screen_seed_idx, round_id;
     std::string out_path;
     std::chrono::steady_clock::time_point deadline;
@@ -240,6 +297,7 @@ struct DFSState {
     Tree best_tree;
     std::atomic<long long> leaves_eval{0};
     std::atomic<long long> full5_eval{0};
+    std::atomic<long long> exact_pruned{0};
 };
 
 static std::vector<double> dfs_ths(int case_id, const Palette& ep, int f, int depth) {
@@ -260,15 +318,12 @@ static void dfs_rec(DFSState& st, const JSimDir& jd, const Palette& ep, Tree cur
         Tree vt;
         if (!valid_tree(cur, vt)) return;
         st.leaves_eval.fetch_add(1, std::memory_order_relaxed);
-        double s1 = eval1(st.cd, st.jc, jd, st.sp_lb[st.screen_seed_idx], st.n_agv, vt);
-        double ub1;
-        { std::lock_guard<std::mutex> lk(st.mtx); ub1 = st.best_s1; }
-        if (s1 > ub1 + 18.0) return;
-
-        st.full5_eval.fetch_add(1, std::memory_order_relaxed);
-        double s5 = eval5(st.cd, st.jc, jd, st.sp_lb, st.n_agv, vt);
         double ub5;
         { std::lock_guard<std::mutex> lk(st.mtx); ub5 = st.best_sc; }
+        double s5 = eval5_exact_lb(st.cd, st.jc, jd, st.sp_lb, st.bm, st.n_agv, vt, ub5 + 10.0, &st.exact_pruned);
+        if (s5 >= ub5 + 10.0) return;
+
+        st.full5_eval.fetch_add(1, std::memory_order_relaxed);
         if (s5 < ub5 + 10.0) {
             double psc = fast_leaf_polish(st.cd, st.jc, jd, st.n_agv, st.sp_lb, ep, vt, s5);
             std::lock_guard<std::mutex> lk(st.mtx);
@@ -503,7 +558,12 @@ int main(int argc, char** argv) {
     std::cout << "  dirs=" << dirs.size() << " total_tasks=" << all_tasks.size()
               << " my_shard_tasks=" << my_tasks.size() << "\n" << std::flush;
 
-    DFSState st{cd, jc, sp_lb, c, cur_n, bseed[c], round_id, out_path, deadline, {}, start_sc, start_s1, cur_dir, cur_tree};
+    std::vector<JSimStream> sp_ord;
+    sp_ord.push_back(sp_lb[bseed[c]]);
+    for (int si = 0; si < (int)sp_lb.size(); ++si) if (si != bseed[c]) sp_ord.push_back(sp_lb[si]);
+    ExactBoundsMeta bm = compute_exact_bounds_meta(cd, sp_ord);
+
+    DFSState st{cd, jc, sp_ord, bm, c, cur_n, 0, round_id, out_path, deadline, {}, start_sc, start_s1, cur_dir, cur_tree};
 
     #pragma omp parallel for schedule(dynamic, 1)
     for (int ti = 0; ti < (int)my_tasks.size(); ++ti) {
@@ -525,6 +585,7 @@ int main(int argc, char** argv) {
     }
     std::cout << "[Worker C" << c << " R" << round_id << " S" << shard << " DONE] "
               << start_sc << " -> " << st.best_sc << " | leaves=" << st.leaves_eval.load()
+              << " exact_pruned=" << st.exact_pruned.load()
               << " full5=" << st.full5_eval.load() << "\n" << std::flush;
     return 0;
 }
